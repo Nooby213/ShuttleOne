@@ -59,7 +59,7 @@ async def publish(
     session: AsyncSession, topic: str, event_type: str, payload: dict[str, Any]
 ) -> int:
     statement = insert(Stream).values(topic=topic, last_seq=1)
-    seq = await session.scalar(
+    seq: int | None = await session.scalar(
         statement.on_conflict_do_update(
             index_elements=[Stream.topic], set_={"last_seq": Stream.last_seq + 1}
         ).returning(Stream.last_seq)
@@ -76,10 +76,7 @@ async def watermark(session: AsyncSession, topic: str) -> int:
     Read it before the data of a snapshot: events after it may then already be in the data, which a
     reader recognizes by the version, but no event can be missing.
     """
-    last_seq: int | None = await session.scalar(
-        select(Stream.last_seq).where(Stream.topic == topic)
-    )
-    return last_seq or 0
+    return await session.scalar(select(Stream.last_seq).where(Stream.topic == topic)) or 0
 
 
 async def read_after(session: AsyncSession, topic: str, cursor: int, limit: int = 200) -> Replay:
