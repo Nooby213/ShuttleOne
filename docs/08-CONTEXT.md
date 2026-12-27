@@ -37,13 +37,13 @@ CLAUDE.md contains concise stable rules and a document map, not large raw data. 
 
 ## Current progress (update after each milestone)
 - Date: 2026-12-27 KST
-- Milestone: M0 implemented; the source permission part of M0-05 is still open
-- Implemented: API foundation (config, JSON logs, request ID, error envelope, health), regions and sources tables with seeds, synthetic tournament generator, home page, CI workflow
-- Endpoints: GET /api/v1/health, /health/ready, /meta, /regions
-- Migrations: 0001 (regions, sources)
+- Milestone: M0 done except source permission (M0-05). M1 in progress: T01/T02 done; T03 and ADM01 remain
+- Implemented: API foundation (config, JSON logs, request ID, error envelope, health), regions and sources tables with seeds, synthetic tournament generator, home page, CI workflow; tournament list, calendar, filters and detail (API and web), demo loader (`python -m app.demo.load`), Playwright E2E
+- Endpoints: GET /api/v1/health, /health/ready, /meta, /regions, /tournaments, /tournaments/{id}
+- Migrations: 0001 (regions, sources), 0002 (tournaments, divisions, source_records, tournament_sources)
 - Source approvals: none. All 9 seeded sources are disabled, and a database constraint refuses to enable an unapproved one
-- Next task: M1 T01/T02 tournament schema and list/detail APIs
-- Known limitations: official province codes are empty until checked against the government code file; no E2E suite yet (starts with the first user flow in M1); ESLint 9 is past end of life but eslint-config-next needs a plugin that does not support ESLint 10
+- Next task: M1 T03 collector interface, import of two synthetic sources, merge candidates; then ADM01 local management
+- Known limitations: official province codes are empty until checked against the government code file; grade codes (S/A/B/C/D/초심) are a proposed normalization, not checked against a provider; ESLint 9 is past end of life but eslint-config-next needs a plugin that does not support ESLint 10
 - Important risks: source access, data accuracy, stale score, club privacy and concurrency, scheduling fairness, personal-data display, solo development scope
 
 ## Task prompt template

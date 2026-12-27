@@ -22,6 +22,7 @@ cd backend
 uv sync --locked
 uv run alembic upgrade head
 uv run python -m app.seed
+uv run python -m app.demo.load
 uv run uvicorn --factory app.main:create_app --reload --no-access-log
 ```
 
@@ -35,6 +36,8 @@ pnpm dev
 
 - 웹: http://localhost:3000
 - API 문서: http://localhost:8000/api/v1/docs
+
+가상 대회의 날짜는 불러온 날을 기준으로 만들어집니다. 시간이 지나 대회가 모두 끝난 것으로 보이면 `uv run python -m app.demo.load`를 다시 실행하세요.
 
 `.env`의 `POSTGRES_PORT`를 바꾸면 `SHUTTLEONE_DATABASE_URL`의 포트도 함께 바꿔야 합니다.
 
@@ -51,6 +54,8 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 | `backend/` | `uv run ruff check .` · `uv run ruff format --check .` · `uv run mypy` · `uv run pytest` |
 | `frontend/` | `pnpm lint` · `pnpm format:check` · `pnpm typecheck` · `pnpm test` · `pnpm build` |
 
+브라우저 테스트는 API를 켜고 가상 대회를 불러온 상태에서 `frontend/`의 `pnpm build && pnpm test:e2e`로 실행합니다. 처음 한 번은 `pnpm exec playwright install chromium`이 필요합니다.
+
 같은 검사가 GitHub Actions에서도 실행됩니다.
 
 ## 구조
@@ -64,4 +69,4 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 | `fixtures/synthetic/` | 가상 데이터 |
 | `docs/` | 요구사항과 설계 문서, [로드맵](docs/07-ROADMAP.md), [진행 상태](docs/08-CONTEXT.md) |
 
-수집 Worker는 첫 수집기를 만드는 M1에서 추가합니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
+수집 Worker는 M1의 수집 단계(T03)에서 추가합니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.

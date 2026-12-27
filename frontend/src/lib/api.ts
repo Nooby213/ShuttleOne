@@ -1,9 +1,22 @@
 import "server-only";
 
+import type { TournamentDetail, TournamentPage, TournamentSummary } from "./tournaments";
+
 export type Region = { code: string; name: string; short_name: string };
 export type DataMode = "demo" | "live";
 
 const TIMEOUT_MS = 3000;
+const MAX_CALENDAR_PAGES = 5;
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+class ApiError extends Error {
+  constructor(
+    path: string,
+    readonly status: number,
+  ) {
+    super(`API ${path} responded ${status}`);
+  }
+}
 
 async function getJson(path: string): Promise<unknown> {
   const baseUrl = process.env.API_BASE_URL ?? "http://localhost:8000";
@@ -11,7 +24,7 @@ async function getJson(path: string): Promise<unknown> {
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!response.ok) throw new Error(`API ${path} responded ${response.status}`);
+  if (!response.ok) throw new ApiError(path, response.status);
   return response.json();
 }
 
@@ -34,5 +47,45 @@ export async function getDataMode(): Promise<DataMode> {
   } catch (error) {
     console.error("failed to load data mode", error);
     return "demo";
+  }
+}
+
+/** Returns null when the API is unavailable or refuses the query. */
+export async function getTournaments(query: URLSearchParams): Promise<TournamentPage | null> {
+  try {
+    return (await getJson(`/tournaments?${query}`)) as TournamentPage;
+  } catch (error) {
+    console.error("failed to load tournaments", error);
+    return null;
+  }
+}
+
+/** Follows the pages of one month. `complete` is false when a month has more than fits. */
+export async function getAllTournaments(
+  query: URLSearchParams,
+): Promise<{ items: TournamentSummary[]; complete: boolean } | null> {
+  const items: TournamentSummary[] = [];
+  const params = new URLSearchParams(query);
+  for (let page = 0; page < MAX_CALENDAR_PAGES; page++) {
+    const body = await getTournaments(params);
+    if (!body) return null;
+    items.push(...body.items);
+    if (!body.next_cursor) return { items, complete: true };
+    params.set("cursor", body.next_cursor);
+  }
+  return { items, complete: false };
+}
+
+/** Tells a tournament that does not exist apart from an API that cannot answer. */
+export async function getTournament(
+  id: string,
+): Promise<TournamentDetail | "not-found" | "unavailable"> {
+  if (!UUID.test(id)) return "not-found";
+  try {
+    return (await getJson(`/tournaments/${id}`)) as TournamentDetail;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return "not-found";
+    console.error("failed to load tournament", error);
+    return "unavailable";
   }
 }

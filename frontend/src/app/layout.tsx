@@ -27,10 +27,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="flex min-h-dvh flex-col bg-canvas text-navy antialiased">
         {dataMode === "demo" && <DemoBanner />}
         <header className="bg-navy text-white">
-          <div className="mx-auto flex h-16 max-w-5xl items-center px-5">
+          <div className="mx-auto flex h-16 max-w-5xl items-center gap-8 px-5">
             <Link href="/" aria-label="셔틀원 홈">
               <Logo />
             </Link>
+            <nav aria-label="주 메뉴">
+              <Link href="/tournaments" className="block py-3 font-bold hover:text-mint">
+                대회
+              </Link>
+            </nav>
           </div>
         </header>
         <main className="flex-1">{children}</main>

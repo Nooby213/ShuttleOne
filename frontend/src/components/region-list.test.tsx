@@ -5,7 +5,7 @@ import { RegionList } from "./region-list";
 
 afterEach(cleanup);
 
-test("shows every region with its full name available", () => {
+test("links every region to its tournaments", () => {
   render(
     <RegionList
       regions={[
@@ -15,7 +15,9 @@ test("shows every region with its full name available", () => {
     />,
   );
   expect(screen.getAllByRole("listitem")).toHaveLength(2);
-  expect(screen.getByTitle("제주특별자치도").textContent).toBe("제주");
+  const jeju = screen.getByRole("link", { name: "제주특별자치도 대회" });
+  expect(jeju.textContent).toBe("제주");
+  expect(jeju.getAttribute("href")).toBe("/tournaments?region=jeju");
 });
 
 test("tells an outage apart from an empty list", () => {

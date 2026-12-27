@@ -5,6 +5,8 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 coverage/
+test-results/
+playwright-report/
 .venv/
 __pycache__/
 .pytest_cache/
