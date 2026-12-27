@@ -70,6 +70,8 @@ docker-compose.yml
 Domain rules in service layer, no UI parsing rules embedded in backend API. Worker shares domain schema / supported application write interface, not HTTP scraping from frontend. Keep migrations under backend. Do not introduce a package until needed; define shared contracts, not circular imports. Frontend API type generation from OpenAPI when stable.
 
 ## 수집 파이프라인
+구현(M1): 별도 패키지 대신 `backend/app/collectors/`에 두고 `python -m app.collectors`라는 독립 프로세스로 실행한다. 모델과 검증을 API와 공유하려면 같은 패키지가 단순하고, 프로세스가 달라 장애는 격리된다. 스케줄러, outbox, 호출 한도는 첫 승인 출처를 연결할 때 추가한다.
+
 1. Source adapter supports fetch(cursor/window), normalize(raw), validate(model), identity and capability tags. External schemas are UNKNOWN until approved & documented.
 2. Extract → normalize → validate → idempotent upsert → resolve cross-source match → transactional outbox → notifications / cache invalidation.
 3. Keys: source_id + entity_type + external_id; for sources lacking stable IDs use reviewed deterministic key and record collision observability; never merge purely by name. Compute content hash and changes.

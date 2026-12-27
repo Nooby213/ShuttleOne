@@ -89,7 +89,10 @@ def _decode_cursor(cursor: str, sort: Sort) -> tuple[date, UUID]:
 def _conditions(
     filters: TournamentFilter, today: date, *, synthetic: bool
 ) -> list[ColumnElement[bool]]:
-    conditions: list[ColumnElement[bool]] = [Tournament.is_synthetic.is_(synthetic)]
+    conditions: list[ColumnElement[bool]] = [
+        Tournament.is_synthetic.is_(synthetic),
+        Tournament.merged_into_id.is_(None),
+    ]
     if q := (filters.q or "").strip():
         conditions.append(
             or_(
@@ -169,14 +172,21 @@ async def list_tournaments(
 async def get_tournament(
     session: AsyncSession, tournament_id: UUID, today: date, *, synthetic: bool
 ) -> TournamentRow | None:
+    """A merged tournament answers with the one it was merged into, so old links keep working."""
+    shown_id = (
+        select(func.coalesce(Tournament.merged_into_id, Tournament.id))
+        .where(Tournament.id == tournament_id)
+        .scalar_subquery()
+    )
+    provenance = (
+        selectinload(Tournament.source_links)
+        .joinedload(TournamentSource.record)
+        .joinedload(SourceRecord.source)
+    )
     statement = (
         _select_rows(today)
-        .where(Tournament.id == tournament_id, Tournament.is_synthetic.is_(synthetic))
-        .options(
-            selectinload(Tournament.source_links)
-            .joinedload(TournamentSource.record)
-            .joinedload(SourceRecord.source)
-        )
+        .where(Tournament.id == shown_id, Tournament.is_synthetic.is_(synthetic))
+        .options(provenance, selectinload(Tournament.merged).options(provenance))
     )
     row = (await session.execute(statement)).one_or_none()
     return _to_row(*row) if row else None

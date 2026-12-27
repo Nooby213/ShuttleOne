@@ -33,9 +33,10 @@ erDiagram
 |---|---|
 | regions | id, parent_id nullable, code unique, name, province_code. Seed official region codes when verified. |
 | sources | id, name, base_url, access_mode, enabled=false default, policy_status, capabilities, poll_limit, allowlisted_hosts, last_success_at. |
-| source_records | source_id, entity_type, external_id, origin_url nullable, observed_at, source_updated_at nullable, hash (added with T03); unique(source_id, entity_type, external_id). No unapproved payload retention. |
-| tournaments | id, title, is_synthetic, tournament_type AMATEUR/ELITE nullable, region_id nullable, organizer, venue, start_date, end_date, timezone, registration_open_on, registration_close_on, status_override, registration_status_override, rules_url, canonical_url, capabilities, updated_at. Registration is date-only; add a time column when a source supplies one. A synthetic title must start with `[데모] `. |
-| tournament_sources | tournament_id, source_record_id (primary key), priority; merge_status and verified_at are added with T03. |
+| source_records | source_id, entity_type, external_id, origin_url nullable, observed_at, source_updated_at nullable, content_hash of the normalized item; unique(source_id, entity_type, external_id). No unapproved payload retention. |
+| tournaments | id, title, is_synthetic, tournament_type AMATEUR/ELITE nullable, region_id nullable, organizer, venue, start_date, end_date, timezone, registration_open_on, registration_close_on, status_override, registration_status_override, rules_url, canonical_url, capabilities, merged_into_id nullable, updated_at. Each source feeds its own row; a merge hides one row behind another, so undoing it only clears merged_into_id. Registration is date-only; add a time column when a source supplies one. A synthetic title must start with `[데모] `. |
+| tournament_sources | tournament_id, source_record_id (primary key), priority. |
+| merge_candidates | first_id < second_id (unique pair), title_similarity, same_venue, status PENDING/APPROVED/REJECTED, merged_id, decided_at. A person decides; a decided pair is never proposed again. |
 | venues/courts | venue id, address, lat/lon nullable, court id, venue_id, label, capacity/usage details optional. Court uniqueness scoped by venue. |
 | divisions | tournament_id, discipline MS/WS/MD/WD/XD nullable, discipline_label, age_group, grade S/A/B/C/D/BEGINNER nullable, grade_label, eligibility_text, sort_order, ruleset_id nullable (M2); raw labels retained, source structure may differ. |
 | rulesets | name, games_to_win, target_points nullable, win_margin nullable, cap nullable, tie_break_policy/source_reference, version; no assumed universal scoring rules. |
@@ -56,9 +57,9 @@ erDiagram
 | favorites | user_id, target_type, target_id; enforce referential integrity via typed associations or explicit validation. |
 | alert_rules | user_id, target_type/id, event_type, threshold nullable, channel, enabled, last_sent_at. |
 | notification_deliveries | rule_id, event_key, status, attempt, sent_at, error; unique(rule_id,event_key). |
-| collection_runs | source_id, job_type, start/end, status, counts, error_class, retry_count, trace_id. |
+| collection_runs | source_id, status RUNNING/SUCCEEDED/PARTIAL/FAILED/SKIPPED, started_at, finished_at, created/updated/unchanged/failed, retries, error_class. |
 | outbox | event_id unique, entity_ref, event_type, payload, created_at, published_at, attempts. |
-| audit_logs | actor_id, action, target, reason, timestamp, sanitized metadata. |
+| audit_logs | actor, action, target, created_at. The actor is `local-admin` until accounts exist (M3); reason is added then. |
 
 Tournament lifecycle is separate from registration: lifecycle UPCOMING/ONGOING/FINISHED/CANCELLED/UNKNOWN, registration NOT_OPEN/OPEN/CLOSED/UNKNOWN. Both are derived at query time from the dates and the current Korean date, so no job has to refresh them (`tournaments/queries.py`). Incomplete dates give UNKNOWN unless the known date already decides. An override column wins when the organizer announced something else, and a cancelled tournament is always CLOSED. Keep status conflicts for review.
 
@@ -68,7 +69,7 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 | Method / path under /api/v1 | Purpose |
 |---|---|
 | GET /tournaments?q=&region=&from=&to=&status=&registration_status=&tournament_type=&grade=&discipline=&sort=&cursor=&limit= | Filter/page tournaments. Repeat a parameter for alternatives. Dates match by overlap; discipline and grade must match in one division. Returns items, total, next_cursor |
-| GET /tournaments/{id} | detail with divisions, sources, capabilities |
+| GET /tournaments/{id} | detail with divisions, sources, capabilities, and conflicts between merged sources. The ID of a merged tournament returns the one it was merged into |
 | GET /tournaments/{id}/matches?division_id=&stage_id=&court_id=&status=&cursor= | schedule / live snapshots |
 | GET /divisions/{id}/bracket | stages, slots, progression, feeder references |
 | GET /divisions/{id}/standings | official or clearly labeled calculated standings |
@@ -85,10 +86,11 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 | POST /me/favorites, DELETE /me/favorites/{id} | add/remove interest |
 | POST /me/alerts, PATCH /me/alerts/{id}, DELETE /me/alerts/{id} | alert management |
 | GET /admin/collection-runs | protected monitoring |
-| POST /admin/merge-candidates/{id}/approve or /reject | protected decision |
-| POST /admin/sources/{id}/retry | bounded, audited job trigger |
+| GET /admin/sources, GET /admin/merge-candidates?status= | protected review lists |
+| POST /admin/merge-candidates/{id}/approve, /reject or /reopen | protected decision; approve takes keep_id |
+| POST /admin/sources/{code}/retry | bounded, audited job trigger |
 
-No anonymous mutation of external score. External organizer direct scoring is out of scope until separate authority exists. Authenticated club scoring is a separate first-party P1 domain with role-scoped API, versioned updates, submissions, dispute/confirmation and audit; details in 09-CLUB-PLAY.md. Admin correction is internal and audited; official external result not silently overwritten. Error shape { "error": { "code": "VALIDATION_ERROR", "message": "...", "request_id":"..." } }. Cursor deterministic ordering, max page size e.g.100. Return 400/422 validation, 401/403 auth, 404 unknown, 409 conflict, 429 throttle. GET read idempotent. UTC ISO-8601, date YYYY-MM-DD, version int; source dates precise only when supplied.
+Until accounts exist, /admin is served only with `SHUTTLEONE_LOCAL_ADMIN=true` in local or test, to a localhost host name and with the `X-ShuttleOne-Admin: 1` header. No anonymous mutation of external score. External organizer direct scoring is out of scope until separate authority exists. Authenticated club scoring is a separate first-party P1 domain with role-scoped API, versioned updates, submissions, dispute/confirmation and audit; details in 09-CLUB-PLAY.md. Admin correction is internal and audited; official external result not silently overwritten. Error shape { "error": { "code": "VALIDATION_ERROR", "message": "...", "request_id":"..." } }. Cursor deterministic ordering, max page size e.g.100. Return 400/422 validation, 401/403 auth, 404 unknown, 409 conflict, 429 throttle. GET read idempotent. UTC ISO-8601, date YYYY-MM-DD, version int; source dates precise only when supplied.
 
 ## Example synthetic result
 ```json

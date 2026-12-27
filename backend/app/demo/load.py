@@ -1,6 +1,8 @@
 """Replace the demo tournaments in the database: `uv run python -m app.demo.load`.
 
-Dates are relative to today, so run it again when the demo looks old. Tournament IDs stay the same.
+This also clears what the synthetic sources imported (`python -m app.collectors`). Dates are
+relative to today, so run it again when the demo looks old.
+Tournament IDs stay the same.
 """
 
 import argparse
@@ -12,6 +14,7 @@ from uuid import NAMESPACE_URL, uuid5
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.collectors.synthetic import SYNTHETIC_SOURCES, ensure_synthetic_sources
 from app.core.clock import kst_today
 from app.core.config import DataMode, get_settings
 from app.core.database import create_engine
@@ -54,21 +57,16 @@ def _divisions(item: DemoTournament) -> list[Division]:
 
 
 async def load_dataset(session: AsyncSession, dataset: DemoDataset) -> None:
-    source = await session.scalar(select(Source).where(Source.code == DEMO_SOURCE))
-    if source is None:
-        # Not a provider: it stays disabled and unapproved like any other row.
-        source = Source(
-            code=DEMO_SOURCE, name="셔틀원 가상 데이터", base_url="https://demo.invalid/"
-        )
-        session.add(source)
-        await session.flush()
+    await ensure_synthetic_sources(session)
+    synthetic = select(Source.id).where(Source.code.in_(SYNTHETIC_SOURCES))
+    source_id = await session.scalar(select(Source.id).where(Source.code == DEMO_SOURCE))
     await session.execute(delete(Tournament).where(Tournament.is_synthetic))
-    await session.execute(delete(SourceRecord).where(SourceRecord.source_id == source.id))
+    await session.execute(delete(SourceRecord).where(SourceRecord.source_id.in_(synthetic)))
 
     regions = {region.code: region for region in await session.scalars(select(Region))}
     for item in dataset.tournaments:
         record = SourceRecord(
-            source_id=source.id,
+            source_id=source_id,
             entity_type=EntityType.TOURNAMENT,
             external_id=item.id,
             observed_at=item.observed_at,
