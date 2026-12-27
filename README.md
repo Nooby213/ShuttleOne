@@ -1,2 +1,67 @@
-# ShuttleOne
-# ShuttleOne
+# ShuttleOne (셔틀원)
+
+배드민턴의 모든 것, 하나로. 전국 배드민턴 대회 정보와 동호회 경기 운영을 한곳에 모으는 서비스입니다.
+
+> 개발 중인 데모입니다. 표시되는 대회는 모두 가상 데이터이며, 외부 제공처의 데이터는 이용 허가 전까지 수집하지 않습니다.
+
+## 필요한 도구
+
+- Docker (Compose 포함)
+- [uv](https://docs.astral.sh/uv/) (Python 3.13은 uv가 설치)
+- Node.js 24, pnpm 10
+
+## 처음 실행하기
+
+저장소 루트에서 시작합니다.
+
+```bash
+cp .env.example .env
+docker compose up -d --wait
+
+cd backend
+uv sync --locked
+uv run alembic upgrade head
+uv run python -m app.seed
+uv run uvicorn --factory app.main:create_app --reload --no-access-log
+```
+
+다른 터미널에서 웹을 실행합니다.
+
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+- 웹: http://localhost:3000
+- API 문서: http://localhost:8000/api/v1/docs
+
+`.env`의 `POSTGRES_PORT`를 바꾸면 `SHUTTLEONE_DATABASE_URL`의 포트도 함께 바꿔야 합니다.
+
+## 검사
+
+백엔드 테스트는 이름이 `_test`로 끝나는 DB만 사용하고, 실행할 때마다 그 DB의 테이블을 지우고 다시 만듭니다. 처음 한 번만 만들어 주세요.
+
+```bash
+docker compose exec db createdb -U shuttleone shuttleone_test
+```
+
+| 위치 | 명령 |
+|---|---|
+| `backend/` | `uv run ruff check .` · `uv run ruff format --check .` · `uv run mypy` · `uv run pytest` |
+| `frontend/` | `pnpm lint` · `pnpm format:check` · `pnpm typecheck` · `pnpm test` · `pnpm build` |
+
+같은 검사가 GitHub Actions에서도 실행됩니다.
+
+## 구조
+
+| 경로 | 내용 |
+|---|---|
+| `backend/app/core/` | 설정, DB, 로그, 오류 형식 |
+| `backend/app/modules/` | 기능별 모듈 |
+| `backend/migrations/` | DB 변경 이력 |
+| `frontend/src/` | 웹 화면 |
+| `fixtures/synthetic/` | 가상 데이터 |
+| `docs/` | 요구사항과 설계 문서, [로드맵](docs/07-ROADMAP.md), [진행 상태](docs/08-CONTEXT.md) |
+
+수집 Worker는 첫 수집기를 만드는 M1에서 추가합니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
