@@ -2,6 +2,8 @@
 
 import asyncio
 import sys
+from datetime import date
+from typing import Any
 from uuid import uuid4
 
 from sqlalchemy.dialects.postgresql import insert
@@ -10,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.core.database import create_engine
 from app.modules.regions.models import Region
-from app.modules.sources.models import Source
+from app.modules.sources.models import AccessMode, PolicyStatus, Source
 
 # (code, official name, short name) in the order shown to users. Gwangju and Jeonnam merged on
 # 2026-07-01, which leaves 16 provinces: see docs/05-SOURCES.md.
@@ -33,7 +35,7 @@ PROVINCES = [
     ("jeju", "제주특별자치도", "제주"),
 ]
 
-# Candidates from docs/05-SOURCES.md. The seed never sets an approval or enables collection.
+# Candidates from docs/05-SOURCES.md. None of them is approved, so none can be collected.
 SOURCES = [
     ("bkplay", "BKPLAY", "https://sfa.bkplay.kr/tournament/area/list.do"),
     ("badmintongame", "전국배드민턴대회", "https://www.badmintongame.co.kr/"),
@@ -46,6 +48,24 @@ SOURCES = [
     ("badmintonmarket", "배드민턴마켓", "https://www.badmintonmarket.co.kr/"),
 ]
 
+# Open data whose licence was read and allows reuse without conditions. Approving a source is a
+# reviewed change to this list; everything else stays disabled. See docs/DATA_SOURCE_POC.md.
+OPEN_DATA_SOURCES: list[dict[str, Any]] = [
+    {
+        "code": "ksoc-registrations",
+        "name": "대한체육회 시도별 경기인 등록 현황",
+        "base_url": "https://www.data.go.kr/data/15175270/fileData.do",
+        "access_mode": AccessMode.FILE,
+        "policy_status": PolicyStatus.APPROVED,
+        "enabled": True,
+        "capabilities": ["athlete_statistics"],
+        "allowlisted_hosts": ["www.data.go.kr"],
+        "poll_interval_seconds": 86_400,
+        "policy_url": "https://www.data.go.kr/catalog/15175270/fileData.json",
+        "policy_checked_on": date(2026, 12, 27),
+    },
+]
+
 
 async def seed_reference_data(session: AsyncSession) -> None:
     for order, (code, name, short_name) in enumerate(PROVINCES, start=1):
@@ -55,11 +75,12 @@ async def seed_reference_data(session: AsyncSession) -> None:
             .values(id=uuid4(), code=code, **values)
             .on_conflict_do_update(index_elements=[Region.code], set_=values)
         )
-    for code, name, base_url in SOURCES:
+    candidates = [{"code": c, "name": n, "base_url": url} for c, n, url in SOURCES]
+    for values in [*candidates, *OPEN_DATA_SOURCES]:
         # Existing rows stay untouched, so a reseed cannot undo an approval decision.
         await session.execute(
             insert(Source)
-            .values(id=uuid4(), code=code, name=name, base_url=base_url)
+            .values(id=uuid4(), **values)
             .on_conflict_do_nothing(index_elements=[Source.code])
         )
     await session.commit()
@@ -72,7 +93,9 @@ async def main() -> None:
             await seed_reference_data(session)
     finally:
         await engine.dispose()
-    sys.stdout.write(f"seeded {len(PROVINCES)} regions and {len(SOURCES)} sources\n")
+    sys.stdout.write(
+        f"seeded {len(PROVINCES)} regions and {len(SOURCES) + len(OPEN_DATA_SOURCES)} sources\n"
+    )
 
 
 if __name__ == "__main__":

@@ -14,14 +14,21 @@ def test_models_match_migrations(migrated: Config) -> None:
     command.check(migrated)
 
 
-async def test_every_seeded_source_is_disabled_and_unchecked(session: AsyncSession) -> None:
-    sources = (await session.scalars(select(Source))).all()
+async def test_every_candidate_source_is_disabled_and_unchecked(session: AsyncSession) -> None:
+    codes = [code for code, _, _ in SOURCES]
+    sources = (await session.scalars(select(Source).where(Source.code.in_(codes)))).all()
     assert len(sources) == len(SOURCES)
     for source in sources:
         assert source.enabled is False
         assert source.policy_status == PolicyStatus.NOT_CHECKED
         assert source.capabilities == []
         assert source.allowlisted_hosts == []
+
+
+async def test_only_reviewed_open_data_is_enabled(session: AsyncSession) -> None:
+    enabled = (await session.scalars(select(Source).where(Source.enabled))).all()
+    assert [source.code for source in enabled] == ["ksoc-registrations"]
+    assert all(source.policy_url and source.policy_checked_on for source in enabled)
 
 
 async def test_unapproved_source_cannot_be_enabled(session: AsyncSession) -> None:

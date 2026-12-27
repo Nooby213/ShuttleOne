@@ -6,6 +6,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.169.0",
+    "httpx>=0.29.0",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
     "sqlalchemy[asyncio]>=2.1.10",
@@ -43,7 +44,6 @@ asyncio_default_test_loop_scope = "session"
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
     "mypy>=2.5.0",
     "pip-audit>=2.10.1",
     "pytest>=9.2.0",

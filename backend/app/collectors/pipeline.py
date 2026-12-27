@@ -47,9 +47,28 @@ async def collect(
 
     Running it again is safe: an item is recognized by its ID at the source.
     """
-    source = await session.scalar(select(Source).where(Source.code == adapter.source_code))
-    if source is None or not (adapter.is_synthetic or source.enabled):
-        raise SourceNotAllowed(adapter.source_code)
+
+    async def work(source: Source) -> tuple[Counts, int]:
+        items, retries = await with_retries(adapter.fetch, sleep)
+        return await _store_all(session, adapter, source.id, items), retries
+
+    return await run_logged(session, adapter.source_code, work, is_synthetic=adapter.is_synthetic)
+
+
+async def run_logged(
+    session: AsyncSession,
+    source_code: str,
+    work: Callable[[Source], Awaitable[tuple[Counts, int]]],
+    *,
+    is_synthetic: bool = False,
+) -> CollectionRun:
+    """Runs one import in a transaction under a lock, and records how it went.
+
+    `work` returns its counts and how often it had to retry.
+    """
+    source = await session.scalar(select(Source).where(Source.code == source_code))
+    if source is None or not (is_synthetic or source.enabled):
+        raise SourceNotAllowed(source_code)
     source_id = source.id
     run = CollectionRun(source_id=source_id, status=RunStatus.RUNNING)
     session.add(run)
@@ -61,12 +80,11 @@ async def collect(
     error: str | None = None
     try:
         # Held until the transaction ends, so two runs of one source never overlap.
-        lock_key = func.hashtextextended(f"collect:{adapter.source_code}", 0)
+        lock_key = func.hashtextextended(f"collect:{source_code}", 0)
         if not await session.scalar(select(func.pg_try_advisory_xact_lock(lock_key))):
             status = RunStatus.SKIPPED
         else:
-            items, retries = await _fetch(adapter, sleep)
-            counts = await _store_all(session, adapter, source_id, items)
+            counts, retries = await work(await session.get_one(Source, source_id))
             status = RunStatus.PARTIAL if counts.failed else RunStatus.SUCCEEDED
             await session.execute(
                 update(Source).where(Source.id == source_id).values(last_success_at=_now())
@@ -74,7 +92,7 @@ async def collect(
     except Exception as exc:
         # One broken source must not stop the others, so the failure is logged, not raised.
         await session.rollback()
-        logger.exception("collection failed", extra={"fields": {"source": adapter.source_code}})
+        logger.exception("collection failed", extra={"fields": {"source": source_code}})
         status, error, counts = RunStatus.FAILED, type(exc).__name__, Counts()
         if isinstance(exc, TransientFetchError):
             retries = MAX_ATTEMPTS - 1
@@ -92,7 +110,7 @@ async def collect(
     await session.commit()
     logger.info(
         "collection finished",
-        extra={"fields": {"source": adapter.source_code, "status": status.value, **asdict(counts)}},
+        extra={"fields": {"source": source_code, "status": status.value, **asdict(counts)}},
     )
     return await session.get_one(CollectionRun, run_id, populate_existing=True)
 
@@ -101,11 +119,11 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
-async def _fetch(adapter: TournamentAdapter, sleep: Sleep) -> tuple[Iterable[RawItem], int]:
+async def with_retries[T](call: Callable[[], Awaitable[T]], sleep: Sleep) -> tuple[T, int]:
     attempt = 0
     while True:
         try:
-            return await adapter.fetch(), attempt
+            return await call(), attempt
         except TransientFetchError:
             attempt += 1
             if attempt == MAX_ATTEMPTS:

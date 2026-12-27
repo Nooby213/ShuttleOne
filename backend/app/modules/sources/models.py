@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 from uuid import UUID, uuid4
 
@@ -75,6 +75,9 @@ class Source(Base):
     allowlisted_hosts: Mapped[list[str]] = mapped_column(
         ARRAY(String(255)), server_default=text("'{}'")
     )
+    # What the approval rests on: the licence or agreement, and the day someone read it.
+    policy_url: Mapped[str | None] = mapped_column(Text)
+    policy_checked_on: Mapped[date | None]
     poll_interval_seconds: Mapped[int | None]
     last_success_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -125,3 +128,17 @@ class CollectionRun(Base):
     error_class: Mapped[str | None] = mapped_column(String(100))
 
     source: Mapped[Source] = relationship()
+
+
+class DatasetRelease(Base):
+    """One version of a published file. The hash tells a new date from new content."""
+
+    __tablename__ = "dataset_releases"
+    __table_args__ = (UniqueConstraint("source_id", "file_sha256"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    source_id: Mapped[UUID] = mapped_column(ForeignKey("sources.id"))
+    modified_on: Mapped[date]
+    file_sha256: Mapped[str] = mapped_column(String(64))
+    row_count: Mapped[int]
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
