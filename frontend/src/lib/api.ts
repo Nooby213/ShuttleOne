@@ -9,7 +9,7 @@ const TIMEOUT_MS = 3000;
 const MAX_CALENDAR_PAGES = 5;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(
     path: string,
     readonly status: number,
@@ -18,14 +18,19 @@ class ApiError extends Error {
   }
 }
 
-async function getJson(path: string): Promise<unknown> {
+export async function callApi(path: string, init: RequestInit = {}): Promise<Response> {
   const baseUrl = process.env.API_BASE_URL ?? "http://localhost:8000";
   const response = await fetch(`${baseUrl}/api/v1${path}`, {
+    ...init,
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!response.ok) throw new ApiError(path, response.status);
-  return response.json();
+  return response;
+}
+
+async function getJson(path: string): Promise<unknown> {
+  return (await callApi(path)).json();
 }
 
 /** Returns null when the API is unavailable, so a page can say so instead of failing. */
