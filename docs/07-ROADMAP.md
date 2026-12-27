@@ -35,7 +35,8 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [ ] D1-04 statistics page and scheduled refresh. Ask the publisher about the 2022/2023 break before showing a trend.
 - [ ] D1-05 facility list page.
 - [ ] D1-06 admin tournament entry and file upload, so real tournaments appear without a provider's permission.
-- [ ] BKPLAY, badmintongame and shop collectors: each starts when its operator agrees.
+- [ ] D1-07 BKPLAY and badmintongame collectors, for the owner's personal local use only; refuse to run elsewhere.
+- [ ] D1-08 badmintonmarket and badmintonmania prices under the same condition (feeds M4).
 
 ## M2 — brackets and live demo
 - [ ] T04/T05 model for divisions/stages/entries/matches/slots/games/standings; synthetic group and elimination fixtures.
