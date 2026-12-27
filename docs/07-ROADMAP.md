@@ -22,9 +22,9 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [x] M0-06 synthetic data generator and fixture documentation, staging/demo banner. Gate: clean setup commands verified, tests pass, no external requests.
 
 ## M1 — nationwide tournaments
-- [ ] T01/T02 schema and list/detail APIs, deterministic pagination, dates/KST filters, OpenAPI.
+- [x] T01/T02 schema and list/detail APIs, deterministic pagination, dates/KST filters, OpenAPI.
 - [ ] T03 collector interface, normalization, source identity, validation, upsert, hash, collection logs, merge candidate. Import two synthetic source fixtures and confirm 2→1 merge only after review.
-- [ ] T01 frontend responsive list/calendar, filters and labels; T02 detailed source links and last updated.
+- [x] T01 frontend responsive list/calendar, filters and labels; T02 detailed source links and last updated.
 - [ ] ADM01 source + duplicate/refetch UI with RBAC when available, otherwise local dev-only management.
 - [ ] authorized single source integration only after approval; fallback demo. Acceptance: duplicate poll is idempotent, one source failure doesn't break list.
 

@@ -67,6 +67,52 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_USER: shuttleone
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: shuttleone
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U shuttleone" --health-interval 3s --health-retries 20
+    env:
+      SHUTTLEONE_DATABASE_URL: postgresql+psycopg://shuttleone:disposable-ci-only@localhost:5432/shuttleone
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Start the API with demo data
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run alembic upgrade head
+          uv run python -m app.seed
+          uv run python -m app.demo.load
+          nohup uv run uvicorn --factory app.main:create_app --no-access-log > /tmp/api.txt 2>&1 &
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8000/api/v1/health/ready
+      - working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          pnpm build
+          pnpm test:e2e
+      - if: failure()
+        run: cat /tmp/api.txt
+
   secrets:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
