@@ -40,6 +40,9 @@ erDiagram
 | merge_candidates | first_id < second_id (unique pair), title_similarity, same_venue, status PENDING/APPROVED/REJECTED, merged_id, decided_at. A person decides; a decided pair is never proposed again. |
 | venues/courts | venue id, address, lat/lon nullable, court id, venue_id, label, capacity/usage details optional. Court uniqueness scoped by venue. |
 | divisions | tournament_id, discipline MS/WS/MD/WD/XD nullable, discipline_label, age_group, grade S/A/B/C/D/BEGINNER nullable, grade_label, eligibility_text, sort_order, ruleset_id nullable (M2); raw labels retained, source structure may differ. |
+| draws | One event of an imported tournament, as its source showed it ([ADR 015](adr/015-draw-snapshots.md)): tournament_id, source_id, source_key (unique together), discipline nullable, discipline_label, label, sort_order, team_count, complete, origin_url, content_hash, observed_at (null until it is first read). Replaced as a whole when the source changes. |
+| draw_entries / draw_standings / draw_matches | Children of a draw. Entry: position, club, number (when a club has several entries), placement; never a player name. Standing: group, rank and points as the source shows them. Match: stage GROUP/KNOCKOUT, round, status SCHEDULED/IN_PROGRESS/FINISHED/BYE, winner, two entries or placeholders, scores_a/scores_b, scheduled_at, venue, court. |
+| *rulesets to group_standings below (planned)* | For matches that ShuttleOne runs itself (M3), not for imported tournaments. |
 | rulesets | name, games_to_win, target_points nullable, win_margin nullable, cap nullable, tie_break_policy/source_reference, version; no assumed universal scoring rules. |
 | stages | division_id, type GROUP/ELIMINATION/OTHER, order, label, source_key. |
 | entries | division_id, display_name, source_team_ref, status, public_visibility; no ambiguous global person ID. |
@@ -73,12 +76,15 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 |---|---|
 | GET /tournaments?q=&region=&from=&to=&status=&registration_status=&tournament_type=&grade=&discipline=&sort=&cursor=&limit= | Filter/page tournaments. Repeat a parameter for alternatives. Dates match by overlap; discipline and grade must match in one division. Returns items, total, next_cursor |
 | GET /tournaments/{id} | detail with divisions, sources, capabilities, and conflicts between merged sources. The ID of a merged tournament returns the one it was merged into |
-| GET /tournaments/{id}/matches?division_id=&stage_id=&court_id=&status=&cursor= | schedule / live snapshots |
-| GET /divisions/{id}/bracket | stages, slots, progression, feeder references |
-| GET /divisions/{id}/standings | official or clearly labeled calculated standings |
-| GET /matches/{id} | versioned score snapshot + metadata |
-| GET /tournaments/{id}/live/stream | SSE (contract in 04), authorization for restricted view |
-| GET /tournaments/{id}/results | official/provisional outcomes |
+| GET /tournaments/{id}/draws | events of a tournament with placements and how many matches are finished; includes tournaments merged into it |
+| GET /draws/{id} | groups with standings and matches, knockout rounds, placements, source link, observed_at |
+| GET /tournaments/{id}/club-matches?club= | matches of the clubs whose name contains the text, by time; at most 300, `truncated` says when there are more |
+| GET /tournaments/{id}/matches?division_id=&stage_id=&court_id=&status=&cursor= (planned) | schedule / live snapshots |
+| GET /divisions/{id}/bracket (planned) | stages, slots, progression, feeder references |
+| GET /divisions/{id}/standings (planned) | official or clearly labeled calculated standings |
+| GET /matches/{id} (planned) | versioned score snapshot + metadata |
+| GET /tournaments/{id}/live/stream (planned) | SSE (contract in 04), authorization for restricted view |
+| GET /tournaments/{id}/results (planned) | official/provisional outcomes |
 | GET /players/statistics?year=&category= | yearly totals and the provinces of one year (latest by default) from the open file, split by sex. `comparable_from` marks a change in what was counted. 404 when nothing was collected |
 | GET /players/statistics/districts?province= | players, clubs and ages for the country or one province from BKPLAY, with its districts and up to 30 daily snapshots. Personal source: 404 outside local and test |
 | GET /products?q=&brand=&weight_class=&category=&cursor= | normalized product search |

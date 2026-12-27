@@ -39,10 +39,11 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [ ] D1-08 badmintonmarket and badmintonmania prices under the same condition (feeds M4).
 
 ## M2 — brackets and live demo
-- [ ] T04/T05 model for divisions/stages/entries/matches/slots/games/standings; synthetic group and elimination fixtures.
-- [ ] bracket and table API; 8-team demo with BYE plus group stage→knockout; test feeder graph.
-- [ ] match list and detail, stage tabs, court times and results; mobile & desktop.
-- [ ] T06 match event revisions, transactional outbox, cursor, SSE replay+heartbeat+fallback, demo sender dev-only.
+Changed on 2026-12-28: imported draws are snapshots of the source ([ADR 015](adr/015-draw-snapshots.md)). The match engine with rulesets and a feeder graph moves to M3 (CL06), where ShuttleOne runs the matches.
+- [x] T04/T05 draws, entries, standings and matches from BKPLAY and badmintongame, clubs only; synthetic draws for the demo.
+- [x] API and pages for the draws of a tournament, one draw (groups, bracket, results) and the matches of one club.
+- [ ] Check the markup of matches in progress on a real tournament day.
+- [ ] T06 (with M3) match event revisions, transactional outbox, cursor, SSE replay+heartbeat+fallback, demo sender dev-only.
 - [ ] unit integration E2E duplicate/out-of-order/correction/reconnect/downstream conflicts. Gate: demo explicitly labeled, no fabricated real scores.
 
 
