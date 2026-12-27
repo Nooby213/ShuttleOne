@@ -1,0 +1,148 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+
+import { PriceChart } from "@/components/price-chart";
+import { getPriceHistory, getProduct } from "@/lib/api";
+import { formatDateTime } from "@/lib/dates";
+import {
+  type Category,
+  formatWon,
+  type Offer,
+  type PriceSeries,
+  shopLines,
+  type Variant,
+  variantLabel,
+} from "@/lib/products";
+
+const loadProduct = cache(getProduct);
+
+export async function generateMetadata({ params }: PageProps<"/products/[id]">): Promise<Metadata> {
+  const product = await loadProduct((await params).id);
+  return { title: typeof product === "string" ? "용품" : product.name };
+}
+
+function shippingText(offer: Offer): string {
+  if (offer.shipping_fee === null) return "배송비 미확인";
+  return offer.shipping_fee === 0 ? "무료 배송" : `배송비 ${formatWon(offer.shipping_fee)} 포함`;
+}
+
+function OfferRow({ offer }: { offer: Offer }) {
+  const dimmed = !offer.in_stock || offer.stale;
+  return (
+    <li className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 py-4">
+      <div className="min-w-0 flex-1 basis-64">
+        <p className="font-bold">
+          {offer.shop}
+          {offer.lowest && (
+            <span className="ml-2 rounded-md bg-mint/25 px-2 py-0.5 text-sm text-court-deep">
+              최저가
+            </span>
+          )}
+          {!offer.in_stock && (
+            <span className="ml-2 rounded-md bg-canvas px-2 py-0.5 text-sm text-muted">품절</span>
+          )}
+        </p>
+        <a
+          href={offer.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-court underline"
+        >
+          {offer.title} (쇼핑몰)
+        </a>
+        {offer.option_label && <p className="text-sm">옵션: {offer.option_label}</p>}
+        <p className="text-sm text-muted">
+          {formatDateTime(offer.observed_at)} 확인
+          {offer.stale && ", 오래된 가격이라 최저가에서 뺐어요"}
+        </p>
+      </div>
+      <div className={`ml-auto text-right ${dimmed ? "text-muted" : ""}`}>
+        <p className="text-xl font-extrabold whitespace-nowrap tabular-nums">
+          {formatWon(offer.total ?? offer.price)}
+        </p>
+        <p className="text-sm text-muted">{shippingText(offer)}</p>
+        {offer.list_price !== null && (
+          <p className="text-sm text-muted">
+            정가 <s className="tabular-nums">{formatWon(offer.list_price)}</s>
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
+
+function VariantSection({
+  variant,
+  category,
+  history,
+}: {
+  variant: Variant;
+  category: Category;
+  history: PriceSeries[] | null;
+}) {
+  const label = variantLabel(variant, category);
+  const lines = history && shopLines(variant.offers, history);
+  return (
+    <section aria-label={label} className="rounded-xl border border-line bg-white p-5">
+      <h2 className="text-xl font-bold">{label}</h2>
+      <ul className="mt-2 divide-y divide-line">
+        {variant.offers.map((offer) => (
+          <OfferRow key={offer.id} offer={offer} />
+        ))}
+      </ul>
+      <h3 className="mt-4 mb-3 font-bold">가격 변동 (배송비 제외)</h3>
+      {lines ? (
+        <PriceChart lines={lines} label={label} />
+      ) : (
+        <p role="alert">가격 기록을 불러오지 못했어요.</p>
+      )}
+    </section>
+  );
+}
+
+export default async function ProductPage({ params }: PageProps<"/products/[id]">) {
+  const { id } = await params;
+  const product = await loadProduct(id);
+  if (product === "not-found") notFound();
+  if (product === "unavailable") {
+    return (
+      <div role="alert" className="mx-auto max-w-5xl px-5 py-20">
+        <h1 className="text-3xl font-bold">상품 정보를 불러오지 못했어요</h1>
+        <p className="mt-3 text-muted">잠시 후 새로고침해 주세요.</p>
+      </div>
+    );
+  }
+  const history = await getPriceHistory(id);
+  const unknownWeight =
+    product.category === "RACKET" &&
+    product.variants.length > 1 &&
+    product.variants.some((variant) => variant.weight_class === null);
+  return (
+    <article className="mx-auto max-w-5xl px-5 py-8">
+      <Link href="/products" className="font-bold text-court underline">
+        상품 목록
+      </Link>
+      <h1 className="mt-6 text-3xl font-extrabold">{product.name}</h1>
+      <p className="mt-2 text-muted">
+        쇼핑몰이 밝힌 옵션이 같은 가격끼리만 최저가를 매겨요. 색상은 다를 수 있어요.
+      </p>
+      {unknownWeight && (
+        <p role="note" className="mt-4 rounded-xl border-2 border-deadline bg-white p-4 font-bold">
+          무게를 밝히지 않은 상품이 있어 따로 모았어요. 사기 전에 쇼핑몰에서 무게를 확인하세요.
+        </p>
+      )}
+      <div className="mt-6 space-y-6">
+        {product.variants.map((variant) => (
+          <VariantSection
+            key={variantLabel(variant, product.category)}
+            variant={variant}
+            category={product.category}
+            history={history}
+          />
+        ))}
+      </div>
+    </article>
+  );
+}

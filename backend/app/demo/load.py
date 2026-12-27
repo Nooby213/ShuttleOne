@@ -1,4 +1,4 @@
-"""Replace the demo tournaments in the database: `uv run python -m app.demo.load`.
+"""Replace the demo tournaments and prices in the database: `uv run python -m app.demo.load`.
 
 This also clears what the synthetic sources imported (`python -m app.collectors`). Dates are
 relative to today, so run it again when the demo looks old.
@@ -19,6 +19,7 @@ from app.core.clock import kst_today
 from app.core.config import DataMode, get_settings
 from app.core.database import create_engine
 from app.demo.generator import DEFAULT_COUNT, DEFAULT_SEED, generate_dataset
+from app.demo.prices import load_prices
 from app.demo.schemas import DemoDataset, DemoTournament
 from app.modules.regions.models import Region
 from app.modules.sources.models import EntityType, Source, SourceRecord
@@ -101,6 +102,8 @@ async def main(reference_date: date, count: int) -> None:
     try:
         async with AsyncSession(engine) as session:
             await load_dataset(session, generate_dataset(DEFAULT_SEED, reference_date, count))
+            await load_prices(session, reference_date)
+            await session.commit()
     finally:
         await engine.dispose()
     sys.stdout.write(f"loaded {count} demo tournaments around {reference_date}\n")

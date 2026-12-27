@@ -31,9 +31,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <Link href="/" aria-label="셔틀원 홈">
               <Logo />
             </Link>
-            <nav aria-label="주 메뉴">
+            <nav aria-label="주 메뉴" className="flex gap-6">
               <Link href="/tournaments" className="block py-3 font-bold hover:text-mint">
                 대회
+              </Link>
+              <Link href="/products" className="block py-3 font-bold hover:text-mint">
+                용품
               </Link>
             </nav>
           </div>

@@ -11,7 +11,7 @@ from collections.abc import Awaitable, Callable
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.collectors import badmintongame, bkplay, open_data
+from app.collectors import badmintongame, badmintonmania, badmintonmarket, bkplay, open_data
 from app.collectors.pipeline import collect
 from app.collectors.synthetic import ADAPTERS, ensure_synthetic_sources
 from app.core.config import DataMode, get_settings
@@ -24,6 +24,8 @@ REAL_SOURCES: dict[str, Callable[[AsyncSession], Awaitable[CollectionRun]]] = {
     bkplay.STATISTICS_CODE: bkplay.collect_statistics,
     bkplay.TOURNAMENTS_CODE: bkplay.collect_tournaments,
     badmintongame.SOURCE_CODE: badmintongame.collect_tournaments,
+    badmintonmarket.SOURCE_CODE: badmintonmarket.collect_prices,
+    badmintonmania.SOURCE_CODE: badmintonmania.collect_prices,
 }
 
 

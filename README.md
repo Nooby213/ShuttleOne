@@ -2,7 +2,7 @@
 
 배드민턴의 모든 것, 하나로. 전국 배드민턴 대회 정보와 동호회 경기 운영을 한곳에 모으는 서비스입니다.
 
-> 개발 중인 데모입니다. 화면에 표시되는 대회는 모두 가상 데이터입니다. 실제 데이터는 이용 조건을 확인한 출처부터 수집합니다.
+> 개발 중인 데모입니다. 기본 설정에서 화면에 표시되는 정보는 모두 가상 데이터입니다. 실제 데이터는 이용 조건을 확인한 출처부터 수집합니다.
 
 ## 필요한 도구
 
@@ -75,5 +75,7 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 `uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다.
 
 `uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 이 세 출처는 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 대회 대신 실제 대회가 보입니다.
+
+`uv run python -m app.collectors badmintonmarket badmintonmania`는 두 쇼핑몰의 라켓, 스트링, 셔틀콕 가격을 모아 http://localhost:3000/products 에서 비교합니다. 조건은 위와 같습니다. 쇼핑몰에 부담을 주지 않도록 3초에 한 쪽씩, 한 번에 쇼핑몰마다 최대 300개 상품을 읽으므로 20분쯤 걸립니다. 처음에는 세 번 실행해야 모든 상품이 채워집니다.
 
 출처별 상태는 [조사 문서](docs/DATA_SOURCE_POC.md)에 있습니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
