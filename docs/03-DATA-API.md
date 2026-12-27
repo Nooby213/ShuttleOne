@@ -52,10 +52,10 @@ erDiagram
 | athlete_statistics | source_id, release_id (newest release that contained the row), sport, category PLAYER/COACH, year, region_label as written, region_id nullable, male_count, female_count, person_count = male + female; unique(source_id, sport, category, year, region_label). Never add up two sources. |
 | district_statistics | release_id, province_label, district_label (primary key together), region_id nullable, player_count = male + female, age_counts (JSON), club_count nullable. One full snapshot per day whose values differ; never sum across releases. |
 | facilities (planned) | source_id, name, road_address, address, lat/lon, phone, weekday hours, closed_days, fee, court_count, kind, data_as_of. The API has no ID, so name + road address is the key and collisions are recorded. |
-| brands/products | brand id, name/alias; product id, brand_id, model_code nullable, name, category, generation; source provenance. |
-| product_variants | product_id, variant_key, weight_class, grip_size, color, string_option, other_attributes; unique(product_id,variant_key). Distinguish model and sellable option. |
-| stores/offers | store id/name; offer id, store_id, variant_id, external_id, url, listed_price, shipping_fee nullable, stock_status, option_label, observed_at, last_success_at; unique(store_id,external_id,option identity). |
-| price_history | offer_id, observed_at, listed_price, shipping_fee nullable, stock_status; record only actual observations, do not interpolate. |
+| products | category RACKET/STRING/SHUTTLECOCK, brand code, model_key (the name without brand, options and sales talk), name, is_synthetic; unique(is_synthetic, category, brand, model_key). Brand names and aliases are code (`products/words.py`), not a table, until they need editing without a release. |
+| listings | a product page at one shop: source_id, external_id, category, title, url, shown_price and shown_sold_out (from the shop's list, to notice changes), brand_label, list_price, shipping_fee and free_shipping_from (null when not stated), observed_at, delisted_at; unique(source_id, external_id). |
+| offers | one option of a listing: listing_id, product_id, option_label as written, strung/weight_class/grip_size/pack/color (null when not stated), price, in_stock, observed_at, removed_at; unique(listing_id, option_label, strung). A variant is not stored: it is the group of a product's offers with equal weight, grip, pack and strung. |
+| price_history | offer_id, observed_at (primary key together), price, in_stock. A row only when either differs from before; offers.observed_at says how long the last one was confirmed. Never interpolate. |
 | users | id, provider subject/credential reference, created_at, role, status; email protected. |
 | favorites | user_id, target_type, target_id; enforce referential integrity via typed associations or explicit validation. |
 | alert_rules | user_id, target_type/id, event_type, threshold nullable, channel, enabled, last_sent_at. |
@@ -79,12 +79,11 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 | GET /matches/{id} | versioned score snapshot + metadata |
 | GET /tournaments/{id}/live/stream | SSE (contract in 04), authorization for restricted view |
 | GET /tournaments/{id}/results | official/provisional outcomes |
+| GET /products?q=&category=&brand=&min_shops=&sort=&page=&limit= | normalized product search; items, total, brands with counts. lowest_total includes shipping and is null when shipping is unknown |
+| GET /products/{id} | variants with their offers. `lowest` is decided within one variant that two shops sell, never for sold out offers, offers not seen for 7 days or unknown shipping |
+| GET /products/{id}/prices | observed price changes for each offer |
 | GET /players/statistics?year=&category= | yearly totals and the provinces of one year (latest by default) from the open file, split by sex. `comparable_from` marks a change in what was counted. 404 when nothing was collected |
 | GET /players/statistics/districts?province= | players, clubs and ages for the country or one province from BKPLAY, with its districts and up to 30 daily snapshots. Personal source: 404 outside local and test |
-| GET /products?q=&brand=&weight_class=&category=&cursor= | normalized product search |
-| GET /products/{id} | spec/variants/provenance |
-| GET /variants/{id}/offers | comparable options, stock and price |
-| GET /offers/{id}/prices?from=&to= | observed price records |
 | GET /courts?lat=&lon=&radius_km= | bounded nearby lookup (P2) |
 | GET /me/favorites | own interest list |
 | POST /me/favorites, DELETE /me/favorites/{id} | add/remove interest |

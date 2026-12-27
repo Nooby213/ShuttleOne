@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { PriceSeries, ProductDetail, ProductPage } from "./products";
 import type { DistrictStatistics, RegistrationStatistics } from "./statistics";
 import type { TournamentDetail, TournamentPage, TournamentSummary } from "./tournaments";
 
@@ -97,6 +98,30 @@ async function getOne<T>(path: string): Promise<T | "not-found" | "unavailable">
     if (error instanceof ApiError && error.status === 404) return "not-found";
     console.error("failed to load", path, error);
     return "unavailable";
+  }
+}
+
+/** Returns null when the API is unavailable or refuses the query. */
+export async function getProducts(query: URLSearchParams): Promise<ProductPage | null> {
+  try {
+    return (await getJson(`/products?${query}`)) as ProductPage;
+  } catch (error) {
+    console.error("failed to load products", error);
+    return null;
+  }
+}
+
+export async function getProduct(id: string): Promise<ProductDetail | "not-found" | "unavailable"> {
+  if (!UUID.test(id)) return "not-found";
+  return getOne<ProductDetail>(`/products/${id}`);
+}
+
+export async function getPriceHistory(id: string): Promise<PriceSeries[] | null> {
+  try {
+    return ((await getJson(`/products/${id}/prices`)) as { items: PriceSeries[] }).items;
+  } catch (error) {
+    console.error("failed to load prices", error);
+    return null;
   }
 }
 

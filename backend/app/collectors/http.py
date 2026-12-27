@@ -35,10 +35,12 @@ class SourceClient:
         *,
         sleep: Sleep = asyncio.sleep,
         transport: httpx.AsyncBaseTransport | None = None,
+        interval: float = MIN_INTERVAL_SECONDS,
     ) -> None:
         self.allowed_hosts = frozenset(allowed_hosts)
         self.retries = 0
         self._sleep = sleep
+        self._interval = interval
         self._started = False
         self._client = httpx.AsyncClient(timeout=TIMEOUT, transport=transport)
 
@@ -68,7 +70,7 @@ class SourceClient:
 
         async def send() -> bytes:
             if self._started:
-                await self._sleep(MIN_INTERVAL_SECONDS)
+                await self._sleep(self._interval)
             self._started = True
             try:
                 async with self._client.stream(method, url, params=params, data=data) as response:

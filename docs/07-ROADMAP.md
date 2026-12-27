@@ -36,7 +36,7 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [ ] D1-05 facility list page.
 - [ ] D1-06 admin tournament entry and file upload, so real tournaments appear without a provider's permission.
 - [x] D1-07 BKPLAY and badmintongame collectors, for the owner's personal local use only; refuse to run elsewhere.
-- [ ] D1-08 badmintonmarket and badmintonmania prices under the same condition (feeds M4).
+- [x] D1-08 badmintonmarket and badmintonmania prices under the same condition (feeds M4). Rackets, strings and shuttlecocks.
 
 ## M2 — brackets and live demo
 - [ ] T04/T05 model for divisions/stages/entries/matches/slots/games/standings; synthetic group and elimination fixtures.
@@ -56,9 +56,9 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [ ] Gate: viable independent club MVP with auth, privacy, operator usability, scoring conflict & correction tests. Club results explicitly not official. External feed rights do not block release of own club if other release gates pass.
 
 ## M4 — shopping
-- [ ] S01 catalog and aliases, products/variants, source/store offers, validated money.
-- [ ] S02 matching and admin review, compare compatible variant only; missing shipping, stock, coupon handling.
-- [ ] S03 price snapshots/history, search UI, price graph; authorized partner connector if available.
+- [x] S01 catalog and aliases, products/variants, source/store offers, validated money.
+- [ ] S02 matching (done), admin review of unclear matches (open), compare compatible variant only; missing shipping and stock (done), coupons (not collected).
+- [x] S03 price history, search UI, price graph. Target price alert is open.
 - [ ] S04 confirmed brand specs, image rights. Gate: example matching of different titles without conflating PLAY/PRO or 3U/4U, stable performance.
 
 ## M5 — alerts and statistics
