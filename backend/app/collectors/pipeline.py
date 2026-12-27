@@ -164,12 +164,14 @@ async def store_all(
     is_synthetic: bool = False,
 ) -> Counts:
     counts = Counts()
-    regions = {region.code: region.id for region in await session.scalars(select(Region))}
+    regions = await region_ids(session)
     for position, raw in enumerate(items):
         try:
             item = normalize(raw)
             async with session.begin_nested():
-                outcome = await _store(session, source_id, regions, item, is_synthetic)
+                outcome = await store_item(
+                    session, source_id, regions, item, is_synthetic=is_synthetic
+                )
         except (ValueError, KeyError, TypeError, IntegrityError, DataError) as exc:
             counts.failed += 1
             # Name the position and the error type, never the content.
@@ -184,13 +186,22 @@ async def store_all(
     return counts
 
 
-async def _store(
+async def region_ids(session: AsyncSession) -> dict[str, UUID]:
+    return {region.code: region.id for region in await session.scalars(select(Region))}
+
+
+async def store_item(
     session: AsyncSession,
     source_id: UUID,
     regions: dict[str, UUID],
     item: NormalizedTournament,
-    is_synthetic: bool,
+    *,
+    is_synthetic: bool = False,
+    clear_missing: bool = False,
 ) -> str:
+    """Returns the name of the count it belongs to. `clear_missing` lets None erase a value, for a
+    person who emptied a field on purpose.
+    """
     content_hash = item.content_hash()
     record = await session.scalar(
         select(SourceRecord).where(
@@ -213,7 +224,8 @@ async def _store(
     if not changed:
         return "unchanged"
     record.content_hash = content_hash
-    record.origin_url = str(item.origin_url) if item.origin_url else record.origin_url
+    if item.origin_url or clear_missing:
+        record.origin_url = str(item.origin_url) if item.origin_url else None
 
     tournament = None
     if known:
@@ -230,13 +242,18 @@ async def _store(
             source_links=[TournamentSource(record=record)],
         )
         session.add(tournament)
-    _apply(tournament, item, regions)
+    _apply(tournament, item, regions, clear_missing)
     await session.flush()
     await propose_duplicates(session, tournament, source_id)
     return "updated" if known else "created"
 
 
-def _apply(tournament: Tournament, item: NormalizedTournament, regions: dict[str, UUID]) -> None:
+def _apply(
+    tournament: Tournament,
+    item: NormalizedTournament,
+    regions: dict[str, UUID],
+    clear_missing: bool,
+) -> None:
     tournament.title = item.title
     tournament.start_date = item.start_date
     tournament.end_date = item.end_date
@@ -252,13 +269,13 @@ def _apply(tournament: Tournament, item: NormalizedTournament, regions: dict[str
     }
     for name, value in optional.items():
         # A value that disappears is more often a parsing problem than a correction: keep it.
-        if value is not None:
+        if value is not None or clear_missing:
             setattr(tournament, name, value)
 
     fields = ("discipline", "discipline_label", "age_group", "grade", "grade_label")
     current = [tuple(getattr(row, name) for name in fields) for row in tournament.divisions]
     wanted = [tuple(getattr(row, name) for name in fields) for row in item.divisions]
-    if wanted and wanted != current:
+    if wanted != current and (wanted or clear_missing):
         tournament.divisions = [
             Division(**row.model_dump(), sort_order=order)
             for order, row in enumerate(item.divisions)

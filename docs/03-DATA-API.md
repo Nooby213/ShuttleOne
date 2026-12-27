@@ -92,6 +92,9 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 | GET /admin/collection-runs | protected monitoring |
 | GET /admin/sources, GET /admin/merge-candidates?status= | protected review lists |
 | POST /admin/merge-candidates/{id}/approve, /reject or /reopen | protected decision; approve takes keep_id |
+| GET, POST /admin/tournaments; GET, PUT, DELETE /admin/tournaments/{id} | protected, audited entries of the source `manual`; values are text and read like a file's cells; 409 for the same title and start date |
+| POST /admin/tournament-imports?dry_run= | protected; the body is the .xlsx or CSV file (1 MB, 300 rows); a dry run, the default, only reports each row as created, updated, unchanged or invalid; an empty cell keeps the stored value |
+| GET /admin/tournament-template | protected; empty .xlsx with the columns above and a guide sheet |
 | POST /admin/sources/{code}/retry | bounded, audited job trigger |
 
 Until accounts exist, /admin is served only with `SHUTTLEONE_LOCAL_ADMIN=true` in local or test, to a localhost host name and with the `X-ShuttleOne-Admin: 1` header. No anonymous mutation of external score. External organizer direct scoring is out of scope until separate authority exists. Authenticated club scoring is a separate first-party P1 domain with role-scoped API, versioned updates, submissions, dispute/confirmation and audit; details in 09-CLUB-PLAY.md. Admin correction is internal and audited; official external result not silently overwritten. Error shape { "error": { "code": "VALIDATION_ERROR", "message": "...", "request_id":"..." } }. Cursor deterministic ordering, max page size e.g.100. Return 400/422 validation, 401/403 auth, 404 unknown, 409 conflict, 429 throttle. GET read idempotent. UTC ISO-8601, date YYYY-MM-DD, version int; source dates precise only when supplied.

@@ -33,6 +33,11 @@ const POLICY: Record<AdminSource["policy_status"], string> = {
   EXPIRED: "허가 만료",
 };
 
+function sourceKind(source: AdminSource): string {
+  if (source.code.startsWith("demo")) return "가상 데이터";
+  return source.code === "manual" ? "내가 등록한 대회" : POLICY[source.policy_status];
+}
+
 const primary = "rounded-lg bg-navy px-4 py-2.5 font-bold text-white";
 const secondary = "rounded-lg border border-line bg-white px-4 py-2.5 font-bold hover:border-court";
 const panel = "rounded-xl border border-line bg-white";
@@ -165,6 +170,9 @@ export default async function AdminPage() {
       <header>
         <h1 className="text-3xl font-extrabold">관리</h1>
         <p className="mt-2 text-muted">로그인이 없는 개발용 화면이라 내 컴퓨터에서만 켜세요.</p>
+        <Link href="/admin/tournaments" className={`${primary} mt-5 inline-block`}>
+          대회 직접 등록
+        </Link>
       </header>
 
       <Section id="candidates" title={`같은 대회인지 확인 (${pending.length})`}>
@@ -198,7 +206,7 @@ export default async function AdminPage() {
               <div>
                 <strong>{source.name}</strong>
                 <span className="block text-sm text-muted">
-                  {source.code.startsWith("demo") ? "가상 데이터" : POLICY[source.policy_status]}
+                  {sourceKind(source)}
                   {source.last_success_at &&
                     `, ${formatDateTime(source.last_success_at)}에 마지막으로 가져옴`}
                 </span>
