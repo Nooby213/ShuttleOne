@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.core.database import create_engine
 from app.modules.regions.models import Region
-from app.modules.sources.models import AccessMode, PolicyStatus, Source
+from app.modules.sources.models import AccessMode, PolicyStatus, Source, UsageScope
 
 # (code, official name, short name) in the order shown to users. Gwangju and Jeonnam merged on
 # 2026-07-01, which leaves 16 provinces: see docs/05-SOURCES.md.
@@ -37,8 +37,6 @@ PROVINCES = [
 
 # Candidates from docs/05-SOURCES.md. None of them is approved, so none can be collected.
 SOURCES = [
-    ("bkplay", "BKPLAY", "https://sfa.bkplay.kr/tournament/area/list.do"),
-    ("badmintongame", "전국배드민턴대회", "https://www.badmintongame.co.kr/"),
     ("sponet", "스포넷", "https://play.google.com/store/apps/details?id=com.osn.sponet"),
     ("kba-results", "전문체육 경기 결과", "https://result.sports.or.kr/BM/INF500_1.do"),
     ("sports-portal", "스포츠지원포털", "https://g1.sports.or.kr/stat/stat06.do"),
@@ -66,6 +64,50 @@ OPEN_DATA_SOURCES: list[dict[str, Any]] = [
     },
 ]
 
+# Collected for the owner's own use on their own machine, which the pipeline enforces. The terms
+# bar commercial use and passing the data on. See docs/DATA_COLLECTION_STRATEGY.md.
+_PERSONAL = {
+    "access_mode": AccessMode.HTML,
+    "policy_status": PolicyStatus.APPROVED,
+    "enabled": True,
+    "usage_scope": UsageScope.PERSONAL,
+    "policy_checked_on": date(2026, 12, 27),
+}
+_BKPLAY = {
+    "allowlisted_hosts": ["sfa.bkplay.kr"],
+    "policy_url": "https://sfa.bkplay.kr/terms/use.do",
+}
+PERSONAL_SOURCES: list[dict[str, Any]] = [
+    {
+        **_PERSONAL,
+        **_BKPLAY,
+        "code": "bkplay",
+        "name": "BKPLAY",
+        "base_url": "https://sfa.bkplay.kr/tournament/area/list.do",
+        "capabilities": ["tournaments"],
+        "poll_interval_seconds": 43_200,
+    },
+    {
+        **_PERSONAL,
+        **_BKPLAY,
+        "code": "bkplay-statistics",
+        "name": "BKPLAY 등록 현황",
+        "base_url": "https://sfa.bkplay.kr/org/statistics/member.do?viewType=AGE",
+        "capabilities": ["district_statistics"],
+        "poll_interval_seconds": 86_400,
+    },
+    {
+        **_PERSONAL,
+        "code": "badmintongame",
+        "name": "전국배드민턴대회",
+        "base_url": "https://www.badmintongame.co.kr/",
+        "capabilities": ["tournaments"],
+        "allowlisted_hosts": ["www.badmintongame.co.kr"],
+        "poll_interval_seconds": 43_200,
+        "policy_url": "https://www.badmintongame.co.kr/bbs/content.php?co_id=provision",
+    },
+]
+
 
 async def seed_reference_data(session: AsyncSession) -> None:
     for order, (code, name, short_name) in enumerate(PROVINCES, start=1):
@@ -83,6 +125,17 @@ async def seed_reference_data(session: AsyncSession) -> None:
             .values(id=uuid4(), **values)
             .on_conflict_do_nothing(index_elements=[Source.code])
         )
+    for values in PERSONAL_SOURCES:
+        # Databases from before this list hold some of these as unchecked candidates.
+        await session.execute(
+            insert(Source)
+            .values(id=uuid4(), **values)
+            .on_conflict_do_update(
+                index_elements=[Source.code],
+                set_=values,
+                where=Source.policy_status == PolicyStatus.NOT_CHECKED,
+            )
+        )
     await session.commit()
 
 
@@ -93,9 +146,8 @@ async def main() -> None:
             await seed_reference_data(session)
     finally:
         await engine.dispose()
-    sys.stdout.write(
-        f"seeded {len(PROVINCES)} regions and {len(SOURCES) + len(OPEN_DATA_SOURCES)} sources\n"
-    )
+    sources = len(SOURCES) + len(OPEN_DATA_SOURCES) + len(PERSONAL_SOURCES)
+    sys.stdout.write(f"seeded {len(PROVINCES)} regions and {sources} sources\n")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,10 @@ class ResponseRejected(Exception):
     """An answer that asking again will not improve."""
 
 
+class UnexpectedFormat(Exception):
+    """The page or the file no longer looks the way its collector knows it."""
+
+
 class SourceClient:
     """Follows no redirects, so an allowed host cannot send the collector somewhere else."""
 

@@ -5,6 +5,7 @@ description = "ShuttleOne API"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "alembic>=1.20.1",
+    "beautifulsoup4>=4.15.0",
     "fastapi>=0.169.0",
     "httpx>=0.29.0",
     "psycopg[binary]>=3.3.11",

@@ -7,18 +7,24 @@ Without arguments the synthetic sources run. A real source has to be named, for 
 import argparse
 import asyncio
 import sys
+from collections.abc import Awaitable, Callable
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.collectors import open_data
+from app.collectors import badmintongame, bkplay, open_data
 from app.collectors.pipeline import collect
 from app.collectors.synthetic import ADAPTERS, ensure_synthetic_sources
 from app.core.config import DataMode, get_settings
 from app.core.database import create_engine
 from app.core.logging import configure_logging
-from app.modules.sources.models import RunStatus
+from app.modules.sources.models import CollectionRun, RunStatus
 
-REAL_SOURCES = {open_data.SOURCE_CODE: open_data.collect_registrations}
+REAL_SOURCES: dict[str, Callable[[AsyncSession], Awaitable[CollectionRun]]] = {
+    open_data.SOURCE_CODE: open_data.collect_registrations,
+    bkplay.STATISTICS_CODE: bkplay.collect_statistics,
+    bkplay.TOURNAMENTS_CODE: bkplay.collect_tournaments,
+    badmintongame.SOURCE_CODE: badmintongame.collect_tournaments,
+}
 
 
 async def main(codes: list[str]) -> int:

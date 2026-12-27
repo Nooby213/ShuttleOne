@@ -19,12 +19,12 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.collectors.http import SourceClient
+from app.collectors.http import SourceClient, UnexpectedFormat
 from app.collectors.pipeline import Counts, Sleep, run_logged
+from app.collectors.region_names import REGIONS
 from app.modules.players.models import AthleteCategory, AthleteStatistic
 from app.modules.regions.models import Region
 from app.modules.sources.models import CollectionRun, DatasetRelease, Source
-from app.seed import PROVINCES
 
 SOURCE_CODE = "ksoc-registrations"
 DATASET_ID = "15175270"
@@ -33,16 +33,8 @@ SPORT = "배드민턴"
 COLUMNS = ["경기인구분", "연도", "시도", "종목", "남자", "여자", "계"]
 CATEGORIES = {"선수": AthleteCategory.PLAYER, "지도자": AthleteCategory.COACH}
 NO_REGION = "시도없음"
-REGIONS = {short_name: code for code, _, short_name in PROVINCES} | {
-    "광주": "jeonnam-gwangju",
-    "전남": "jeonnam-gwangju",
-}
 # A release that suddenly holds far fewer rows is more likely broken than true.
 MIN_SHARE_OF_LAST_RELEASE = 0.9
-
-
-class UnexpectedFormat(Exception):
-    """The page or the file no longer looks the way this collector knows it."""
 
 
 class CaptchaRequired(Exception):

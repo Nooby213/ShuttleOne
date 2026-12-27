@@ -153,7 +153,7 @@ async def test_overlapping_run_is_skipped(db: AsyncSession, engine: AsyncEngine)
 
 async def test_unapproved_provider_is_never_contacted(db: AsyncSession) -> None:
     class Real(FakeSource):
-        source_code = "bkplay"
+        source_code = "sponet"
         is_synthetic = False
 
         async def fetch(self) -> Iterable[RawItem]:

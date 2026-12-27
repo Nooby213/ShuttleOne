@@ -19,8 +19,16 @@ from app.collectors.base import (
     TransientFetchError,
 )
 from app.collectors.duplicates import propose_duplicates
+from app.core.config import Environment, get_settings
 from app.modules.regions.models import Region
-from app.modules.sources.models import CollectionRun, EntityType, RunStatus, Source, SourceRecord
+from app.modules.sources.models import (
+    CollectionRun,
+    EntityType,
+    RunStatus,
+    Source,
+    SourceRecord,
+    UsageScope,
+)
 from app.modules.tournaments.models import Division, Tournament, TournamentSource
 
 logger = logging.getLogger("shuttleone.collector")
@@ -29,7 +37,7 @@ Sleep = Callable[[float], Awaitable[None]]
 
 
 class SourceNotAllowed(Exception):
-    """The source is unknown, or it is a real provider that is not approved and enabled."""
+    """The source is unknown, or it is a real provider that may not be collected here."""
 
 
 @dataclass
@@ -50,7 +58,15 @@ async def collect(
 
     async def work(source: Source) -> tuple[Counts, int]:
         items, retries = await with_retries(adapter.fetch, sleep)
-        return await _store_all(session, adapter, source.id, items), retries
+        counts = await store_all(
+            session,
+            adapter.source_code,
+            adapter.normalize,
+            source.id,
+            items,
+            is_synthetic=adapter.is_synthetic,
+        )
+        return counts, retries
 
     return await run_logged(session, adapter.source_code, work, is_synthetic=adapter.is_synthetic)
 
@@ -68,6 +84,11 @@ async def run_logged(
     """
     source = await session.scalar(select(Source).where(Source.code == source_code))
     if source is None or not (is_synthetic or source.enabled):
+        raise SourceNotAllowed(source_code)
+    if source.usage_scope == UsageScope.PERSONAL and get_settings().environment not in (
+        Environment.LOCAL,
+        Environment.TEST,
+    ):
         raise SourceNotAllowed(source_code)
     source_id = source.id
     run = CollectionRun(source_id=source_id, status=RunStatus.RUNNING)
@@ -131,24 +152,27 @@ async def with_retries[T](call: Callable[[], Awaitable[T]], sleep: Sleep) -> tup
             await sleep(2.0**attempt)
 
 
-async def _store_all(
+async def store_all(
     session: AsyncSession,
-    adapter: TournamentAdapter,
+    source_code: str,
+    normalize: Callable[[RawItem], NormalizedTournament],
     source_id: UUID,
     items: Iterable[RawItem],
+    *,
+    is_synthetic: bool = False,
 ) -> Counts:
     counts = Counts()
     regions = {region.code: region.id for region in await session.scalars(select(Region))}
     for position, raw in enumerate(items):
         try:
-            item = adapter.normalize(raw)
+            item = normalize(raw)
             async with session.begin_nested():
-                outcome = await _store(session, adapter, source_id, regions, item)
+                outcome = await _store(session, source_id, regions, item, is_synthetic)
         except (ValueError, KeyError, TypeError, IntegrityError, DataError) as exc:
             counts.failed += 1
             # Name the position and the error type, never the content.
             fields = {
-                "source": adapter.source_code,
+                "source": source_code,
                 "position": position,
                 "error": type(exc).__name__,
             }
@@ -160,10 +184,10 @@ async def _store_all(
 
 async def _store(
     session: AsyncSession,
-    adapter: TournamentAdapter,
     source_id: UUID,
     regions: dict[str, UUID],
     item: NormalizedTournament,
+    is_synthetic: bool,
 ) -> str:
     content_hash = item.content_hash()
     record = await session.scalar(
@@ -199,7 +223,7 @@ async def _store(
         )
     if tournament is None:
         tournament = Tournament(
-            is_synthetic=adapter.is_synthetic,
+            is_synthetic=is_synthetic,
             divisions=[],
             source_links=[TournamentSource(record=record)],
         )
