@@ -1,6 +1,4 @@
-"""Replace the demo tournaments, their draws and the demo statistics in the database.
-
-Run it with `uv run python -m app.demo.load`.
+"""Replace the demo data in the database: `uv run python -m app.demo.load`.
 
 This also clears what the synthetic sources imported (`python -m app.collectors`). Dates are
 relative to today, so run it again when the demo looks old.
@@ -21,6 +19,7 @@ from app.core.config import DataMode, get_settings
 from app.core.database import create_engine
 from app.demo.draws import load_draws, tournament_uuid
 from app.demo.generator import DEFAULT_COUNT, DEFAULT_SEED, generate_dataset
+from app.demo.prices import load_prices
 from app.demo.schemas import DemoDataset, DemoTournament
 from app.demo.statistics import load_statistics
 from app.modules.regions.models import Region
@@ -108,11 +107,12 @@ async def main(reference_date: date, count: int) -> None:
     try:
         async with AsyncSession(engine) as session:
             await load_dataset(session, generate_dataset(DEFAULT_SEED, reference_date, count))
+            await load_prices(session, reference_date)
             await load_statistics(session, reference_date, DEFAULT_SEED)
             await session.commit()
     finally:
         await engine.dispose()
-    sys.stdout.write(f"loaded {count} demo tournaments and statistics around {reference_date}\n")
+    sys.stdout.write(f"loaded {count} tournaments, statistics and prices around {reference_date}\n")
 
 
 if __name__ == "__main__":

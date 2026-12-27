@@ -42,8 +42,6 @@ SOURCES = [
     ("sports-portal", "스포츠지원포털", "https://g1.sports.or.kr/stat/stat06.do"),
     ("public-data", "공공데이터포털", "https://www.data.go.kr/data/15175270/fileData.do"),
     ("badmintonmart", "배드민턴마트", "https://badmintonmart.com/"),
-    ("badmintonmania", "배드민턴매니아", "https://www.badmintonmania.co.kr/"),
-    ("badmintonmarket", "배드민턴마켓", "https://www.badmintonmarket.co.kr/"),
 ]
 
 # Open data whose licence was read and allows reuse without conditions. Approving a source is a
@@ -126,6 +124,27 @@ PERSONAL_SOURCES: list[dict[str, Any]] = [
         "allowlisted_hosts": ["www.badmintongame.co.kr"],
         "poll_interval_seconds": 7_200,
         "policy_url": "https://www.badmintongame.co.kr/bbs/content.php?co_id=provision",
+    },
+    {
+        **_PERSONAL,
+        "code": "badmintonmarket",
+        "name": "배드민턴마켓",
+        "base_url": "https://www.badmintonmarket.co.kr/",
+        "capabilities": ["prices"],
+        "allowlisted_hosts": ["www.badmintonmarket.co.kr"],
+        "poll_interval_seconds": 43_200,
+        "policy_url": "https://www.badmintonmarket.co.kr/html/join_terms.html",
+    },
+    {
+        **_PERSONAL,
+        "code": "badmintonmania",
+        "name": "배드민턴매니아",
+        "base_url": "https://www.badmintonmania.co.kr/",
+        "capabilities": ["prices"],
+        "allowlisted_hosts": ["www.badmintonmania.co.kr"],
+        "poll_interval_seconds": 43_200,
+        # robots.txt closes the page with the terms, so only the rules for robots were read.
+        "policy_url": "https://www.badmintonmania.co.kr/robots.txt",
     },
 ]
 
