@@ -96,3 +96,49 @@ class PriceSeries(BaseModel):
 
 class PriceHistory(BaseModel):
     items: list[PriceSeries]
+
+
+class VariantKey(BaseModel):
+    """The options of a variant, exactly as GET /products/{id} returned them."""
+
+    weight_class: str | None = Field(default=None, max_length=10)
+    grip_size: str | None = Field(default=None, max_length=10)
+    pack: str | None = Field(default=None, max_length=40)
+    strung: bool | None = None
+
+
+class PriceAlertWrite(VariantKey):
+    model_config = {"extra": "forbid"}
+
+    product_id: UUID
+    target_price: Annotated[int, Field(gt=0, le=10_000_000, description="배송비를 더한 가격")]
+
+
+class PriceAlertHitRead(BaseModel):
+    id: UUID
+    total: int
+    shop: str
+    url: str
+    option_label: str
+    reached_at: datetime
+
+
+class PriceAlertRead(VariantKey):
+    id: UUID
+    product_id: UUID
+    product_name: str
+    category: ProductCategory
+    target_price: int
+    sold: bool = Field(description="이 옵션을 내놓은 쇼핑몰이 지금 있는지. 품절도 포함한다")
+    best: OfferRead | None = Field(
+        description="지금 살 수 있는 가장 낮은 가격. 배송비를 모르거나 오래된 가격은 뺀다"
+    )
+    hit: PriceAlertHitRead | None = Field(description="아직 확인하지 않은 가장 최근 알림")
+
+
+class PriceAlertList(BaseModel):
+    items: list[PriceAlertRead]
+
+
+class UnseenCount(BaseModel):
+    count: int = Field(description="확인하지 않은 알림이 있는 목표 가격 수")

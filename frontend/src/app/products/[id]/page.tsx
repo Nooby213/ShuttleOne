@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
+import { TargetForm } from "@/app/products/alerts/target-form";
 import { PriceChart } from "@/components/price-chart";
+import { getPriceAlerts, type PriceAlert } from "@/lib/alerts";
 import { getPriceHistory, getProduct } from "@/lib/api";
 import { formatDateTime } from "@/lib/dates";
 import {
@@ -12,6 +14,7 @@ import {
   groupOffers,
   type Offer,
   type PriceSeries,
+  sameOptions,
   shopLines,
   type Variant,
   variantLabel,
@@ -75,13 +78,18 @@ function OfferRow({ offer, options }: { offer: Offer; options: string[] }) {
 }
 
 function VariantSection({
+  productId,
   variant,
   category,
   history,
+  alerts,
 }: {
+  productId: string;
   variant: Variant;
   category: Category;
   history: PriceSeries[] | null;
+  /** Null when alerts are switched off or cannot be loaded. */
+  alerts: PriceAlert[] | null;
 }) {
   const label = variantLabel(variant, category);
   const lines = history && shopLines(variant.offers, history);
@@ -99,6 +107,18 @@ function VariantSection({
       ) : (
         <p role="alert">가격 기록을 불러오지 못했어요.</p>
       )}
+      {alerts && (
+        <div className="mt-5 border-t border-line pt-4">
+          <TargetForm
+            productId={productId}
+            options={variant}
+            current={
+              alerts.find((alert) => alert.product_id === productId && sameOptions(alert, variant))
+                ?.target_price ?? null
+            }
+          />
+        </div>
+      )}
     </section>
   );
 }
@@ -115,7 +135,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
       </div>
     );
   }
-  const history = await getPriceHistory(id);
+  const [history, alerts] = await Promise.all([getPriceHistory(id), getPriceAlerts()]);
   const unknownWeight =
     product.category === "RACKET" &&
     product.variants.some((variant) => variant.weight_class === null);
@@ -139,9 +159,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
         {product.variants.map((variant) => (
           <VariantSection
             key={variantLabel(variant, product.category)}
+            productId={product.id}
             variant={variant}
             category={product.category}
             history={history}
+            alerts={typeof alerts === "string" ? null : alerts}
           />
         ))}
       </div>
