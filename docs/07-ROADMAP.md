@@ -1,6 +1,6 @@
 # 07. Roadmap / Task backlog
 
-Planning assumption: one engineer working part-time, 16–22 weeks as a rough target (expanded club scope), subject to prioritization not a deadline. External rights and data contracts are gating dependencies. Develop with synthetic fixtures while seeking approval. MVP release should clearly distinguish unsupported features and demos; no dummy data as real data.
+Planning assumption: one engineer working part-time, 16–22 weeks as a rough target (expanded club scope), subject to prioritization not a deadline. An official API is not a precondition; a checked permission to use the data is. Public data comes first, private providers follow their approval, and synthetic fixtures serve tests and development only. MVP release should clearly distinguish unsupported features and demos; no dummy data as real data.
 
 | Milestone | Example time | Goal / Gate |
 |---|---|---|
@@ -27,6 +27,16 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [x] T01 frontend responsive list/calendar, filters and labels; T02 detailed source links and last updated.
 - [x] ADM01 source + duplicate/refetch UI with RBAC when available, otherwise local dev-only management. Done as local-only; real roles follow auth in M3.
 - [ ] authorized single source integration only after approval; fallback demo. Acceptance: duplicate poll is idempotent, one source failure doesn't break list.
+
+## D1 — real data (added 2026-12-27, before M2)
+- [x] D1-01 source investigation and strategy documents: DATA_SOURCE_POC.md, DATA_COLLECTION_STRATEGY.md.
+- [x] D1-02 POC with one public file: change detection, validation, upsert, release history (15175270).
+- [ ] D1-03 facility API and national competition API once a service key is available.
+- [x] D1-04 statistics page and scheduled refresh. Years before 2023 are shown apart, because the publisher has not explained the 2022/2023 break.
+- [ ] D1-05 facility list page.
+- [ ] D1-06 admin tournament entry and file upload, so real tournaments appear without a provider's permission.
+- [x] D1-07 BKPLAY and badmintongame collectors, for the owner's personal local use only; refuse to run elsewhere.
+- [ ] D1-08 badmintonmarket and badmintonmania prices under the same condition (feeds M4).
 
 ## M2 — brackets and live demo
 - [ ] T04/T05 model for divisions/stages/entries/matches/slots/games/standings; synthetic group and elimination fixtures.

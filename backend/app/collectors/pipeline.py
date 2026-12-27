@@ -19,8 +19,16 @@ from app.collectors.base import (
     TransientFetchError,
 )
 from app.collectors.duplicates import propose_duplicates
+from app.core.config import Environment, get_settings
 from app.modules.regions.models import Region
-from app.modules.sources.models import CollectionRun, EntityType, RunStatus, Source, SourceRecord
+from app.modules.sources.models import (
+    CollectionRun,
+    EntityType,
+    RunStatus,
+    Source,
+    SourceRecord,
+    UsageScope,
+)
 from app.modules.tournaments.models import Division, Tournament, TournamentSource
 
 logger = logging.getLogger("shuttleone.collector")
@@ -29,7 +37,12 @@ Sleep = Callable[[float], Awaitable[None]]
 
 
 class SourceNotAllowed(Exception):
-    """The source is unknown, or it is a real provider that is not approved and enabled."""
+    """The source is unknown, or it is a real provider that may not be collected here."""
+
+
+def personal_use_allowed() -> bool:
+    """Sources for the owner's own use are only collected on the owner's machine."""
+    return get_settings().environment in (Environment.LOCAL, Environment.TEST)
 
 
 @dataclass
@@ -47,9 +60,38 @@ async def collect(
 
     Running it again is safe: an item is recognized by its ID at the source.
     """
-    source = await session.scalar(select(Source).where(Source.code == adapter.source_code))
-    if source is None or not (adapter.is_synthetic or source.enabled):
-        raise SourceNotAllowed(adapter.source_code)
+
+    async def work(source: Source) -> tuple[Counts, int]:
+        items, retries = await with_retries(adapter.fetch, sleep)
+        counts = await store_all(
+            session,
+            adapter.source_code,
+            adapter.normalize,
+            source.id,
+            items,
+            is_synthetic=adapter.is_synthetic,
+        )
+        return counts, retries
+
+    return await run_logged(session, adapter.source_code, work, is_synthetic=adapter.is_synthetic)
+
+
+async def run_logged(
+    session: AsyncSession,
+    source_code: str,
+    work: Callable[[Source], Awaitable[tuple[Counts, int]]],
+    *,
+    is_synthetic: bool = False,
+) -> CollectionRun:
+    """Runs one import in a transaction under a lock, and records how it went.
+
+    `work` returns its counts and how often it had to retry.
+    """
+    source = await session.scalar(select(Source).where(Source.code == source_code))
+    if source is None or not (is_synthetic or source.enabled):
+        raise SourceNotAllowed(source_code)
+    if source.usage_scope == UsageScope.PERSONAL and not personal_use_allowed():
+        raise SourceNotAllowed(source_code)
     source_id = source.id
     run = CollectionRun(source_id=source_id, status=RunStatus.RUNNING)
     session.add(run)
@@ -61,12 +103,11 @@ async def collect(
     error: str | None = None
     try:
         # Held until the transaction ends, so two runs of one source never overlap.
-        lock_key = func.hashtextextended(f"collect:{adapter.source_code}", 0)
+        lock_key = func.hashtextextended(f"collect:{source_code}", 0)
         if not await session.scalar(select(func.pg_try_advisory_xact_lock(lock_key))):
             status = RunStatus.SKIPPED
         else:
-            items, retries = await _fetch(adapter, sleep)
-            counts = await _store_all(session, adapter, source_id, items)
+            counts, retries = await work(await session.get_one(Source, source_id))
             status = RunStatus.PARTIAL if counts.failed else RunStatus.SUCCEEDED
             await session.execute(
                 update(Source).where(Source.id == source_id).values(last_success_at=_now())
@@ -74,7 +115,7 @@ async def collect(
     except Exception as exc:
         # One broken source must not stop the others, so the failure is logged, not raised.
         await session.rollback()
-        logger.exception("collection failed", extra={"fields": {"source": adapter.source_code}})
+        logger.exception("collection failed", extra={"fields": {"source": source_code}})
         status, error, counts = RunStatus.FAILED, type(exc).__name__, Counts()
         if isinstance(exc, TransientFetchError):
             retries = MAX_ATTEMPTS - 1
@@ -92,7 +133,7 @@ async def collect(
     await session.commit()
     logger.info(
         "collection finished",
-        extra={"fields": {"source": adapter.source_code, "status": status.value, **asdict(counts)}},
+        extra={"fields": {"source": source_code, "status": status.value, **asdict(counts)}},
     )
     return await session.get_one(CollectionRun, run_id, populate_existing=True)
 
@@ -101,11 +142,11 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
-async def _fetch(adapter: TournamentAdapter, sleep: Sleep) -> tuple[Iterable[RawItem], int]:
+async def with_retries[T](call: Callable[[], Awaitable[T]], sleep: Sleep) -> tuple[T, int]:
     attempt = 0
     while True:
         try:
-            return await adapter.fetch(), attempt
+            return await call(), attempt
         except TransientFetchError:
             attempt += 1
             if attempt == MAX_ATTEMPTS:
@@ -113,24 +154,27 @@ async def _fetch(adapter: TournamentAdapter, sleep: Sleep) -> tuple[Iterable[Raw
             await sleep(2.0**attempt)
 
 
-async def _store_all(
+async def store_all(
     session: AsyncSession,
-    adapter: TournamentAdapter,
+    source_code: str,
+    normalize: Callable[[RawItem], NormalizedTournament],
     source_id: UUID,
     items: Iterable[RawItem],
+    *,
+    is_synthetic: bool = False,
 ) -> Counts:
     counts = Counts()
     regions = {region.code: region.id for region in await session.scalars(select(Region))}
     for position, raw in enumerate(items):
         try:
-            item = adapter.normalize(raw)
+            item = normalize(raw)
             async with session.begin_nested():
-                outcome = await _store(session, adapter, source_id, regions, item)
+                outcome = await _store(session, source_id, regions, item, is_synthetic)
         except (ValueError, KeyError, TypeError, IntegrityError, DataError) as exc:
             counts.failed += 1
             # Name the position and the error type, never the content.
             fields = {
-                "source": adapter.source_code,
+                "source": source_code,
                 "position": position,
                 "error": type(exc).__name__,
             }
@@ -142,10 +186,10 @@ async def _store_all(
 
 async def _store(
     session: AsyncSession,
-    adapter: TournamentAdapter,
     source_id: UUID,
     regions: dict[str, UUID],
     item: NormalizedTournament,
+    is_synthetic: bool,
 ) -> str:
     content_hash = item.content_hash()
     record = await session.scalar(
@@ -181,7 +225,7 @@ async def _store(
         )
     if tournament is None:
         tournament = Tournament(
-            is_synthetic=adapter.is_synthetic,
+            is_synthetic=is_synthetic,
             divisions=[],
             source_links=[TournamentSource(record=record)],
         )

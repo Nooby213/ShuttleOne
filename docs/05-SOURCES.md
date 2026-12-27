@@ -1,17 +1,23 @@
 # 05. Data Sources / Integration Register
 
+> 2026-12-27에 데이터 확보 전략이 바뀌었다. 제공처별 최신 조사 상태와 약관 근거는 [DATA_SOURCE_POC.md](DATA_SOURCE_POC.md), 승인 절차는 [DATA_COLLECTION_STRATEGY.md](DATA_COLLECTION_STRATEGY.md)를 따른다. 아래 표의 승인 상태는 DB `policy_status` 기준이다.
+
 조사 기준일: 2026-12-27 KST. 다음 URL은 공개 페이지에서 후보 데이터 유형을 확인한 것으로, API 스펙·서비스 제휴·재배포 허가를 확보했다는 뜻이 아니다. 자동 수집/저장/재사용 기본 비활성화. 실제 데이터 승인은 source별로 기록한다.
 
 | ID | 후보 URL | 확인된 공개 기능 / 검토 대상 | 승인 상태 |
 |---|---|---|---|
-| bkplay | https://sfa.bkplay.kr/tournament/area/list.do | 지역별 대회 목록/상태/일정; 대진·시간표/경기 결과 기능은 공식 앱 설명 확인 | NOT_CHECKED |
+| bkplay | https://sfa.bkplay.kr/tournament/area/list.do | 지역별 대회 목록/상태/일정; 대진·시간표/경기 결과 기능은 공식 앱 설명 확인 | APPROVED (개인용, 로컬 전용) |
+| bkplay-statistics | https://sfa.bkplay.kr/org/statistics/member.do?viewType=AGE | 시군구별 선수 수(연령, 성별)와 클럽 수. 이름 없는 집계 | APPROVED (개인용, 로컬 전용) |
 | bkplay-app | https://play.google.com/store/apps/details?hl=ko&id=com.hustay.swing.d4b91c391568d4707b751e7380be96a8e | 대회 요강·참가·대진·결과 설명, 점수 단위 피드 여부 미확인 | NOT_CHECKED |
-| badmintongame | https://www.badmintongame.co.kr/league.php?list=1 | 전국/지역 대회, 접수, 라이브스코어 표기 일부 대회 | NOT_CHECKED |
+| badmintongame | https://www.badmintongame.co.kr/league.php?list=1 | 전국/지역 대회, 접수, 라이브스코어 표기 일부 대회 | APPROVED (개인용, 로컬 전용) |
 | badmintongame-draw | https://www.badmintongame.co.kr/league.php?id=4421&tab=draw | 예선 조/조별 순위, 본선 라운드, 코트/시간, feeder 구조 공개 사례. 실제 데이터 복제 금지, 구조 참고만 | NOT_CHECKED |
 | sponet | https://play.google.com/store/apps/details?hl=ko&id=com.osn.sponet | 대회 일정·실시간 대진·입상/종합 결과 앱 설명, 연동 조건/포인트 피드 미확인 | NOT_CHECKED |
 | kba-results | https://result.sports.or.kr/BM/INF500_1.do | 전문체육 대회/경기 결과 등 | NOT_CHECKED |
 | sports-portal | https://g1.sports.or.kr/stat/stat06.do | 등록 현황 및 목록, 개인정보는 별도 검토 | NOT_CHECKED |
 | public-data | https://www.data.go.kr/data/15175270/fileData.do?recommendDataYn=Y | 시도별 경기인 등록 통계, 연간 갱신, 자료 정의·이용조건 확인 | NOT_CHECKED |
+| ksoc-registrations | https://www.data.go.kr/data/15175270/fileData.do | 시도별 경기인 등록 현황 CSV. 이용허락범위 제한 없음, 2026-12-27 확인. 수집 중 | APPROVED |
+| (등록 전) | https://www.data.go.kr/data/15161298/openapi.do | 전국 배드민턴 시설 현황 API. 이용허락범위 제한 없음, 인증키 필요 | NOT_CHECKED |
+| (등록 전) | https://www.data.go.kr/data/15155668/standard.do | 전국대회정보 표준데이터 API. 인증키 필요, 제공기관 14곳 | NOT_CHECKED |
 | badmintonmart | https://badmintonmart.com/ | 전문 용품 판매 페이지, 제휴 피드/허용 범위 문의 | NOT_CHECKED |
 | badmintonmania | https://www.badmintonmania.co.kr/ | 용품 분류/상품, 제휴 문의 | NOT_CHECKED |
 | badmintonmarket | https://www.badmintonmarket.co.kr/ | 라켓 등 상품 정보, 제휴 문의 | NOT_CHECKED |
@@ -48,7 +54,7 @@
 - 이벤트/스코어 granularities (schedule/bracket/result/game/point), 외부 ID/버전/updated_at, 수정/취소 표현, timezone. 샘플은 허용·익명화 또는 synthetic.
 - 원본 갱신 주기/SLA, 데이터 충돌 시 권위, 저장 범위/삭제·정정 요청 방법.
 - 승인 상태: NOT_CHECKED → REQUESTED → APPROVED/REJECTED/EXPIRED. capability별 승인. APPROVED만 config 기본 비활성화 해제 검토.
-- 승인 없음: 출처 링크만 제공할지 검토, 수집 금지, 테스트 fixture로 진행. robots.txt는 추가 신호일 뿐 이용 허락을 대체하지 않는다.
+- 승인 없음: 출처 링크만 제공할지 검토, 수집 금지, 테스트 fixture와 관리자 등록으로 진행. robots.txt는 추가 신호일 뿐 이용 허락을 대체하지 않는다.
 - 공개 링크에 기반하여 특정 공식 API가 존재한다고 가정하거나 endpoint를 추측해 실제 요청하지 말 것.
 
 ## 문서 및 개발 컨벤션 출처
