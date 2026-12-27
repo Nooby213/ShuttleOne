@@ -13,7 +13,7 @@ CLAUDE.md contains concise stable rules and a document map, not large raw data. 
 | 002 | Proposed | Separate scheduled worker + source adapters | Failure isolation and repeatable normalized data |
 | 003 | Proposed | SQL first, Redis/search engine on need | Minimize complexity; later scale if measured |
 | 004 | Proposed | SSE + transactional outbox/replay | One-way score feeds; consistency and recovery |
-| 005 | Proposed | External sources disabled pending approval, synthetic fixtures | No assumed permissions or live capabilities |
+| 005 | Superseded by 014 | External sources disabled pending approval, synthetic fixtures | No assumed permissions or live capabilities |
 | 006 | Proposed | User account/alerts after core information | Faster meaningful early demo |
 | 007 | Proposed | Separate model/variant/offer/history | Accurate product matches and comparisons |
 | 008 | Proposed | Aggregate athlete statistics by default | Minimize personal-data exposure |
@@ -22,6 +22,7 @@ CLAUDE.md contains concise stable rules and a document map, not large raw data. 
 | 011 | Proposed | Own club sessions & scores separate from imported tournaments, share pure scoring rules and event infrastructure | First-party private data and authority separate from public sources |
 | 012 | Proposed | Seeded constrained draw + preview/versioned publish | Reproducible fair pairing; future-only replan; avoid silent constraints relaxation |
 | 013 | Accepted for M0 | Python 3.13 + uv, Node 24 LTS + pnpm, PostgreSQL 18 | [adr/013-toolchain.md](adr/013-toolchain.md) |
+| 014 | Accepted 2026-12-27 | Collect real data continuously; official APIs are preferred, not required. Open licences are approved in a reviewed seed list, other providers after their consent | Real service instead of a mock portfolio; still no bypassing and no unverified source enabled. [DATA_COLLECTION_STRATEGY.md](DATA_COLLECTION_STRATEGY.md) |
 
 ## Open decisions / blockers
 - [x] Service name: ShuttleOne(셔틀원).
@@ -37,13 +38,13 @@ CLAUDE.md contains concise stable rules and a document map, not large raw data. 
 
 ## Current progress (update after each milestone)
 - Date: 2026-12-27 KST
-- Milestone: M0 done except source permission (M0-05). M1 done with synthetic sources; a real source waits for permission
+- Milestone: M0 done except provider permissions (M0-05). M1 done with synthetic sources. D1 (real data) started: the registration file is collected
 - Implemented: API foundation (config, JSON logs, request ID, error envelope, health), regions and sources tables with seeds, synthetic tournament generator, home page, CI workflow; tournament list, calendar, filters and detail (API and web), demo loader (`python -m app.demo.load`), Playwright E2E; collector pipeline with two synthetic sources, duplicate review with undo, local-only /admin
 - Endpoints: GET /api/v1/health, /health/ready, /meta, /regions, /tournaments, /tournaments/{id}, /admin/* (local only)
-- Migrations: 0001 (regions, sources), 0002 (tournaments, divisions, source_records, tournament_sources), 0003 (collection_runs, merge_candidates, audit_logs, merges)
-- Source approvals: none. All 9 seeded sources are disabled, and a database constraint refuses to enable an unapproved one
-- Next task: M2 T04 schema and synthetic fixtures for stages, entries, matches and slots
-- Known limitations: official province codes are empty until checked against the government code file; grade codes (S/A/B/C/D/초심) are a proposed normalization, not checked against a provider; a merge shows one source's values and does not fill its gaps from the other; replacing divisions on import must be revisited when matches refer to them (M2); ESLint 9 is past end of life but eslint-config-next needs a plugin that does not support ESLint 10
+- Migrations: 0001 (regions, sources), 0002 (tournaments, divisions, source_records, tournament_sources), 0003 (collection_runs, merge_candidates, audit_logs, merges), 0004 (dataset_releases, athlete_statistics, source policy evidence)
+- Source approvals: ksoc-registrations (open licence). The 9 candidate sources are disabled, and a database constraint refuses to enable an unapproved one
+- Next task: D1-03 (needs a data.go.kr service key) and D1-04; then M2 T04
+- Known limitations: collected statistics have no API or page yet and no scheduled run; the file's scope changed around 2023 without explanation; the download follows the portal page's button, which is not a documented API; official province codes are empty until checked against the government code file; grade codes (S/A/B/C/D/초심) are a proposed normalization, not checked against a provider; a merge shows one source's values and does not fill its gaps from the other; replacing divisions on import must be revisited when matches refer to them (M2); ESLint 9 is past end of life but eslint-config-next needs a plugin that does not support ESLint 10
 - Important risks: source access, data accuracy, stale score, club privacy and concurrency, scheduling fairness, personal-data display, solo development scope
 
 ## Task prompt template

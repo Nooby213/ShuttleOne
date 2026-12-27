@@ -11,7 +11,8 @@ flowchart TB
  W --> A
  A --> D[(PostgreSQL)]
  J[Scheduler] --> C[Worker / Source adapters]
- X[승인된 외부 API / 파일 / 피드] --> C
+ X[이용 조건을 확인한 API / 피드 / 파일 / HTML] --> C
+ M[관리자 등록 / 파일 업로드] --> C
  C --> D
  C --> O[수집 상태 / 알림 / Outbox]
  O --> D
@@ -70,7 +71,9 @@ docker-compose.yml
 Domain rules in service layer, no UI parsing rules embedded in backend API. Worker shares domain schema / supported application write interface, not HTTP scraping from frontend. Keep migrations under backend. Do not introduce a package until needed; define shared contracts, not circular imports. Frontend API type generation from OpenAPI when stable.
 
 ## 수집 파이프라인
-구현(M1): 별도 패키지 대신 `backend/app/collectors/`에 두고 `python -m app.collectors`라는 독립 프로세스로 실행한다. 모델과 검증을 API와 공유하려면 같은 패키지가 단순하고, 프로세스가 달라 장애는 격리된다. 스케줄러, outbox, 호출 한도는 첫 승인 출처를 연결할 때 추가한다.
+구현(M1): 별도 패키지 대신 `backend/app/collectors/`에 두고 `python -m app.collectors`라는 독립 프로세스로 실행한다. 모델과 검증을 API와 공유하려면 같은 패키지가 단순하고, 프로세스가 달라 장애는 격리된다.
+
+구현(공공데이터 POC): 실행 기록과 잠금은 `pipeline.run_logged`, HTTP는 `http.SourceClient`(허용 호스트, HTTPS, 간격, 시간·크기 제한, 재시도)가 공통으로 맡고, 데이터 종류마다 fetch → parse → normalize → validate → upsert를 따로 구현한다. 파일은 수정일과 SHA-256으로 변경을 감지한다. 스케줄러(Cron)와 outbox는 아직 없다. 원칙은 [DATA_COLLECTION_STRATEGY.md](DATA_COLLECTION_STRATEGY.md)를 따른다.
 
 1. Source adapter supports fetch(cursor/window), normalize(raw), validate(model), identity and capability tags. External schemas are UNKNOWN until approved & documented.
 2. Extract → normalize → validate → idempotent upsert → resolve cross-source match → transactional outbox → notifications / cache invalidation.
