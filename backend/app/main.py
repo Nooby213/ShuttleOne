@@ -12,6 +12,7 @@ from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.modules.regions.routes import router as regions_router
 from app.modules.system.routes import router as system_router
+from app.modules.tournaments.routes import router as tournaments_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -45,5 +46,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api = APIRouter(prefix="/api/v1")
     api.include_router(system_router)
     api.include_router(regions_router)
+    api.include_router(tournaments_router)
     app.include_router(api)
     return app

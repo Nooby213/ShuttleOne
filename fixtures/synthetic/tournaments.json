@@ -5,547 +5,6003 @@
   "tournaments": [
     {
       "id": "demo-tournament-01",
-      "title": "[데모] 서울 푸른숲 가상 배드민턴대회",
+      "title": "[데모] 서울 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "seoul",
+      "organizer": "서울 가상 배드민턴 운영단",
+      "venue": "서울 가상체육관",
       "start_date": "2026-11-27",
       "end_date": "2026-11-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-10-25",
+      "registration_open_on": "2026-11-02",
       "registration_close_on": "2026-11-17",
       "status": "FINISHED",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-02",
-      "title": "[데모] 부산 푸른숲 가상 배드민턴대회",
+      "title": "[데모] 부산 새봄 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "busan",
+      "organizer": "부산 가상 배드민턴 운영단",
+      "venue": "부산 가상체육관",
       "start_date": "2026-12-26",
       "end_date": "2026-12-27",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-19",
-      "registration_close_on": "2026-12-15",
+      "registration_open_on": "2026-11-16",
+      "registration_close_on": "2026-12-14",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-03",
-      "title": "[데모] 대구 새봄 가상 배드민턴대회",
+      "title": "[데모] 대구 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "daegu",
+      "organizer": "대구 가상 배드민턴 운영단",
+      "venue": "대구 가상체육관",
       "start_date": "2026-12-27",
-      "end_date": "2026-12-29",
+      "end_date": "2026-12-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-17",
-      "registration_close_on": "2026-12-15",
+      "registration_open_on": "2026-11-23",
+      "registration_close_on": "2026-12-16",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-04",
-      "title": "[데모] 인천 한마음 가상 배드민턴대회",
+      "title": "[데모] 인천 무지개 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "incheon",
-      "start_date": "2027-01-03",
-      "end_date": "2027-01-04",
+      "organizer": "인천 가상 배드민턴 운영단",
+      "venue": "인천 가상체육관",
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-17",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-02",
-      "registration_close_on": "2026-12-22",
+      "registration_open_on": "2026-12-09",
+      "registration_close_on": "2027-01-04",
       "status": "UPCOMING",
-      "registration_status": "CLOSED",
+      "registration_status": "OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-05",
-      "title": "[데모] 전남광주 해오름 가상 배드민턴대회",
+      "title": "[데모] 전남광주 새봄 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "jeonnam-gwangju",
-      "start_date": "2027-01-17",
-      "end_date": "2027-01-19",
+      "organizer": "전남광주 가상 배드민턴 운영단",
+      "venue": "전남광주 가상체육관",
+      "start_date": "2027-02-06",
+      "end_date": "2027-02-07",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-20",
-      "registration_close_on": "2027-01-07",
+      "registration_open_on": "2027-01-03",
+      "registration_close_on": "2027-01-25",
       "status": "UPCOMING",
-      "registration_status": "OPEN",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-06",
-      "title": "[데모] 대전 무지개 가상 배드민턴대회",
+      "title": "[데모] 대전 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "daejeon",
-      "start_date": "2027-02-10",
-      "end_date": "2027-02-11",
+      "organizer": "대전 가상 배드민턴 운영단",
+      "venue": "대전 가상체육관",
+      "start_date": "2027-02-27",
+      "end_date": "2027-02-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-01-09",
-      "registration_close_on": "2027-01-28",
-      "status": "UPCOMING",
-      "registration_status": "NOT_OPEN",
+      "registration_open_on": "2027-01-30",
+      "registration_close_on": "2027-02-16",
+      "status": "CANCELLED",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-07",
-      "title": "[데모] 울산 무지개 가상 배드민턴대회",
+      "title": "[데모] 울산 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "ulsan",
-      "start_date": "2027-03-27",
-      "end_date": "2027-03-29",
+      "organizer": "울산 가상 배드민턴 운영단",
+      "venue": null,
+      "start_date": "2027-04-10",
+      "end_date": "2027-04-11",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-03-01",
-      "registration_close_on": "2027-03-16",
+      "registration_open_on": null,
+      "registration_close_on": null,
       "status": "UPCOMING",
-      "registration_status": "NOT_OPEN",
+      "registration_status": "UNKNOWN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-08",
       "title": "[데모] 세종 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "sejong",
+      "organizer": "세종 가상 배드민턴 운영단",
+      "venue": "세종 가상체육관",
       "start_date": "2026-11-27",
       "end_date": "2026-11-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-10-18",
-      "registration_close_on": "2026-11-14",
+      "registration_open_on": "2026-10-20",
+      "registration_close_on": "2026-11-17",
       "status": "FINISHED",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-09",
-      "title": "[데모] 경기 푸른숲 가상 배드민턴대회",
+      "title": "[데모] 경기 무지개 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gyeonggi",
+      "organizer": "경기 가상 배드민턴 운영단",
+      "venue": "경기 가상체육관",
       "start_date": "2026-12-26",
       "end_date": "2026-12-27",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-18",
+      "registration_open_on": "2026-11-26",
       "registration_close_on": "2026-12-15",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-10",
-      "title": "[데모] 강원 한마음 가상 배드민턴대회",
+      "title": "[데모] 강원 새봄 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gangwon",
+      "organizer": "강원 가상 배드민턴 운영단",
+      "venue": "강원 가상체육관",
       "start_date": "2026-12-27",
-      "end_date": "2026-12-29",
+      "end_date": "2026-12-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-27",
-      "registration_close_on": "2026-12-13",
+      "registration_open_on": "2026-11-25",
+      "registration_close_on": "2026-12-15",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-11",
-      "title": "[데모] 충북 해오름 가상 배드민턴대회",
+      "title": "[데모] 충북 한마음 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "chungbuk",
-      "start_date": "2027-01-03",
-      "end_date": "2027-01-05",
+      "organizer": "충북 가상 배드민턴 운영단",
+      "venue": "충북 가상체육관",
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-24",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-05",
-      "registration_close_on": "2026-12-22",
+      "registration_open_on": "2026-12-18",
+      "registration_close_on": "2027-01-13",
       "status": "UPCOMING",
-      "registration_status": "CLOSED",
+      "registration_status": "OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-12",
-      "title": "[데모] 충남 은하수 가상 배드민턴대회",
+      "title": "[데모] 충남 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "chungnam",
-      "start_date": "2027-01-17",
-      "end_date": "2027-01-19",
+      "organizer": "충남 가상 배드민턴 운영단",
+      "venue": "충남 가상체육관",
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-24",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-08",
-      "registration_close_on": "2027-01-05",
+      "registration_open_on": "2026-12-17",
+      "registration_close_on": "2027-01-10",
       "status": "UPCOMING",
       "registration_status": "OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-13",
-      "title": "[데모] 전북 새봄 가상 배드민턴대회",
+      "title": "[데모] 전북 해오름 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "jeonbuk",
-      "start_date": "2027-02-10",
-      "end_date": "2027-02-11",
+      "organizer": "전북 가상 배드민턴 운영단",
+      "venue": "전북 가상체육관",
+      "start_date": "2027-02-20",
+      "end_date": "2027-02-21",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-01-10",
-      "registration_close_on": "2027-01-27",
+      "registration_open_on": "2027-01-12",
+      "registration_close_on": "2027-02-07",
       "status": "UPCOMING",
       "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-14",
-      "title": "[데모] 경북 새봄 가상 배드민턴대회",
+      "title": "[데모] 경북 무지개 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gyeongbuk",
-      "start_date": "2027-03-27",
-      "end_date": "2027-03-29",
+      "organizer": "경북 가상 배드민턴 운영단",
+      "venue": "경북 가상체육관",
+      "start_date": "2027-04-03",
+      "end_date": "2027-04-04",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-02-25",
-      "registration_close_on": "2027-03-13",
+      "registration_open_on": "2027-03-08",
+      "registration_close_on": "2027-03-23",
       "status": "UPCOMING",
       "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-15",
-      "title": "[데모] 경남 무지개 가상 배드민턴대회",
+      "title": "[데모] 경남 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gyeongnam",
+      "organizer": "경남 가상 배드민턴 운영단",
+      "venue": "경남 가상체육관",
       "start_date": "2026-11-27",
-      "end_date": "2026-11-29",
+      "end_date": "2026-11-28",
       "timezone": "Asia/Seoul",
       "registration_open_on": "2026-10-26",
-      "registration_close_on": "2026-11-15",
+      "registration_close_on": "2026-11-17",
       "status": "FINISHED",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-16",
       "title": "[데모] 제주 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "jeju",
+      "organizer": "제주 가상 배드민턴 운영단",
+      "venue": "제주 가상체육관",
       "start_date": "2026-12-26",
       "end_date": "2026-12-27",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-23",
-      "registration_close_on": "2026-12-14",
+      "registration_open_on": "2026-11-30",
+      "registration_close_on": "2026-12-15",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-17",
-      "title": "[데모] 서울 무지개 가상 배드민턴대회",
+      "title": "[데모] 서울 해오름 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "seoul",
+      "organizer": "서울 가상 배드민턴 운영단",
+      "venue": "서울 가상체육관",
       "start_date": "2026-12-27",
-      "end_date": "2026-12-29",
+      "end_date": "2026-12-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-28",
-      "registration_close_on": "2026-12-16",
-      "status": "ONGOING",
+      "registration_open_on": "2026-11-26",
+      "registration_close_on": "2026-12-15",
+      "status": "CANCELLED",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-18",
-      "title": "[데모] 부산 한마음 가상 배드민턴대회",
+      "title": "[데모] 부산 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "busan",
-      "start_date": "2027-01-03",
-      "end_date": "2027-01-04",
+      "organizer": "부산 가상 배드민턴 운영단",
+      "venue": "부산 가상체육관",
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-24",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-02",
-      "registration_close_on": "2026-12-23",
+      "registration_open_on": "2026-12-29",
+      "registration_close_on": "2027-01-12",
       "status": "UPCOMING",
-      "registration_status": "CLOSED",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-19",
-      "title": "[데모] 대구 무지개 가상 배드민턴대회",
+      "title": "[데모] 대구 해오름 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "daegu",
-      "start_date": "2027-01-17",
-      "end_date": "2027-01-18",
+      "organizer": "대구 가상 배드민턴 운영단",
+      "venue": "대구 가상체육관",
+      "start_date": "2027-02-06",
+      "end_date": "2027-02-07",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-20",
-      "registration_close_on": "2027-01-03",
+      "registration_open_on": "2026-12-29",
+      "registration_close_on": "2027-01-26",
       "status": "UPCOMING",
-      "registration_status": "OPEN",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-20",
-      "title": "[데모] 인천 한마음 가상 배드민턴대회",
+      "title": "[데모] 인천 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "incheon",
-      "start_date": "2027-02-10",
-      "end_date": "2027-02-11",
+      "organizer": "인천 가상 배드민턴 운영단",
+      "venue": null,
+      "start_date": "2027-03-06",
+      "end_date": "2027-03-07",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-01-06",
-      "registration_close_on": "2027-01-30",
+      "registration_open_on": null,
+      "registration_close_on": null,
       "status": "UPCOMING",
-      "registration_status": "NOT_OPEN",
+      "registration_status": "UNKNOWN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-21",
-      "title": "[데모] 전남광주 무지개 가상 배드민턴대회",
+      "title": "[데모] 전남광주 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "jeonnam-gwangju",
-      "start_date": "2027-03-27",
-      "end_date": "2027-03-29",
+      "organizer": "전남광주 가상 배드민턴 운영단",
+      "venue": "전남광주 가상체육관",
+      "start_date": "2027-04-10",
+      "end_date": "2027-04-11",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-02-27",
-      "registration_close_on": "2027-03-15",
+      "registration_open_on": "2027-03-02",
+      "registration_close_on": "2027-03-27",
       "status": "UPCOMING",
       "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-22",
-      "title": "[데모] 대전 한마음 가상 배드민턴대회",
+      "title": "[데모] 대전 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "daejeon",
+      "organizer": "대전 가상 배드민턴 운영단",
+      "venue": "대전 가상체육관",
       "start_date": "2026-11-27",
-      "end_date": "2026-11-29",
+      "end_date": "2026-11-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-10-27",
-      "registration_close_on": "2026-11-15",
+      "registration_open_on": "2026-10-19",
+      "registration_close_on": "2026-11-13",
       "status": "FINISHED",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-23",
-      "title": "[데모] 울산 무지개 가상 배드민턴대회",
+      "title": "[데모] 울산 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "ulsan",
+      "organizer": "울산 가상 배드민턴 운영단",
+      "venue": "울산 가상체육관",
       "start_date": "2026-12-26",
-      "end_date": "2026-12-28",
+      "end_date": "2026-12-27",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-28",
-      "registration_close_on": "2026-12-14",
+      "registration_open_on": "2026-11-21",
+      "registration_close_on": "2026-12-12",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-24",
       "title": "[데모] 세종 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "sejong",
+      "organizer": "세종 가상 배드민턴 운영단",
+      "venue": "세종 가상체육관",
       "start_date": "2026-12-27",
       "end_date": "2026-12-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-19",
-      "registration_close_on": "2026-12-15",
+      "registration_open_on": "2026-11-17",
+      "registration_close_on": "2026-12-13",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-25",
       "title": "[데모] 경기 한마음 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gyeonggi",
-      "start_date": "2027-01-03",
-      "end_date": "2027-01-04",
+      "organizer": "경기 가상 배드민턴 운영단",
+      "venue": "경기 가상체육관",
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-17",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-27",
-      "registration_close_on": "2026-12-23",
+      "registration_open_on": "2026-12-13",
+      "registration_close_on": "2027-01-05",
       "status": "UPCOMING",
-      "registration_status": "CLOSED",
+      "registration_status": "OPEN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-26",
-      "title": "[데모] 강원 새봄 가상 배드민턴대회",
+      "title": "[데모] 강원 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gangwon",
-      "start_date": "2027-01-17",
-      "end_date": "2027-01-18",
+      "organizer": "강원 가상 배드민턴 운영단",
+      "venue": "강원 가상체육관",
+      "start_date": "2027-02-06",
+      "end_date": "2027-02-07",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-19",
-      "registration_close_on": "2027-01-04",
+      "registration_open_on": "2027-01-10",
+      "registration_close_on": "2027-01-24",
       "status": "UPCOMING",
-      "registration_status": "OPEN",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-27",
-      "title": "[데모] 충북 해오름 가상 배드민턴대회",
+      "title": "[데모] 충북 무지개 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "chungbuk",
-      "start_date": "2027-02-10",
-      "end_date": "2027-02-12",
+      "organizer": "충북 가상 배드민턴 운영단",
+      "venue": "충북 가상체육관",
+      "start_date": "2027-02-27",
+      "end_date": "2027-02-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-01-01",
-      "registration_close_on": "2027-01-29",
+      "registration_open_on": "2027-01-22",
+      "registration_close_on": "2027-02-14",
       "status": "UPCOMING",
       "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-28",
       "title": "[데모] 충남 무지개 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "chungnam",
-      "start_date": "2027-03-27",
-      "end_date": "2027-03-28",
+      "organizer": "충남 가상 배드민턴 운영단",
+      "venue": "충남 가상체육관",
+      "start_date": "2027-04-03",
+      "end_date": "2027-04-04",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2027-02-19",
-      "registration_close_on": "2027-03-13",
-      "status": "UPCOMING",
-      "registration_status": "NOT_OPEN",
+      "registration_open_on": "2027-03-01",
+      "registration_close_on": "2027-03-24",
+      "status": "CANCELLED",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-29",
-      "title": "[데모] 전북 푸른숲 가상 배드민턴대회",
+      "title": "[데모] 전북 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "jeonbuk",
+      "organizer": "전북 가상 배드민턴 운영단",
+      "venue": "전북 가상체육관",
       "start_date": "2026-11-27",
       "end_date": "2026-11-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-10-29",
-      "registration_close_on": "2026-11-14",
+      "registration_open_on": "2026-11-01",
+      "registration_close_on": "2026-11-16",
       "status": "FINISHED",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-30",
-      "title": "[데모] 경북 푸른숲 가상 배드민턴대회",
+      "title": "[데모] 경북 해오름 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gyeongbuk",
+      "organizer": "경북 가상 배드민턴 운영단",
+      "venue": "경북 가상체육관",
       "start_date": "2026-12-26",
       "end_date": "2026-12-27",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-28",
-      "registration_close_on": "2026-12-16",
+      "registration_open_on": "2026-11-25",
+      "registration_close_on": "2026-12-14",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-31",
-      "title": "[데모] 경남 푸른숲 가상 배드민턴대회",
+      "title": "[데모] 경남 한마음 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "gyeongnam",
+      "organizer": "경남 가상 배드민턴 운영단",
+      "venue": "경남 가상체육관",
       "start_date": "2026-12-27",
       "end_date": "2026-12-28",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-11-27",
-      "registration_close_on": "2026-12-13",
+      "registration_open_on": "2026-11-22",
+      "registration_close_on": "2026-12-17",
       "status": "ONGOING",
       "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
     },
     {
       "id": "demo-tournament-32",
-      "title": "[데모] 제주 한마음 가상 배드민턴대회",
+      "title": "[데모] 제주 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
       "region_code": "jeju",
-      "start_date": "2027-01-03",
-      "end_date": "2027-01-05",
+      "organizer": "제주 가상 배드민턴 운영단",
+      "venue": "제주 가상체육관",
+      "start_date": "2027-01-09",
+      "end_date": "2027-01-10",
       "timezone": "Asia/Seoul",
-      "registration_open_on": "2026-12-09",
-      "registration_close_on": "2026-12-24",
+      "registration_open_on": "2026-12-12",
+      "registration_close_on": "2026-12-28",
       "status": "UPCOMING",
-      "registration_status": "CLOSED",
+      "registration_status": "OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
       "data_mode": "DEMO",
       "capabilities": [
         "schedule"
       ],
-      "observed_at": "2026-12-27T00:00:00Z"
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-33",
+      "title": "[데모] 서울 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "seoul",
+      "organizer": "서울 가상 배드민턴 운영단",
+      "venue": null,
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-24",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": null,
+      "registration_close_on": null,
+      "status": "UPCOMING",
+      "registration_status": "UNKNOWN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-34",
+      "title": "[데모] 부산 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "busan",
+      "organizer": "부산 가상 배드민턴 운영단",
+      "venue": "부산 가상체육관",
+      "start_date": "2027-02-20",
+      "end_date": "2027-02-21",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-01-14",
+      "registration_close_on": "2027-02-07",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-35",
+      "title": "[데모] 대구 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "daegu",
+      "organizer": "대구 가상 배드민턴 운영단",
+      "venue": "대구 가상체육관",
+      "start_date": "2027-04-17",
+      "end_date": "2027-04-18",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-03-08",
+      "registration_close_on": "2027-04-05",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-36",
+      "title": "[데모] 인천 새봄 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "incheon",
+      "organizer": "인천 가상 배드민턴 운영단",
+      "venue": "인천 가상체육관",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-01",
+      "registration_close_on": "2026-11-15",
+      "status": "FINISHED",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-37",
+      "title": "[데모] 전남광주 한마음 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "jeonnam-gwangju",
+      "organizer": "전남광주 가상 배드민턴 운영단",
+      "venue": "전남광주 가상체육관",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-18",
+      "registration_close_on": "2026-12-12",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-38",
+      "title": "[데모] 대전 새봄 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "daejeon",
+      "organizer": "대전 가상 배드민턴 운영단",
+      "venue": "대전 가상체육관",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-21",
+      "registration_close_on": "2026-12-15",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-39",
+      "title": "[데모] 울산 해오름 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "ulsan",
+      "organizer": "울산 가상 배드민턴 운영단",
+      "venue": "울산 가상체육관",
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-17",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-07",
+      "registration_close_on": "2027-01-04",
+      "status": "CANCELLED",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-40",
+      "title": "[데모] 세종 한마음 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "sejong",
+      "organizer": "세종 가상 배드민턴 운영단",
+      "venue": "세종 가상체육관",
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-24",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-18",
+      "registration_close_on": "2027-01-13",
+      "status": "UPCOMING",
+      "registration_status": "OPEN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-41",
+      "title": "[데모] 경기 은하수 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "gyeonggi",
+      "organizer": "경기 가상 배드민턴 운영단",
+      "venue": "경기 가상체육관",
+      "start_date": "2027-03-06",
+      "end_date": "2027-03-07",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-01-31",
+      "registration_close_on": "2027-02-23",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-42",
+      "title": "[데모] 강원 무지개 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "gangwon",
+      "organizer": "강원 가상 배드민턴 운영단",
+      "venue": "강원 가상체육관",
+      "start_date": "2027-04-17",
+      "end_date": "2027-04-18",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-03-13",
+      "registration_close_on": "2027-04-05",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-43",
+      "title": "[데모] 충북 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "chungbuk",
+      "organizer": "충북 가상 배드민턴 운영단",
+      "venue": "충북 가상체육관",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-10-27",
+      "registration_close_on": "2026-11-16",
+      "status": "FINISHED",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "60대 이상",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-44",
+      "title": "[데모] 충남 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "chungnam",
+      "organizer": "충남 가상 배드민턴 운영단",
+      "venue": "충남 가상체육관",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-30",
+      "registration_close_on": "2026-12-16",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-45",
+      "title": "[데모] 전북 새봄 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "jeonbuk",
+      "organizer": "전북 가상 배드민턴 운영단",
+      "venue": "전북 가상체육관",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-29",
+      "registration_close_on": "2026-12-13",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-46",
+      "title": "[데모] 경북 새봄 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "gyeongbuk",
+      "organizer": "경북 가상 배드민턴 운영단",
+      "venue": null,
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-17",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": null,
+      "registration_close_on": null,
+      "status": "UPCOMING",
+      "registration_status": "UNKNOWN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-47",
+      "title": "[데모] 경남 푸른숲 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "gyeongnam",
+      "organizer": "경남 가상 배드민턴 운영단",
+      "venue": "경남 가상체육관",
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-24",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-21",
+      "registration_close_on": "2027-01-09",
+      "status": "UPCOMING",
+      "registration_status": "OPEN",
+      "divisions": [
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "50대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "demo-tournament-48",
+      "title": "[데모] 제주 한마음 가상 배드민턴대회",
+      "tournament_type": "AMATEUR",
+      "region_code": "jeju",
+      "organizer": "제주 가상 배드민턴 운영단",
+      "venue": "제주 가상체육관",
+      "start_date": "2027-02-27",
+      "end_date": "2027-02-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-01-25",
+      "registration_close_on": "2027-02-16",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "divisions": [
+        {
+          "discipline": "MS",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WS",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "MD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "WD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "20대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "30대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        },
+        {
+          "discipline": "XD",
+          "age_group": "40대",
+          "grades": [
+            "B",
+            "C",
+            "D",
+            "BEGINNER"
+          ]
+        }
+      ],
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-26T15:00:00Z"
     }
   ]
 }

@@ -1,0 +1,116 @@
+"""Replace the demo tournaments in the database: `uv run python -m app.demo.load`.
+
+Dates are relative to today, so run it again when the demo looks old. Tournament IDs stay the same.
+"""
+
+import argparse
+import asyncio
+import sys
+from datetime import date
+from uuid import NAMESPACE_URL, uuid5
+
+from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.clock import kst_today
+from app.core.config import DataMode, get_settings
+from app.core.database import create_engine
+from app.demo.generator import DEFAULT_COUNT, DEFAULT_SEED, generate_dataset
+from app.demo.schemas import DemoDataset, DemoTournament
+from app.modules.regions.models import Region
+from app.modules.sources.models import EntityType, Source, SourceRecord
+from app.modules.tournaments.models import (
+    Discipline,
+    Division,
+    Grade,
+    Tournament,
+    TournamentSource,
+    TournamentStatus,
+)
+
+DEMO_SOURCE = "demo"
+DISCIPLINE_LABELS = {
+    Discipline.MENS_SINGLES: "남자단식",
+    Discipline.WOMENS_SINGLES: "여자단식",
+    Discipline.MENS_DOUBLES: "남자복식",
+    Discipline.WOMENS_DOUBLES: "여자복식",
+    Discipline.MIXED_DOUBLES: "혼합복식",
+}
+
+
+def _divisions(item: DemoTournament) -> list[Division]:
+    expanded = [(group, grade) for group in item.divisions for grade in group.grades]
+    return [
+        Division(
+            discipline=group.discipline,
+            discipline_label=DISCIPLINE_LABELS[group.discipline],
+            age_group=group.age_group,
+            grade=grade,
+            grade_label="초심" if grade is Grade.BEGINNER else f"{grade}조",
+            sort_order=order,
+        )
+        for order, (group, grade) in enumerate(expanded)
+    ]
+
+
+async def load_dataset(session: AsyncSession, dataset: DemoDataset) -> None:
+    source = await session.scalar(select(Source).where(Source.code == DEMO_SOURCE))
+    if source is None:
+        # Not a provider: it stays disabled and unapproved like any other row.
+        source = Source(
+            code=DEMO_SOURCE, name="셔틀원 가상 데이터", base_url="https://demo.invalid/"
+        )
+        session.add(source)
+        await session.flush()
+    await session.execute(delete(Tournament).where(Tournament.is_synthetic))
+    await session.execute(delete(SourceRecord).where(SourceRecord.source_id == source.id))
+
+    regions = {region.code: region for region in await session.scalars(select(Region))}
+    for item in dataset.tournaments:
+        record = SourceRecord(
+            source_id=source.id,
+            entity_type=EntityType.TOURNAMENT,
+            external_id=item.id,
+            observed_at=item.observed_at,
+        )
+        session.add(
+            Tournament(
+                id=uuid5(NAMESPACE_URL, f"https://demo.invalid/{item.id}"),
+                title=item.title,
+                is_synthetic=True,
+                tournament_type=item.tournament_type,
+                region_id=regions[item.region_code].id,
+                organizer=item.organizer,
+                venue=item.venue,
+                start_date=item.start_date,
+                end_date=item.end_date,
+                registration_open_on=item.registration_open_on,
+                registration_close_on=item.registration_close_on,
+                status_override=item.status if item.status is TournamentStatus.CANCELLED else None,
+                capabilities=item.capabilities,
+                divisions=_divisions(item),
+                source_links=[TournamentSource(record=record)],
+            )
+        )
+    await session.commit()
+
+
+async def main(reference_date: date, count: int) -> None:
+    settings = get_settings()
+    if settings.data_mode is not DataMode.DEMO:
+        sys.exit("demo data can only be loaded when SHUTTLEONE_DATA_MODE=demo")
+    engine = create_engine(str(settings.database_url))
+    try:
+        async with AsyncSession(engine) as session:
+            await load_dataset(session, generate_dataset(DEFAULT_SEED, reference_date, count))
+    finally:
+        await engine.dispose()
+    sys.stdout.write(f"loaded {count} demo tournaments around {reference_date}\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(prog="python -m app.demo.load", description=__doc__)
+    parser.add_argument("--date", type=date.fromisoformat, default=None)
+    parser.add_argument("--count", type=int, default=DEFAULT_COUNT)
+    args = parser.parse_args()
+    asyncio.run(main(args.date or kst_today(), args.count))
