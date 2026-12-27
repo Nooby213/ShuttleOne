@@ -5,6 +5,7 @@ from app.core.config import get_settings
 from app.core.database import Base
 from app.modules.admin import models as admin_models  # noqa: F401 - registers tables
 from app.modules.players import models as players_models  # noqa: F401
+from app.modules.products import models as products_models  # noqa: F401
 from app.modules.regions import models as regions_models  # noqa: F401
 from app.modules.sources import models as sources_models  # noqa: F401
 from app.modules.tournaments import models as tournaments_models  # noqa: F401

@@ -19,8 +19,8 @@
 | (등록 전) | https://www.data.go.kr/data/15161298/openapi.do | 전국 배드민턴 시설 현황 API. 이용허락범위 제한 없음, 인증키 필요 | NOT_CHECKED |
 | (등록 전) | https://www.data.go.kr/data/15155668/standard.do | 전국대회정보 표준데이터 API. 인증키 필요, 제공기관 14곳 | NOT_CHECKED |
 | badmintonmart | https://badmintonmart.com/ | 전문 용품 판매 페이지, 제휴 피드/허용 범위 문의 | NOT_CHECKED |
-| badmintonmania | https://www.badmintonmania.co.kr/ | 용품 분류/상품, 제휴 문의 | NOT_CHECKED |
-| badmintonmarket | https://www.badmintonmarket.co.kr/ | 라켓 등 상품 정보, 제휴 문의 | NOT_CHECKED |
+| badmintonmania | https://www.badmintonmania.co.kr/ | 라켓, 스트링, 셔틀콕 가격과 재고 | APPROVED (개인용, 로컬 전용) |
+| badmintonmarket | https://www.badmintonmarket.co.kr/ | 라켓, 스트링, 셔틀콕 가격과 재고 | APPROVED (개인용, 로컬 전용) |
 | regional | 시·도/시·군·구 배드민턴협회, 체육회, 지자체 | 대회 공지·시설/클럽, 개별 URL 조사 필요 | NOT_CHECKED |
 | brands | 요넥스·빅터 등 공식몰/제조사 | 모델 코드·스펙·제품 자료, 정책 및 이미지 이용권 확인 | NOT_CHECKED |
 
