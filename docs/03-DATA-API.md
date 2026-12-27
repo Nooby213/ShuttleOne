@@ -1,0 +1,113 @@
+# 03. Data Model & API Contract
+
+Draft, implementation must use migrations and OpenAPI; no claim these endpoints already work. IDs internal UUID, money KRW integer (>=0), score integer >=0, date timezone policy in CLAUDE.md. UTC observed_at. Null means unknown, not zero or empty. All exposed records have approved visibility.
+
+## ERD (core)
+```mermaid
+erDiagram
+ REGION ||--o{ TOURNAMENT : contains
+ TOURNAMENT ||--o{ TOURNAMENT_SOURCE : has
+ TOURNAMENT ||--o{ DIVISION : includes
+ DIVISION ||--o{ STAGE : includes
+ STAGE ||--o{ MATCH : schedules
+ DIVISION ||--o{ ENTRY : contains
+ ENTRY ||--o{ ENTRY_MEMBER : includes
+ MATCH ||--o{ MATCH_SLOT : includes
+ MATCH ||--o{ MATCH_GAME : includes
+ MATCH ||--o{ SCORE_EVENT : revises
+ STAGE ||--o{ GROUP_STANDING : reports
+ BRAND ||--o{ PRODUCT : makes
+ PRODUCT ||--o{ PRODUCT_VARIANT : has
+ PRODUCT_VARIANT ||--o{ OFFER : listed
+ STORE ||--o{ OFFER : sells
+ OFFER ||--o{ PRICE_HISTORY : observes
+ REGION ||--o{ ATHLETE_STATISTIC : counts
+ REGION ||--o{ COURT : contains
+ REGION ||--o{ CLUB : contains
+ USER ||--o{ FAVORITE : saves
+ USER ||--o{ ALERT_RULE : subscribes
+```
+
+## Entities (logical schema)
+| Table | Essential columns and invariants |
+|---|---|
+| regions | id, parent_id nullable, code unique, name, province_code. Seed official region codes when verified. |
+| sources | id, name, base_url, access_mode, enabled=false default, policy_status, capabilities, poll_limit, allowlisted_hosts, last_success_at. |
+| source_records | source_id, entity_type, external_id, origin_url, observed_at, source_updated_at nullable, hash, canonical_entity_id; unique(source_id, entity_type, external_id). No unapproved payload retention. |
+| tournaments | id, title, tournament_type, region_id, organizer, venue, start_date, end_date, timezone, registration_open_at, registration_close_at, status, rules_url, canonical_url, updated_at; dates + precise optional time. |
+| tournament_sources | tournament_id, source_record_id, priority, merge_status, verified_at; unique source_record_id. |
+| venues/courts | venue id, address, lat/lon nullable, court id, venue_id, label, capacity/usage details optional. Court uniqueness scoped by venue. |
+| divisions | tournament_id, discipline, age_group, grade_label, eligibility_text, ruleset_id nullable; raw labels retained, source structure may differ. |
+| rulesets | name, games_to_win, target_points nullable, win_margin nullable, cap nullable, tie_break_policy/source_reference, version; no assumed universal scoring rules. |
+| stages | division_id, type GROUP/ELIMINATION/OTHER, order, label, source_key. |
+| entries | division_id, display_name, source_team_ref, status, public_visibility; no ambiguous global person ID. |
+| entry_members | entry_id, display_name nullable, authorized_profile_ref nullable, visibility; synthetic only before approval. |
+| matches | stage_id, group_key nullable, round_label, round_order, court_id nullable, scheduled_at nullable, actual_start_at/end_at nullable, status, result_type, winner_entry_id nullable, official_result, version, updated_at. |
+| match_slots | match_id, side A/B, entry_id nullable, feeder_match_id nullable, feeder_outcome WINNER/LOSER nullable, feeder_group_key/rank nullable, slot_kind DIRECT/GROUP_RANK/FEEDER/BYE/TBD. unique(match_id, side). Validate stage links and cycle absence. |
+| match_games | match_id, game_number, score_a, score_b, status, version; unique(match_id, game_number). |
+| score_events | event_id, match_id, version, source_id, external_event_id nullable, event_type, source_revision nullable, payload, occurred_at nullable, observed_at, correction_reason nullable; unique(match_id,version), source dedup key scoped as available. |
+| group_standings | stage_id, group_key, entry_id, rank nullable, played, won, lost, games_for/against nullable, points_for/against nullable, official/source version. |
+| athlete_statistics | source_id, year, as_of_date, region_id, category, gender, sport, person_count, methodology; unique per dataset release and dimensions. |
+| brands/products | brand id, name/alias; product id, brand_id, model_code nullable, name, category, generation; source provenance. |
+| product_variants | product_id, variant_key, weight_class, grip_size, color, string_option, other_attributes; unique(product_id,variant_key). Distinguish model and sellable option. |
+| stores/offers | store id/name; offer id, store_id, variant_id, external_id, url, listed_price, shipping_fee nullable, stock_status, option_label, observed_at, last_success_at; unique(store_id,external_id,option identity). |
+| price_history | offer_id, observed_at, listed_price, shipping_fee nullable, stock_status; record only actual observations, do not interpolate. |
+| users | id, provider subject/credential reference, created_at, role, status; email protected. |
+| favorites | user_id, target_type, target_id; enforce referential integrity via typed associations or explicit validation. |
+| alert_rules | user_id, target_type/id, event_type, threshold nullable, channel, enabled, last_sent_at. |
+| notification_deliveries | rule_id, event_key, status, attempt, sent_at, error; unique(rule_id,event_key). |
+| collection_runs | source_id, job_type, start/end, status, counts, error_class, retry_count, trace_id. |
+| outbox | event_id unique, entity_ref, event_type, payload, created_at, published_at, attempts. |
+| audit_logs | actor_id, action, target, reason, timestamp, sanitized metadata. |
+
+Tournament lifecycle is separate from registration: lifecycle UPCOMING/ONGOING/FINISHED/CANCELLED/UNKNOWN, registration NOT_OPEN/OPEN/CLOSED/UNKNOWN. Derive registration from verified dates when appropriate; authoritative overrides documented. Keep status conflicts for review.
+
+Indexes: tournament(region_id,start_date), tournament(status,start_date), match(stage_id,scheduled_at), match(status,updated_at), source record unique; product normalized alias trigram, offer(variant_id,stock_status,listed_price), history(offer_id,observed_at desc), events(match_id,version), outbox(unpublished). Check EXPLAIN before adding redundant indexes.
+
+## API surface (read endpoints)
+| Method / path under /api/v1 | Purpose |
+|---|---|
+| GET /tournaments?region=&from=&to=&registration_status=&grade=&discipline=&cursor= | Filter/page tournaments |
+| GET /tournaments/{id} | detail, sources, capabilities |
+| GET /tournaments/{id}/divisions | disciplines and eligibility |
+| GET /tournaments/{id}/matches?division_id=&stage_id=&court_id=&status=&cursor= | schedule / live snapshots |
+| GET /divisions/{id}/bracket | stages, slots, progression, feeder references |
+| GET /divisions/{id}/standings | official or clearly labeled calculated standings |
+| GET /matches/{id} | versioned score snapshot + metadata |
+| GET /tournaments/{id}/live/stream | SSE (contract in 04), authorization for restricted view |
+| GET /tournaments/{id}/results | official/provisional outcomes |
+| GET /players/statistics?year=&region=&category=&gender= | authorized counts and definition |
+| GET /products?q=&brand=&weight_class=&category=&cursor= | normalized product search |
+| GET /products/{id} | spec/variants/provenance |
+| GET /variants/{id}/offers | comparable options, stock and price |
+| GET /offers/{id}/prices?from=&to= | observed price records |
+| GET /courts?lat=&lon=&radius_km= | bounded nearby lookup (P2) |
+| GET /me/favorites | own interest list |
+| POST /me/favorites, DELETE /me/favorites/{id} | add/remove interest |
+| POST /me/alerts, PATCH /me/alerts/{id}, DELETE /me/alerts/{id} | alert management |
+| GET /admin/collection-runs | protected monitoring |
+| POST /admin/merge-candidates/{id}/approve or /reject | protected decision |
+| POST /admin/sources/{id}/retry | bounded, audited job trigger |
+
+No anonymous mutation of external score. External organizer direct scoring is out of scope until separate authority exists. Authenticated club scoring is a separate first-party P1 domain with role-scoped API, versioned updates, submissions, dispute/confirmation and audit; details in 09-CLUB-PLAY.md. Admin correction is internal and audited; official external result not silently overwritten. Error shape { "error": { "code": "VALIDATION_ERROR", "message": "...", "request_id":"..." } }. Cursor deterministic ordering, max page size e.g.100. Return 400/422 validation, 401/403 auth, 404 unknown, 409 conflict, 429 throttle. GET read idempotent. UTC ISO-8601, date YYYY-MM-DD, version int; source dates precise only when supplied.
+
+## Example synthetic result
+```json
+{
+  "id": "demo-tournament-01",
+  "title": "예시 배드민턴 대회",
+  "start_date": "2027-02-06",
+  "end_date": "2027-02-07",
+  "timezone": "Asia/Seoul",
+  "status": "UPCOMING",
+  "registration_status": "OPEN",
+  "data_mode": "DEMO",
+  "capabilities": ["schedule", "bracket", "results", "demo_score"],
+  "observed_at": "2026-12-27T11:00:00Z",
+  "sources": []
+}
+```
+Demo IDs are illustrative, production IDs UUID. Do not display demo as actual event. For synchronization include source_mode, freshness state, observed_at, source_updated_at nullable. Product current total only when shipping known; separate coupons/member discounts and bundle quantities, never compare incompatible options. All TBD contracts confirmed with tests during implementation.
+
+## Club entity/API extension
+See 09-CLUB-PLAY.md for normalized tables, constraints, and /clubs endpoints. Keep clubs, club_memberships, invites, sessions, participants, draw versions, groups, teams, match slots, club_matches, game/score events, confirmation, stats separate from imported tournament IDs. Reuse rules/outbox and score/standings pure functions where appropriate. Filter all API queries and SSE by authorized club/session; match ID alone grants no access. Confirmed only for rankings; provisional live displayed separately. Add migration and tests for cross-club access and unique active participant/court occupancy.

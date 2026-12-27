@@ -1,0 +1,43 @@
+import pytest
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.modules.regions.models import Region
+from app.modules.sources.models import PolicyStatus, Source
+from app.seed import PROVINCES, SOURCES, seed_reference_data
+
+
+def test_models_match_migrations(migrated: Config) -> None:
+    command.check(migrated)
+
+
+async def test_every_seeded_source_is_disabled_and_unchecked(session: AsyncSession) -> None:
+    sources = (await session.scalars(select(Source))).all()
+    assert len(sources) == len(SOURCES)
+    for source in sources:
+        assert source.enabled is False
+        assert source.policy_status == PolicyStatus.NOT_CHECKED
+        assert source.capabilities == []
+        assert source.allowlisted_hosts == []
+
+
+async def test_unapproved_source_cannot_be_enabled(session: AsyncSession) -> None:
+    with pytest.raises(IntegrityError, match="enabled_needs_approval"):
+        await session.execute(update(Source).where(Source.code == "bkplay").values(enabled=True))
+
+
+async def test_reseeding_adds_nothing_and_keeps_decisions(session: AsyncSession) -> None:
+    await session.execute(
+        update(Source)
+        .where(Source.code == "bkplay")
+        .values(policy_status=PolicyStatus.REJECTED, name="edited")
+    )
+    await seed_reference_data(session)
+    session.expire_all()
+    source = await session.scalar(select(Source).where(Source.code == "bkplay"))
+    assert source is not None
+    assert (source.policy_status, source.name) == (PolicyStatus.REJECTED, "edited")
+    assert await session.scalar(select(func.count()).select_from(Region)) == len(PROVINCES)
