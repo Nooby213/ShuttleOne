@@ -2,7 +2,7 @@
 
 배드민턴의 모든 것, 하나로. 전국 배드민턴 대회 정보와 동호회 경기 운영을 한곳에 모으는 서비스입니다.
 
-> 개발 중인 데모입니다. 화면에 표시되는 대회는 모두 가상 데이터입니다. 실제 데이터는 이용 조건을 확인한 출처부터 수집합니다.
+> 개발 중인 데모입니다. 기본 설정에서 화면에 표시되는 대회와 통계는 모두 가상 데이터입니다. 실제 데이터는 이용 조건을 확인한 출처부터 수집합니다.
 
 ## 필요한 도구
 
@@ -74,6 +74,13 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 `uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다.
 
-`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 이 세 출처는 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 대회 대신 실제 대회가 보입니다.
+`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 이 세 출처는 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 데이터 대신 실제 대회와 등록 통계(`/players/statistics`)가 보입니다.
+
+### 자동 수집
+
+실제 출처를 주기에 맞춰 자동으로 가져오려면 `backend/`에서 둘 중 하나를 씁니다. 등록 통계는 하루 1회, 대회는 하루 2회이고, 실패하면 1시간 뒤부터 간격을 늘려 다시 시도합니다.
+
+- `uv run python -m app.collectors --watch`: 켜 두는 동안 10분마다 확인해 때가 된 출처만 실행합니다. 끄려면 Ctrl+C를 누릅니다.
+- `uv run python -m app.collectors --due`: 때가 된 출처만 한 번 실행하고 끝납니다. cron이나 작업 스케줄러에 1시간 간격으로 등록해 씁니다.
 
 출처별 상태는 [조사 문서](docs/DATA_SOURCE_POC.md)에 있습니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
