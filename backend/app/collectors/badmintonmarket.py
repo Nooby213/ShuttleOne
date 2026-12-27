@@ -16,6 +16,7 @@ from app.collectors.shops import (
     ProductPage,
     Shop,
     collect_shop,
+    is_extra,
     won,
 )
 from app.collectors.web import soup, text
@@ -144,6 +145,8 @@ def _options(page: str, base_price: int, in_stock: bool) -> list[Option]:
         dict(re.findall(r"(\w+):'((?:[^'\\]|\\.)*)'", entry))
         for entry in _STOCK.findall(page[start : page.find("\n", start)])
     ]
+    # Socks and shuttlecocks to add to the cart are in the same table.
+    entries = [entry for entry in entries if entry.get("opt_type") != "ADDITION"]
     mixed = {entry["sto_id"]: entry for entry in entries if "sto_id" in entry}
     names = {
         str(tag.get("opt_id")): str(tag.get("label"))
@@ -170,6 +173,9 @@ def _options(page: str, base_price: int, in_stock: bool) -> list[Option]:
             continue
         values = entry["opt_value"].split(",")
         extra = [int(price or 0) for price in entry["opt_price"].split(",")]
+        if is_extra(entry["opt_name"]):
+            # These choices would only multiply the options.
+            values, extra = values[:1], [min(extra)]
         if len(result) * len(values) > MAX_OPTIONS:
             raise UnexpectedFormat("too many options")
         result = [

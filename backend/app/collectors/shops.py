@@ -71,8 +71,13 @@ class Shop:
 
 _TRADE_IN = re.compile("보상")
 STRING_CHOICE = re.compile("스트링|거트|줄")
-_TENSION = re.compile("텐션|장력")
+# How tight the string is, a free gift and a second grip do not make another racket.
+_EXTRA = re.compile(r"텐션|장력|사은품|그립(?!\s*(?:사이즈|두께|굵기))")
 WITHOUT = re.compile("라켓만|안함|없이|없음|미작업")
+
+
+def is_extra(name: str) -> bool:
+    return bool(_EXTRA.search(name))
 
 
 def sellable(options: Iterable[Option], category: str) -> dict[tuple[str, bool | None], Option]:
@@ -87,9 +92,9 @@ def sellable(options: Iterable[Option], category: str) -> dict[tuple[str, bool |
         kept = []
         usable = True
         for name, value in option.choices:
-            if _TRADE_IN.search(name):
+            if _TRADE_IN.search(name) or _TRADE_IN.search(value):
                 usable &= bool(WITHOUT.search(value))
-            elif category == ProductCategory.RACKET and _TENSION.search(name):
+            elif category == ProductCategory.RACKET and is_extra(name):
                 continue
             elif category == ProductCategory.RACKET and STRING_CHOICE.search(name):
                 strung = not WITHOUT.search(value)

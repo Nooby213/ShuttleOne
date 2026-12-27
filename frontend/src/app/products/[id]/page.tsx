@@ -118,7 +118,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
   const history = await getPriceHistory(id);
   const unknownWeight =
     product.category === "RACKET" &&
-    product.variants.length > 1 &&
     product.variants.some((variant) => variant.weight_class === null);
   return (
     <article className="mx-auto max-w-5xl px-5 py-8">
@@ -131,7 +130,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
       </p>
       {unknownWeight && (
         <p role="note" className="mt-4 rounded-xl border-2 border-deadline bg-white p-4 font-bold">
-          무게를 밝히지 않은 상품이 있어 따로 모았어요. 사기 전에 쇼핑몰에서 무게를 확인하세요.
+          무게(U)를 밝히지 않은 상품이 있어요. 가격이 싸도 무게가 다를 수 있으니 사기 전에
+          확인하세요.
         </p>
       )}
       <div className="mt-6 space-y-6">

@@ -53,7 +53,17 @@ _GRAMS = re.compile(
     r"\d{2,3}(?:\.\d)?(?:\s*[-~±]\s*\d{1,3}(?:\.\d)?)?\s*g(?![a-z0-9])", re.IGNORECASE
 )
 _GRIP = re.compile(r"(?<![0-9a-z])g([4-7])(?![0-9a-z])", re.IGNORECASE)
-_YEAR = re.compile(r"(?:20)?2\d년(?:형|도)?")
+_YEAR = re.compile(r"(?:20)?2\d년(?:형|도)?|(?<![\w.])202\d(?![\w.])")
+# Series that are sometimes written in two words.
+_SPACED = re.compile(
+    r"(?<=드라이브)\s+(?=x)|(?<=블레이드)\s+(?=x)|(?<=아우라)\s+(?=스피드)|(?<=제트)\s+(?=스피드)"
+    r"|(?<=브레이브)\s+(?=소드)",
+    re.IGNORECASE,
+)
+# "II 2세대" says it twice.
+_ROMAN_GENERATION = re.compile(
+    r"(?<![a-z])(?:(ii)\s*2|(iii)\s*3|(iv)\s*4|(v)\s*5|(vi)\s*6|(vii)\s*7)\s*세대", re.IGNORECASE
+)
 _BOX = re.compile(r"(\d+)\s*박스(?:\s*\(?(\d+)\s*타입?\)?)?")
 _PIECES = re.compile(r"(?<![a-z0-9.\-])(\d+)\s*(?:개입|개|pcs|p)(?![a-z0-9가-힣])", re.IGNORECASE)
 _TUBE = re.compile(r"(\d+)\s*(?:타|통|팩)(?![가-힣])")
@@ -70,6 +80,8 @@ _COLOR_LETTER = re.compile(r"(?<=[가-힣])\s*\([A-Z]{1,2}\d?\)")
 _TOKEN = re.compile(r"[a-z]+|\d+(?:\.\d+)?|[가-힣]+")
 _SYNONYMS = sorted(SYNONYMS.items(), key=lambda pair: -len(pair[0]))
 _KOREAN_COLORS = tuple(color for color in COLORS if not color.isascii())
+# On rackets letters in brackets may be the model, so there they only count after a colour.
+_COLOR_CODE = re.compile(rf"({'|'.join(_KOREAN_COLORS)})\s*\([A-Z]{{2,4}}\)")
 _BRAND_CODES = {alias.casefold(): code for code, names in BRANDS.items() for alias in names}
 
 
@@ -128,7 +140,8 @@ def _within(base: _Reading, option: _Reading, full_names: bool) -> _Reading:
     if not full_names:
         # "블레이드" says nothing without the title it belongs to.
         return replace(option, tokens=base.tokens + option.tokens, words=base.words + option.words)
-    if len(option.tokens[0]) > 2 and not option.tokens[0].isdigit():
+    first = option.tokens[0]
+    if not first.isascii() or (len(first) > 2 and not first[0].isdigit()):
         return option
     # "100ZZ VA" leaves out the series, which the title starts with.
     series = base.tokens[0]
@@ -150,9 +163,12 @@ def _read(category: str, brand: str, text: str) -> _Reading:
             grip = f"G{found[1]}"
             text = _GRIP.sub(" ", text)
     text = _YEAR.sub(" ", text)
+    text = _SPACED.sub("", text)
+    text = _ROMAN_GENERATION.sub(lambda found: found[found.lastindex or 0], text)
     text = _ORDER_NUMBER.sub(" ", text)
     if category == ProductCategory.STRING:
         text = _COLOR_LETTER.sub(" ", text)
+    text = _COLOR_CODE.sub(r"\1", text)
     if shuttlecock and (found := _SPEED.search(text)):
         colors.append(f"#{found[1]}")
         text = _SPEED.sub(" ", text)

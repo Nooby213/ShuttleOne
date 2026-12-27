@@ -226,6 +226,30 @@ def test_a_string_sold_as_a_second_product_leaves_a_bare_racket() -> None:
     assert list(sellable(options, "RACKET")) == [("", False)]
 
 
+def test_gifts_extras_and_trade_ins_are_not_rackets() -> None:
+    def row(kind: str, name: str, values: str, prices: str, mandatory: str = "Y") -> str:
+        return (
+            f"{{adminuser:'x',opt_type:'{kind}',opt_id:'1',opt_name:'{name}',"
+            f"opt_value:'{values}',opt_price:'{prices}',opt_mandatory:'{mandatory}'}}"
+        )
+
+    grips = ",".join(f"그립 {number}" for number in range(100))
+    free = ",".join(["0"] * 100)
+    rows = [
+        row("SELECT", "라켓선택", "가상 9,반값 보상판매", "0,-50000"),
+        row("SELECT", "사은품 그립 1", grips, free),
+        row("SELECT", "그립선택", grips, free),
+        row("SELECT", "거트장력", grips, free),
+        row("ADDITION", "양말 추가구매", "양말", "3000", "Y"),
+    ]
+    table = ",".join(f"{number}:{entry}" for number, entry in enumerate(rows))
+    page = f"<script>\nvar optionJsonData = {{basic:{{0:{{{table}}}}}}};\n</script>"
+    options = badmintonmarket._options(page, 100_000, True)
+    assert {key: one.price for key, one in sellable(options, "RACKET").items()} == {
+        ("가상 9", None): 100_000
+    }
+
+
 async def test_the_history_only_grows_when_something_changed(session: AsyncSession) -> None:
     site = Market()
     await run_market(session, site)
@@ -345,6 +369,10 @@ def test_quantities_are_kept_apart() -> None:
         ("RACKET", "victor", "트러스터 K 류가 5U (75~79.9g)", "트러스터 K 류가 채", True),
         ("RACKET", "yonex", "나노레이 70 딥퍼플", "나노레이 70 핫핑크", True),
         ("RACKET", "yonex", "나노레이 70 라이트", "나노레이 70", False),
+        ("RACKET", "victor", "드라이브 X 12", "드라이브X12 (3U)", True),
+        ("RACKET", "victor", "제트 스피드 S12 II 2세대", "제트스피드 S12 II", True),
+        ("RACKET", "victor", "제트스피드 S12 II 3세대", "제트스피드 S12 II", False),
+        ("RACKET", "yonex", "나노플레어 X5 미스트퍼플 (MPU)", "나노플레어 X5", True),
     ],
 )
 def test_ways_shops_write_names(
