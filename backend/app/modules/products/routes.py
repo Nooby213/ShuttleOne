@@ -87,27 +87,38 @@ async def _load(
 
 def _variants(offers: list[Offer], now: datetime) -> list[VariantRead]:
     """Only offers with the same stated options share a lowest price."""
+    grips: dict[str | None, set[str]] = {}
+    for offer in offers:
+        if offer.grip_size:
+            grips.setdefault(offer.weight_class, set()).add(offer.grip_size)
+
+    def grip(offer: Offer) -> str | None:
+        # Many shops do not name the grip. It only separates offers when there are two to choose
+        # from. Otherwise it would keep every shop that names it out of the comparison.
+        return offer.grip_size if len(grips.get(offer.weight_class, ())) > 1 else None
+
     groups: dict[tuple[str, str, str, str], list[Offer]] = {}
     for offer in offers:
-        key = (offer.weight_class, offer.grip_size, offer.pack, offer.strung)
+        key = (offer.weight_class, grip(offer), offer.pack, offer.strung)
         # Unknown options come last.
         order = ["~" if value is None else str(value) for value in key]
         groups.setdefault((order[0], order[1], order[2], order[3]), []).append(offer)
     variants = []
     for _, group in sorted(groups.items()):
         rows = [_offer(offer, now) for offer in group]
-        usable = [row.total for row in rows if row.total and row.in_stock and not row.stale]
-        for row in rows:
-            row.lowest = (
-                bool(usable) and row.in_stock and not row.stale and row.total == min(usable)
-            )
+        usable = [row for row in rows if row.total and row.in_stock and not row.stale]
+        # The only price is not the lowest one: there is nothing to compare it with.
+        if len({row.shop for row in usable}) > 1:
+            lowest = min(row.total or 0 for row in usable)
+            for row in usable:
+                row.lowest = row.total == lowest
         rows.sort(
             key=lambda row: (not row.lowest, not row.in_stock, row.stale, row.total or row.price)
         )
         variants.append(
             VariantRead(
                 weight_class=group[0].weight_class,
-                grip_size=group[0].grip_size,
+                grip_size=grip(group[0]),
                 pack=group[0].pack,
                 strung=group[0].strung,
                 offers=rows,

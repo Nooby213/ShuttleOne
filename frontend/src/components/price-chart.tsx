@@ -44,7 +44,9 @@ export function PriceChart({ lines, label }: { lines: ShopLine[]; label: string 
   const prices = shown.flatMap((line) => line.steps.flatMap((step) => step.price ?? []));
   const start = times[0];
   const end = times.at(-1);
-  if (start === undefined || end === undefined || prices.length === 0) return null;
+  if (start === undefined || end === undefined || prices.length === 0) {
+    return <p className="text-muted">재고가 있을 때 확인한 가격이 아직 없어요.</p>;
+  }
   if (kstToday(new Date(start)) === kstToday(new Date(end))) {
     return (
       <p className="text-muted">

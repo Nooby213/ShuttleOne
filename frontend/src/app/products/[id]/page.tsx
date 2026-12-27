@@ -126,7 +126,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
       </Link>
       <h1 className="mt-6 text-3xl font-extrabold">{product.name}</h1>
       <p className="mt-2 text-muted">
-        쇼핑몰이 밝힌 옵션이 같은 가격끼리만 최저가를 매겨요. 색상은 다를 수 있어요.
+        조건이 같은 상품을 두 곳 이상 팔 때만 최저가를 표시해요. 색상과 그립은 다를 수 있으니 옵션을
+        확인하세요.
       </p>
       {unknownWeight && (
         <p role="note" className="mt-4 rounded-xl border-2 border-deadline bg-white p-4 font-bold">

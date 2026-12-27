@@ -60,7 +60,7 @@ class OfferRead(BaseModel):
     total: int | None = Field(description="배송비를 더한 가격. 배송비를 모르면 비어 있다")
     in_stock: bool
     stale: bool = Field(description="확인한 지 오래되어 최저가에서 뺀 가격")
-    lowest: bool = Field(description="같은 옵션 묶음에서 가장 낮은 가격")
+    lowest: bool = Field(description="같은 옵션 묶음에서 두 곳 이상을 비교해 가장 낮은 가격")
     observed_at: datetime
 
 
@@ -68,7 +68,7 @@ class VariantRead(BaseModel):
     """Offers with the same stated options. Null means that the shop does not state it."""
 
     weight_class: str | None
-    grip_size: str | None
+    grip_size: str | None = Field(description="같은 무게에 그립이 둘 이상일 때만 나눈다")
     pack: str | None
     strung: bool | None
     offers: list[OfferRead]

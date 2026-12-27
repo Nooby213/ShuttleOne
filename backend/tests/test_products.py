@@ -442,14 +442,43 @@ async def test_two_shops_meet_in_one_product_with_options_kept_apart(live: Async
         ]
         for v in product["variants"]
     }
+    # Nothing is the lowest price without a second shop to compare it with.
     assert found == {
-        ("3U", False): [("배드민턴매니아", 190_000, True)],
+        ("3U", False): [("배드민턴매니아", 190_000, False)],
         ("4U", False): [("배드민턴매니아", 195_000, False)],  # sold out
-        (None, False): [("배드민턴마켓", 200_000, True)],
-        (None, True): [("배드민턴마켓", 218_000, True)],
+        (None, False): [("배드민턴마켓", 200_000, False)],
+        (None, True): [("배드민턴마켓", 218_000, False)],
     }
     prices = (await live.get(f"/products/{product['id']}/prices")).json()["items"]
     assert sorted(p["points"][0]["price"] for p in prices) == [190_000, 195_000, 200_000, 218_000]
+
+
+async def test_a_grip_only_one_shop_names_does_not_prevent_the_comparison(
+    live: AsyncClient, session: AsyncSession
+) -> None:
+    async def bare(grip_of_other: str | None) -> list[list[tuple[int, bool]]]:
+        await session.execute(
+            update(Offer)
+            .where(Offer.price == 200_000)
+            .values(weight_class="3U", grip_size="G5", strung=False)
+        )
+        await session.execute(
+            update(Offer)
+            .where(Offer.price == 218_000)
+            .values(weight_class="3U", grip_size=grip_of_other, strung=False, option_label="B")
+        )
+        session.expire_all()
+        item = (await live.get("/products")).json()["items"][0]
+        product = (await live.get(f"/products/{item['id']}")).json()
+        return [
+            [(offer["total"], offer["lowest"]) for offer in variant["offers"]]
+            for variant in product["variants"]
+            if variant["weight_class"] == "3U"
+        ]
+
+    assert await bare(None) == [[(190_000, True), (200_000, False), (218_000, False)]]
+    # With two grips to choose from, the one that is not named could be either.
+    assert await bare("G6") == [[(200_000, False)], [(218_000, False)], [(190_000, False)]]
 
 
 async def test_old_prices_and_unknown_shipping_never_count_as_lowest(
