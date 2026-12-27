@@ -10,5 +10,10 @@ export default defineConfig({
       "server-only": `${import.meta.dirname}/node_modules/server-only/empty.js`,
     },
   },
-  test: { environment: "jsdom", unstubGlobals: true, unstubEnvs: true },
+  test: {
+    include: ["src/**/*.test.{ts,tsx}"],
+    environment: "jsdom",
+    unstubGlobals: true,
+    unstubEnvs: true,
+  },
 });

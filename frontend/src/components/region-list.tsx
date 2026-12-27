@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { Region } from "@/lib/api";
 
 export function RegionList({ regions }: { regions: Region[] | null }) {
@@ -14,13 +16,14 @@ export function RegionList({ regions }: { regions: Region[] | null }) {
   return (
     <ul className="grid grid-cols-4 gap-2 sm:grid-cols-8">
       {regions.map((region) => (
-        <li
-          key={region.code}
-          className="rounded-lg border border-line bg-white py-3 text-center text-sm font-semibold"
-        >
-          <abbr title={region.name} className="no-underline">
+        <li key={region.code}>
+          <Link
+            href={`/tournaments?region=${region.code}`}
+            aria-label={`${region.name} 대회`}
+            className="block rounded-lg border border-line bg-white py-3 text-center text-sm font-semibold hover:border-court hover:text-court"
+          >
             {region.short_name}
-          </abbr>
+          </Link>
         </li>
       ))}
     </ul>
