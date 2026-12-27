@@ -72,4 +72,8 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 | `fixtures/synthetic/` | 가상 데이터 |
 | `docs/` | 요구사항과 설계 문서, [로드맵](docs/07-ROADMAP.md), [진행 상태](docs/08-CONTEXT.md) |
 
-`uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다. 출처별 상태는 [조사 문서](docs/DATA_SOURCE_POC.md)에 있습니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
+`uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다.
+
+`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 이 세 출처는 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 대회 대신 실제 대회가 보입니다.
+
+출처별 상태는 [조사 문서](docs/DATA_SOURCE_POC.md)에 있습니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.

@@ -32,7 +32,7 @@ erDiagram
 | Table | Essential columns and invariants |
 |---|---|
 | regions | id, parent_id nullable, code unique, name, province_code. Seed official region codes when verified. |
-| sources | id, name, base_url, access_mode, enabled=false default, policy_status, capabilities, poll_interval_seconds, allowlisted_hosts, policy_url and policy_checked_on (what the approval rests on), last_success_at. |
+| sources | id, name, base_url, access_mode, enabled=false default, policy_status, capabilities, poll_interval_seconds, allowlisted_hosts, usage_scope OPEN/PERSONAL (PERSONAL runs only in local and test), policy_url and policy_checked_on (what the approval rests on), last_success_at. |
 | dataset_releases | source_id, modified_on, file_sha256, row_count, fetched_at; unique(source_id, file_sha256). One row per version of a published file. |
 | source_records | source_id, entity_type, external_id, origin_url nullable, observed_at, source_updated_at nullable, content_hash of the normalized item; unique(source_id, entity_type, external_id). No unapproved payload retention. |
 | tournaments | id, title, is_synthetic, tournament_type AMATEUR/ELITE nullable, region_id nullable, organizer, venue, start_date, end_date, timezone, registration_open_on, registration_close_on, status_override, registration_status_override, rules_url, canonical_url, capabilities, merged_into_id nullable, updated_at. Each source feeds its own row; a merge hides one row behind another, so undoing it only clears merged_into_id. Registration is date-only; add a time column when a source supplies one. A synthetic title must start with `[데모] `. |
@@ -50,6 +50,7 @@ erDiagram
 | score_events | event_id, match_id, version, source_id, external_event_id nullable, event_type, source_revision nullable, payload, occurred_at nullable, observed_at, correction_reason nullable; unique(match_id,version), source dedup key scoped as available. |
 | group_standings | stage_id, group_key, entry_id, rank nullable, played, won, lost, games_for/against nullable, points_for/against nullable, official/source version. |
 | athlete_statistics | source_id, release_id (newest release that contained the row), sport, category PLAYER/COACH, year, region_label as written, region_id nullable, male_count, female_count, person_count = male + female; unique(source_id, sport, category, year, region_label). Never add up two sources. |
+| district_statistics | release_id, province_label, district_label (primary key together), region_id nullable, player_count = male + female, age_counts (JSON), club_count nullable. One full snapshot per day whose values differ; never sum across releases. |
 | facilities (planned) | source_id, name, road_address, address, lat/lon, phone, weekday hours, closed_days, fee, court_count, kind, data_as_of. The API has no ID, so name + road address is the key and collisions are recorded. |
 | brands/products | brand id, name/alias; product id, brand_id, model_code nullable, name, category, generation; source provenance. |
 | product_variants | product_id, variant_key, weight_class, grip_size, color, string_option, other_attributes; unique(product_id,variant_key). Distinguish model and sellable option. |

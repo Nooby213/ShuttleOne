@@ -6,9 +6,10 @@
 
 | ID | 후보 URL | 확인된 공개 기능 / 검토 대상 | 승인 상태 |
 |---|---|---|---|
-| bkplay | https://sfa.bkplay.kr/tournament/area/list.do | 지역별 대회 목록/상태/일정; 대진·시간표/경기 결과 기능은 공식 앱 설명 확인 | NOT_CHECKED |
+| bkplay | https://sfa.bkplay.kr/tournament/area/list.do | 지역별 대회 목록/상태/일정; 대진·시간표/경기 결과 기능은 공식 앱 설명 확인 | APPROVED (개인용, 로컬 전용) |
+| bkplay-statistics | https://sfa.bkplay.kr/org/statistics/member.do?viewType=AGE | 시군구별 선수 수(연령, 성별)와 클럽 수. 이름 없는 집계 | APPROVED (개인용, 로컬 전용) |
 | bkplay-app | https://play.google.com/store/apps/details?hl=ko&id=com.hustay.swing.d4b91c391568d4707b751e7380be96a8e | 대회 요강·참가·대진·결과 설명, 점수 단위 피드 여부 미확인 | NOT_CHECKED |
-| badmintongame | https://www.badmintongame.co.kr/league.php?list=1 | 전국/지역 대회, 접수, 라이브스코어 표기 일부 대회 | NOT_CHECKED |
+| badmintongame | https://www.badmintongame.co.kr/league.php?list=1 | 전국/지역 대회, 접수, 라이브스코어 표기 일부 대회 | APPROVED (개인용, 로컬 전용) |
 | badmintongame-draw | https://www.badmintongame.co.kr/league.php?id=4421&tab=draw | 예선 조/조별 순위, 본선 라운드, 코트/시간, feeder 구조 공개 사례. 실제 데이터 복제 금지, 구조 참고만 | NOT_CHECKED |
 | sponet | https://play.google.com/store/apps/details?hl=ko&id=com.osn.sponet | 대회 일정·실시간 대진·입상/종합 결과 앱 설명, 연동 조건/포인트 피드 미확인 | NOT_CHECKED |
 | kba-results | https://result.sports.or.kr/BM/INF500_1.do | 전문체육 대회/경기 결과 등 | NOT_CHECKED |
