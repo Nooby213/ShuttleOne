@@ -1,0 +1,30 @@
+from datetime import date
+from pathlib import Path
+
+import pytest
+from pydantic import PostgresDsn, ValidationError
+
+from app.core.config import DataMode, Environment, Settings
+from app.demo.generator import generate_dataset
+from app.seed import PROVINCES
+
+FIXTURE = Path(__file__).parents[2] / "fixtures" / "synthetic" / "tournaments.json"
+
+
+def test_production_refuses_demo_data() -> None:
+    url = PostgresDsn("postgresql+psycopg://localhost/db")
+    with pytest.raises(ValidationError, match="demo data"):
+        Settings(environment=Environment.PRODUCTION, data_mode=DataMode.DEMO, database_url=url)
+    Settings(environment=Environment.PRODUCTION, data_mode=DataMode.LIVE, database_url=url)
+
+
+def test_committed_fixture_matches_generator() -> None:
+    dataset = generate_dataset(20261227, date(2026, 12, 27))
+    assert FIXTURE.read_text("utf-8") == dataset.model_dump_json(indent=2) + "\n"
+
+
+def test_demo_covers_every_region_and_status() -> None:
+    tournaments = generate_dataset(1, date(2027, 3, 1)).tournaments
+    assert {t.region_code for t in tournaments} == {code for code, _, _ in PROVINCES}
+    assert {t.status for t in tournaments} == {"UPCOMING", "ONGOING", "FINISHED"}
+    assert {t.registration_status for t in tournaments} == {"NOT_OPEN", "OPEN", "CLOSED"}

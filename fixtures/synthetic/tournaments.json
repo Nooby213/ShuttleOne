@@ -1,0 +1,551 @@
+{
+  "notice": "SYNTHETIC DATA. NOT REAL TOURNAMENTS.",
+  "seed": 20261227,
+  "reference_date": "2026-12-27",
+  "tournaments": [
+    {
+      "id": "demo-tournament-01",
+      "title": "[데모] 서울 푸른숲 가상 배드민턴대회",
+      "region_code": "seoul",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-10-25",
+      "registration_close_on": "2026-11-17",
+      "status": "FINISHED",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-02",
+      "title": "[데모] 부산 푸른숲 가상 배드민턴대회",
+      "region_code": "busan",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-19",
+      "registration_close_on": "2026-12-15",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-03",
+      "title": "[데모] 대구 새봄 가상 배드민턴대회",
+      "region_code": "daegu",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-17",
+      "registration_close_on": "2026-12-15",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-04",
+      "title": "[데모] 인천 한마음 가상 배드민턴대회",
+      "region_code": "incheon",
+      "start_date": "2027-01-03",
+      "end_date": "2027-01-04",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-02",
+      "registration_close_on": "2026-12-22",
+      "status": "UPCOMING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-05",
+      "title": "[데모] 전남광주 해오름 가상 배드민턴대회",
+      "region_code": "jeonnam-gwangju",
+      "start_date": "2027-01-17",
+      "end_date": "2027-01-19",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-20",
+      "registration_close_on": "2027-01-07",
+      "status": "UPCOMING",
+      "registration_status": "OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-06",
+      "title": "[데모] 대전 무지개 가상 배드민턴대회",
+      "region_code": "daejeon",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-11",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-01-09",
+      "registration_close_on": "2027-01-28",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-07",
+      "title": "[데모] 울산 무지개 가상 배드민턴대회",
+      "region_code": "ulsan",
+      "start_date": "2027-03-27",
+      "end_date": "2027-03-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-03-01",
+      "registration_close_on": "2027-03-16",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-08",
+      "title": "[데모] 세종 푸른숲 가상 배드민턴대회",
+      "region_code": "sejong",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-10-18",
+      "registration_close_on": "2026-11-14",
+      "status": "FINISHED",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-09",
+      "title": "[데모] 경기 푸른숲 가상 배드민턴대회",
+      "region_code": "gyeonggi",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-18",
+      "registration_close_on": "2026-12-15",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-10",
+      "title": "[데모] 강원 한마음 가상 배드민턴대회",
+      "region_code": "gangwon",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-27",
+      "registration_close_on": "2026-12-13",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-11",
+      "title": "[데모] 충북 해오름 가상 배드민턴대회",
+      "region_code": "chungbuk",
+      "start_date": "2027-01-03",
+      "end_date": "2027-01-05",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-05",
+      "registration_close_on": "2026-12-22",
+      "status": "UPCOMING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-12",
+      "title": "[데모] 충남 은하수 가상 배드민턴대회",
+      "region_code": "chungnam",
+      "start_date": "2027-01-17",
+      "end_date": "2027-01-19",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-08",
+      "registration_close_on": "2027-01-05",
+      "status": "UPCOMING",
+      "registration_status": "OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-13",
+      "title": "[데모] 전북 새봄 가상 배드민턴대회",
+      "region_code": "jeonbuk",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-11",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-01-10",
+      "registration_close_on": "2027-01-27",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-14",
+      "title": "[데모] 경북 새봄 가상 배드민턴대회",
+      "region_code": "gyeongbuk",
+      "start_date": "2027-03-27",
+      "end_date": "2027-03-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-02-25",
+      "registration_close_on": "2027-03-13",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-15",
+      "title": "[데모] 경남 무지개 가상 배드민턴대회",
+      "region_code": "gyeongnam",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-10-26",
+      "registration_close_on": "2026-11-15",
+      "status": "FINISHED",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-16",
+      "title": "[데모] 제주 푸른숲 가상 배드민턴대회",
+      "region_code": "jeju",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-23",
+      "registration_close_on": "2026-12-14",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-17",
+      "title": "[데모] 서울 무지개 가상 배드민턴대회",
+      "region_code": "seoul",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-28",
+      "registration_close_on": "2026-12-16",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-18",
+      "title": "[데모] 부산 한마음 가상 배드민턴대회",
+      "region_code": "busan",
+      "start_date": "2027-01-03",
+      "end_date": "2027-01-04",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-02",
+      "registration_close_on": "2026-12-23",
+      "status": "UPCOMING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-19",
+      "title": "[데모] 대구 무지개 가상 배드민턴대회",
+      "region_code": "daegu",
+      "start_date": "2027-01-17",
+      "end_date": "2027-01-18",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-20",
+      "registration_close_on": "2027-01-03",
+      "status": "UPCOMING",
+      "registration_status": "OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-20",
+      "title": "[데모] 인천 한마음 가상 배드민턴대회",
+      "region_code": "incheon",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-11",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-01-06",
+      "registration_close_on": "2027-01-30",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-21",
+      "title": "[데모] 전남광주 무지개 가상 배드민턴대회",
+      "region_code": "jeonnam-gwangju",
+      "start_date": "2027-03-27",
+      "end_date": "2027-03-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-02-27",
+      "registration_close_on": "2027-03-15",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-22",
+      "title": "[데모] 대전 한마음 가상 배드민턴대회",
+      "region_code": "daejeon",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-29",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-10-27",
+      "registration_close_on": "2026-11-15",
+      "status": "FINISHED",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-23",
+      "title": "[데모] 울산 무지개 가상 배드민턴대회",
+      "region_code": "ulsan",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-28",
+      "registration_close_on": "2026-12-14",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-24",
+      "title": "[데모] 세종 은하수 가상 배드민턴대회",
+      "region_code": "sejong",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-19",
+      "registration_close_on": "2026-12-15",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-25",
+      "title": "[데모] 경기 한마음 가상 배드민턴대회",
+      "region_code": "gyeonggi",
+      "start_date": "2027-01-03",
+      "end_date": "2027-01-04",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-27",
+      "registration_close_on": "2026-12-23",
+      "status": "UPCOMING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-26",
+      "title": "[데모] 강원 새봄 가상 배드민턴대회",
+      "region_code": "gangwon",
+      "start_date": "2027-01-17",
+      "end_date": "2027-01-18",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-19",
+      "registration_close_on": "2027-01-04",
+      "status": "UPCOMING",
+      "registration_status": "OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-27",
+      "title": "[데모] 충북 해오름 가상 배드민턴대회",
+      "region_code": "chungbuk",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-12",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-01-01",
+      "registration_close_on": "2027-01-29",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-28",
+      "title": "[데모] 충남 무지개 가상 배드민턴대회",
+      "region_code": "chungnam",
+      "start_date": "2027-03-27",
+      "end_date": "2027-03-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2027-02-19",
+      "registration_close_on": "2027-03-13",
+      "status": "UPCOMING",
+      "registration_status": "NOT_OPEN",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-29",
+      "title": "[데모] 전북 푸른숲 가상 배드민턴대회",
+      "region_code": "jeonbuk",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-10-29",
+      "registration_close_on": "2026-11-14",
+      "status": "FINISHED",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-30",
+      "title": "[데모] 경북 푸른숲 가상 배드민턴대회",
+      "region_code": "gyeongbuk",
+      "start_date": "2026-12-26",
+      "end_date": "2026-12-27",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-28",
+      "registration_close_on": "2026-12-16",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-31",
+      "title": "[데모] 경남 푸른숲 가상 배드민턴대회",
+      "region_code": "gyeongnam",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-28",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-11-27",
+      "registration_close_on": "2026-12-13",
+      "status": "ONGOING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "demo-tournament-32",
+      "title": "[데모] 제주 한마음 가상 배드민턴대회",
+      "region_code": "jeju",
+      "start_date": "2027-01-03",
+      "end_date": "2027-01-05",
+      "timezone": "Asia/Seoul",
+      "registration_open_on": "2026-12-09",
+      "registration_close_on": "2026-12-24",
+      "status": "UPCOMING",
+      "registration_status": "CLOSED",
+      "data_mode": "DEMO",
+      "capabilities": [
+        "schedule"
+      ],
+      "observed_at": "2026-12-27T00:00:00Z"
+    }
+  ]
+}
