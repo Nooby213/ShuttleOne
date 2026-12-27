@@ -79,10 +79,11 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 | GET /matches/{id} | versioned score snapshot + metadata |
 | GET /tournaments/{id}/live/stream | SSE (contract in 04), authorization for restricted view |
 | GET /tournaments/{id}/results | official/provisional outcomes |
-| GET /players/statistics?year=&region=&category=&gender= | authorized counts and definition |
 | GET /products?q=&category=&brand=&min_shops=&sort=&page=&limit= | normalized product search; items, total, brands with counts. lowest_total includes shipping and is null when shipping is unknown |
 | GET /products/{id} | variants with their offers. `lowest` is decided within one variant, never for sold out offers, offers not seen for 7 days or unknown shipping |
 | GET /products/{id}/prices | observed price changes for each offer |
+| GET /players/statistics?year=&category= | yearly totals and the provinces of one year (latest by default) from the open file, split by sex. `comparable_from` marks a change in what was counted. 404 when nothing was collected |
+| GET /players/statistics/districts?province= | players, clubs and ages for the country or one province from BKPLAY, with its districts and up to 30 daily snapshots. Personal source: 404 outside local and test |
 | GET /courts?lat=&lon=&radius_km= | bounded nearby lookup (P2) |
 | GET /me/favorites | own interest list |
 | POST /me/favorites, DELETE /me/favorites/{id} | add/remove interest |

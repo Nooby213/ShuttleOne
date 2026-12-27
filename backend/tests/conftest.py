@@ -25,6 +25,7 @@ def settings() -> Settings:
         pytest.exit("SHUTTLEONE_TEST_DATABASE_URL must name a database ending in _test", 2)
     os.environ["SHUTTLEONE_DATABASE_URL"] = url
     os.environ["SHUTTLEONE_ENVIRONMENT"] = "test"
+    os.environ["SHUTTLEONE_DATA_MODE"] = "demo"  # whatever the developer has in .env
     get_settings.cache_clear()
     return get_settings()
 

@@ -74,7 +74,14 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 `uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다.
 
-`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 이 세 출처는 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 대회 대신 실제 대회가 보입니다.
+`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 이 세 출처는 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 데이터 대신 실제 대회와 등록 통계(`/players/statistics`)가 보입니다.
+
+### 자동 수집
+
+실제 출처를 주기에 맞춰 자동으로 가져오려면 `backend/`에서 둘 중 하나를 씁니다. 등록 통계는 하루 1회, 대회와 용품 가격은 하루 2회이고, 실패하면 1시간 뒤부터 간격을 늘려 다시 시도합니다.
+
+- `uv run python -m app.collectors --watch`: 켜 두는 동안 10분마다 확인해 때가 된 출처만 실행합니다. 끄려면 Ctrl+C를 누릅니다.
+- `uv run python -m app.collectors --due`: 때가 된 출처만 한 번 실행하고 끝납니다. cron이나 작업 스케줄러에 1시간 간격으로 등록해 씁니다.
 
 `uv run python -m app.collectors badmintonmarket badmintonmania`는 두 쇼핑몰의 라켓, 스트링, 셔틀콕 가격을 모아 http://localhost:3000/products 에서 비교합니다. 조건은 위와 같습니다. 쇼핑몰에 부담을 주지 않도록 3초에 한 쪽씩, 한 번에 쇼핑몰마다 최대 300개 상품을 읽으므로 20분쯤 걸립니다. 처음에는 세 번 실행해야 모든 상품이 채워집니다.
 

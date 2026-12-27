@@ -28,6 +28,8 @@ SYNTHETIC_SOURCES = {
     "demo-b": "가상 출처 나",
     "demo-shop-a": "가상 쇼핑몰 가",
     "demo-shop-b": "가상 쇼핑몰 나",
+    "demo-registrations": "셔틀원 가상 등록 통계",
+    "demo-districts": "셔틀원 가상 지역 통계",
 }
 DISCIPLINES = {
     "남자단식": Discipline.MENS_SINGLES,

@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { PriceSeries, ProductDetail, ProductPage } from "./products";
+import type { DistrictStatistics, RegistrationStatistics } from "./statistics";
 import type { TournamentDetail, TournamentPage, TournamentSummary } from "./tournaments";
 
 export type Region = { code: string; name: string; short_name: string };
@@ -87,11 +88,15 @@ export async function getTournament(
   id: string,
 ): Promise<TournamentDetail | "not-found" | "unavailable"> {
   if (!UUID.test(id)) return "not-found";
+  return getOne<TournamentDetail>(`/tournaments/${id}`);
+}
+
+async function getOne<T>(path: string): Promise<T | "not-found" | "unavailable"> {
   try {
-    return (await getJson(`/tournaments/${id}`)) as TournamentDetail;
+    return (await getJson(path)) as T;
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return "not-found";
-    console.error("failed to load tournament", error);
+    console.error("failed to load", path, error);
     return "unavailable";
   }
 }
@@ -108,13 +113,7 @@ export async function getProducts(query: URLSearchParams): Promise<ProductPage |
 
 export async function getProduct(id: string): Promise<ProductDetail | "not-found" | "unavailable"> {
   if (!UUID.test(id)) return "not-found";
-  try {
-    return (await getJson(`/products/${id}`)) as ProductDetail;
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 404) return "not-found";
-    console.error("failed to load product", error);
-    return "unavailable";
-  }
+  return getOne<ProductDetail>(`/products/${id}`);
 }
 
 export async function getPriceHistory(id: string): Promise<PriceSeries[] | null> {
@@ -124,4 +123,16 @@ export async function getPriceHistory(id: string): Promise<PriceSeries[] | null>
     console.error("failed to load prices", error);
     return null;
   }
+}
+
+/** An empty province means the whole country. */
+export function getDistrictStatistics(province: string) {
+  const query = province && `?${new URLSearchParams({ province })}`;
+  return getOne<DistrictStatistics>(`/players/statistics/districts${query}`);
+}
+
+/** An empty year means the latest one. */
+export function getRegistrationStatistics(year: string) {
+  const query = year && `?${new URLSearchParams({ year })}`;
+  return getOne<RegistrationStatistics>(`/players/statistics${query}`);
 }

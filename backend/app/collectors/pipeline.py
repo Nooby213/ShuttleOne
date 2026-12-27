@@ -40,6 +40,11 @@ class SourceNotAllowed(Exception):
     """The source is unknown, or it is a real provider that may not be collected here."""
 
 
+def personal_use_allowed() -> bool:
+    """Sources for the owner's own use are only collected on the owner's machine."""
+    return get_settings().environment in (Environment.LOCAL, Environment.TEST)
+
+
 @dataclass
 class Counts:
     created: int = 0
@@ -85,10 +90,7 @@ async def run_logged(
     source = await session.scalar(select(Source).where(Source.code == source_code))
     if source is None or not (is_synthetic or source.enabled):
         raise SourceNotAllowed(source_code)
-    if source.usage_scope == UsageScope.PERSONAL and get_settings().environment not in (
-        Environment.LOCAL,
-        Environment.TEST,
-    ):
+    if source.usage_scope == UsageScope.PERSONAL and not personal_use_allowed():
         raise SourceNotAllowed(source_code)
     source_id = source.id
     run = CollectionRun(source_id=source_id, status=RunStatus.RUNNING)

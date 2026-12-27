@@ -35,6 +35,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/tournaments" className="block py-3 font-bold hover:text-mint">
                 대회
               </Link>
+              <Link href="/players/statistics" className="block py-3 font-bold hover:text-mint">
+                선수
+              </Link>
               <Link href="/products" className="block py-3 font-bold hover:text-mint">
                 용품
               </Link>

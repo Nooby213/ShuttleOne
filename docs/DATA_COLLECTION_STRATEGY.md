@@ -65,11 +65,11 @@
 | 대회 목록 HTML | 승인 조건에 따름. 접수 중이거나 예정된 대회만 하루 2~4회 |
 | 상품 가격 | 12시간마다 |
 
-자동 실행은 아직 없다. Cron 예시: `17 5 * * * cd /app/backend && uv run python -m app.collectors ksoc-registrations`. 실제 출처는 이름을 지정해야만 실행된다.
+자동 실행은 `python -m app.collectors --watch`(켜 두는 프로세스) 또는 `--due`(cron, 예: `17 * * * * cd /app/backend && uv run python -m app.collectors --due`)로 한다. 둘 다 사람이 켜야 시작된다. 켜져 있고(`enabled`) `poll_interval_seconds`가 있는 출처 중 주기가 지난 것만 실행한다. 실패하면 1, 2, 4시간 순으로 기다리되 주기보다 길게 기다리지 않는다. 끝나지 않은 실행은 실패로 본다. 새 출처는 `REAL_SOURCES`에 등록하고 주기를 정하면 함께 실행된다.
 
 ## 운영 확인
 - 성공률: `collection_runs`의 출처별 상태 비율
-- 최신성: `sources.last_success_at`과 주기 비교. 주기의 3배를 넘으면 오래된 데이터로 본다
+- 최신성: `sources.last_success_at`과 주기 비교. 주기의 3배를 넘으면 오래된 데이터로 보고 통계 화면에 알린다
 - 비용: 외부 서비스 비용 없음. 기존 PostgreSQL과 단발 프로세스로 충분하다
 
 ## 상품 매칭

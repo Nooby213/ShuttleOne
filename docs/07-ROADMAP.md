@@ -32,7 +32,7 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [x] D1-01 source investigation and strategy documents: DATA_SOURCE_POC.md, DATA_COLLECTION_STRATEGY.md.
 - [x] D1-02 POC with one public file: change detection, validation, upsert, release history (15175270).
 - [ ] D1-03 facility API and national competition API once a service key is available.
-- [ ] D1-04 statistics page and scheduled refresh. Ask the publisher about the 2022/2023 break before showing a trend.
+- [x] D1-04 statistics page and scheduled refresh. Years before 2023 are shown apart, because the publisher has not explained the 2022/2023 break.
 - [ ] D1-05 facility list page.
 - [ ] D1-06 admin tournament entry and file upload, so real tournaments appear without a provider's permission.
 - [x] D1-07 BKPLAY and badmintongame collectors, for the owner's personal local use only; refuse to run elsewhere.
