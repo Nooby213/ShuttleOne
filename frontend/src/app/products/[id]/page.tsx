@@ -9,6 +9,7 @@ import { formatDateTime } from "@/lib/dates";
 import {
   type Category,
   formatWon,
+  groupOffers,
   type Offer,
   type PriceSeries,
   shopLines,
@@ -28,7 +29,7 @@ function shippingText(offer: Offer): string {
   return offer.shipping_fee === 0 ? "무료 배송" : `배송비 ${formatWon(offer.shipping_fee)} 포함`;
 }
 
-function OfferRow({ offer }: { offer: Offer }) {
+function OfferRow({ offer, options }: { offer: Offer; options: string[] }) {
   const dimmed = !offer.in_stock || offer.stale;
   return (
     <li className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 py-4">
@@ -52,7 +53,7 @@ function OfferRow({ offer }: { offer: Offer }) {
         >
           {offer.title} (쇼핑몰)
         </a>
-        {offer.option_label && <p className="text-sm">옵션: {offer.option_label}</p>}
+        {options.length > 0 && <p className="text-sm">옵션: {options.join(", ")}</p>}
         <p className="text-sm text-muted">
           {formatDateTime(offer.observed_at)} 확인
           {offer.stale && ", 오래된 가격이라 최저가에서 뺐어요"}
@@ -88,8 +89,8 @@ function VariantSection({
     <section aria-label={label} className="rounded-xl border border-line bg-white p-5">
       <h2 className="text-xl font-bold">{label}</h2>
       <ul className="mt-2 divide-y divide-line">
-        {variant.offers.map((offer) => (
-          <OfferRow key={offer.id} offer={offer} />
+        {groupOffers(variant.offers).map(({ offer, options }) => (
+          <OfferRow key={offer.id} offer={offer} options={options} />
         ))}
       </ul>
       <h3 className="mt-4 mb-3 font-bold">가격 변동 (배송비 제외)</h3>

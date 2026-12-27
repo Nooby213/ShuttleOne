@@ -70,9 +70,9 @@ class Shop:
 
 
 _TRADE_IN = re.compile("보상")
-_STRING_CHOICE = re.compile("스트링|거트|줄")
+STRING_CHOICE = re.compile("스트링|거트|줄")
 _TENSION = re.compile("텐션|장력")
-_WITHOUT = re.compile("라켓만|안함|없이|없음|미작업")
+WITHOUT = re.compile("라켓만|안함|없이|없음|미작업")
 
 
 def sellable(options: Iterable[Option], category: str) -> dict[tuple[str, bool | None], Option]:
@@ -88,11 +88,11 @@ def sellable(options: Iterable[Option], category: str) -> dict[tuple[str, bool |
         usable = True
         for name, value in option.choices:
             if _TRADE_IN.search(name):
-                usable &= bool(_WITHOUT.search(value))
+                usable &= bool(WITHOUT.search(value))
             elif category == ProductCategory.RACKET and _TENSION.search(name):
                 continue
-            elif category == ProductCategory.RACKET and _STRING_CHOICE.search(name):
-                strung = not _WITHOUT.search(value)
+            elif category == ProductCategory.RACKET and STRING_CHOICE.search(name):
+                strung = not WITHOUT.search(value)
                 # The string is chosen and paid for separately, so this is not the full price.
                 usable &= "추가옵션" not in value
             else:

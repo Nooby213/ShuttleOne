@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.collectors import badmintonmania, badmintonmarket
 from app.collectors.http import SourceClient
-from app.collectors.shops import Shop, collect_shop
+from app.collectors.shops import Shop, collect_shop, sellable
 from app.collectors.synthetic import ensure_synthetic_sources
 from app.core.config import DataMode, Environment, Settings
 from app.core.database import get_session
@@ -185,6 +185,45 @@ async def test_options_are_reduced_to_what_can_be_compared(session: AsyncSession
     listing = (await session.scalars(select(Listing))).one()
     assert (listing.shipping_fee, listing.free_shipping_from) == (None, 50_000)
     assert listing.list_price == 300_000
+
+
+def mania_page(product: str, table: dict[str, Any]) -> bytes:
+    data = json.dumps({"@type": "Product", "name": "요넥스 가상 370 (4U/5U)"})
+    literal = json.dumps(json.dumps(table))[1:-1]
+    return (
+        f"<script type='application/ld+json'>{data}</script>"
+        "<strong id='span_product_price_text'>100,000원</strong>"
+        f"{product}<script>var option_stock_data = '{literal}';</script>"
+    ).encode()
+
+
+def select_box(kind: str, title: str, values: dict[str, str]) -> str:
+    options = "".join(f"<option value='{key}'>{value}</option>" for key, value in values.items())
+    return f"<select product_type='{kind}' option_title='{title}'>{options}</select>"
+
+
+def test_older_pages_price_each_choice_separately() -> None:
+    row = {"is_display": "T", "is_selling": "T"}
+    choices = {
+        "제품선택": {"1": "가상 370 (4U)", "2": "가상 370 (5U) (+5,000원)"},
+        "스트링(줄) 종류": {"3": "작업안함 - 라켓만발송", "4": "BG67 (+7,900원)"},
+        "그립 추가옵션": {"5": "추가안함", "6": "오버그립 (+1,000원)"},
+    }
+    added = {"2": "5000.00", "4": "7900.00", "6": "1000.00"}
+    table = {str(n): {**row, "option_price": added.get(str(n), "0.00")} for n in range(1, 7)}
+    table["1"]["is_selling"] = "F"
+    page = "".join(select_box("product_option", *choice) for choice in choices.items())
+    found = sellable(badmintonmania.parse_product(mania_page(page, table)).options, "RACKET")
+    assert {key: (option.price, option.in_stock) for key, option in found.items()} == {
+        ("가상 370 (4U)", False): (100_000, False),
+        ("가상 370 (5U)", False): (105_000, True),
+    }
+
+
+def test_a_string_sold_as_a_second_product_leaves_a_bare_racket() -> None:
+    page = select_box("addproduct_option", "스트링(줄) 종류", {"9": "스트링없이 라켓만발송"})
+    options = badmintonmania.parse_product(mania_page(page, {})).options
+    assert list(sellable(options, "RACKET")) == [("", False)]
 
 
 async def test_the_history_only_grows_when_something_changed(session: AsyncSession) -> None:

@@ -142,6 +142,24 @@ export function variantLabel(variant: Variant, category: Category): string {
   return parts.join(", ");
 }
 
+/** Options of one page that differ in nothing but their name, such as twelve colours, as one row. */
+export function groupOffers(offers: Offer[]): { offer: Offer; options: string[] }[] {
+  const groups = Map.groupBy(offers, (offer) =>
+    [
+      offer.url,
+      offer.price,
+      offer.list_price,
+      offer.shipping_fee,
+      offer.in_stock,
+      offer.stale,
+    ].join(),
+  );
+  return [...groups.values()].map((group) => ({
+    offer: group[0]!,
+    options: [...new Set(group.map((offer) => offer.option_label).filter(Boolean))],
+  }));
+}
+
 export type ShopLine = {
   shop: string;
   /** Each value holds until the next step. A null price means nothing was in stock. */

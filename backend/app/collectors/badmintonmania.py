@@ -3,7 +3,10 @@
 import asyncio
 import json
 import re
+from dataclasses import replace
+from typing import Any
 
+from bs4 import Tag
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.collectors.badmintonmarket import structured_product
@@ -11,6 +14,8 @@ from app.collectors.http import SourceClient, UnexpectedFormat
 from app.collectors.pipeline import Sleep
 from app.collectors.shops import (
     MIN_SHARE_OF_LIST,
+    STRING_CHOICE,
+    WITHOUT,
     ListedItem,
     Option,
     ProductPage,
@@ -32,6 +37,7 @@ CATEGORIES = {
 PAGE_SIZE = 20
 MAX_PAGES = 40
 _STOCK = re.compile(r"var option_stock_data = '(.*?)';")
+_ADDED = re.compile(r"\s*\(\+[\d,]+원\)$")
 _SHIPPING = re.compile(r"([\d,]+)원(?:\s*\(([\d,]+)원 이상 구매 시 무료\))?")
 
 
@@ -90,11 +96,14 @@ def parse_product(content: bytes) -> ProductPage:
         raise UnexpectedFormat("price")
     listed = page.select_one("#span_product_price_custom")
     shipping = _SHIPPING.search(text(page.select_one(".delv_price_B")))
-    options = _options(content.decode("utf-8", "replace"))
+    table = _stock_table(content.decode("utf-8", "replace"))
+    options = _combinations(table) or _separate_choices(page, table, won(text(shown)))
     if not options:
         offer = data.get("offers")
         available = isinstance(offer, dict) and str(offer.get("availability")).endswith("/InStock")
         options = [Option((), won(text(shown)), available)]
+    if _string_is_added(page):
+        options = [_without_string(option) for option in options]
     return ProductPage(
         title=str(data["name"]),
         brand=str(brand["name"]) if isinstance(brand, dict) and brand.get("name") else None,
@@ -105,13 +114,35 @@ def parse_product(content: bytes) -> ProductPage:
     )
 
 
-def _options(page: str) -> list[Option]:
+def _string_is_added(page: Tag) -> bool:
+    """Whether stringing is a second product in the cart, with "only the racket" as a choice."""
+    choices = page.select("select[product_type=addproduct_option] option")
+    return any("라켓만" in text(choice) for choice in choices)
+
+
+def _without_string(option: Option) -> Option:
+    if any(STRING_CHOICE.search(name) for name, _ in option.choices):
+        return option
+    return replace(option, choices=(*option.choices, ("스트링", "라켓만")))
+
+
+def _stock_table(page: str) -> dict[str, Any]:
     """The page's own option table: JSON inside a JavaScript string."""
     found = _STOCK.search(page)
     if found is None:
-        return []
+        return {}
     literal = found[1].replace("\\'", "'")
     table = json.loads(json.loads(f'"{literal}"'))
+    # Without options there is one bare row that says nothing the page does not.
+    return {
+        key: entry
+        for key, entry in table.items()
+        if entry["is_display"] == "T" and "option_price" in entry
+    }
+
+
+def _combinations(table: dict[str, Any]) -> list[Option]:
+    """Most pages have a row, with its full price, for each combination of choices."""
     return [
         Option(
             choices=tuple(
@@ -124,9 +155,39 @@ def _options(page: str) -> list[Option]:
             in_stock=entry["is_selling"] == "T",
         )
         for entry in table.values()
-        # Without options there is one bare row that says nothing the page does not.
-        if entry["is_display"] == "T" and "option_name_original" in entry
+        if "option_name_original" in entry
     ]
+
+
+def _separate_choices(page: Tag, table: dict[str, Any], base: int) -> list[Option]:
+    """Older pages have a row for each single choice, with what it adds to the price."""
+    options = [Option((), base, True)]
+    for select in page.select("select[product_type=product_option]"):
+        name = str(select["option_title"])
+        choices = [
+            (_ADDED.sub("", text(choice)), table[str(choice["value"])])
+            for choice in select.select("option")
+            if str(choice["value"]) in table
+        ]
+        without = next((value for value, _ in choices if WITHOUT.search(value)), None)
+        if without:
+            # Something extra, such as a string or a grip. The racket alone is what we compare.
+            options = [
+                replace(one, choices=(*one.choices, (name, without)))
+                for one in options
+                if STRING_CHOICE.search(name)
+            ] or options
+            continue
+        options = [
+            Option(
+                (*one.choices, (name, value)),
+                one.price + int(float(entry["option_price"])),
+                one.in_stock and entry["is_selling"] == "T",
+            )
+            for one in options
+            for value, entry in choices
+        ] or options
+    return options if options[0].choices else []
 
 
 SHOP = Shop(SOURCE_CODE, fetch_list, product_url, parse_product)

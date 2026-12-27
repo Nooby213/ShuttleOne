@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { priceTicks } from "@/components/price-chart";
 
 import {
+  groupOffers,
   type Offer,
   parseProductFilters,
   priceAt,
@@ -60,6 +61,20 @@ describe("variant label", () => {
     expect(variantLabel({ ...variant, strung: null, pack: "1통" }, "SHUTTLECOCK")).toBe(
       "1통(12개입)",
     );
+  });
+});
+
+describe("offer groups", () => {
+  it("joins colours that cost the same and keeps a sold out one apart", () => {
+    const row = (id: string, option_label: string, in_stock: boolean, url = "https://a.example") =>
+      ({ id, url, price: 100, option_label, in_stock }) as Offer;
+    const groups = groupOffers([
+      row("a", "블랙", true),
+      row("b", "화이트", true),
+      row("c", "핑크", false),
+      row("d", "블랙", true, "https://b.example"),
+    ]);
+    expect(groups.map((group) => group.options)).toEqual([["블랙", "화이트"], ["핑크"], ["블랙"]]);
   });
 });
 

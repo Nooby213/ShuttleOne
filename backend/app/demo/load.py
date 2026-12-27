@@ -108,7 +108,7 @@ async def main(reference_date: date, count: int) -> None:
             await session.commit()
     finally:
         await engine.dispose()
-    sys.stdout.write(f"loaded {count} demo tournaments and statistics around {reference_date}\n")
+    sys.stdout.write(f"loaded {count} tournaments, statistics and prices around {reference_date}\n")
 
 
 if __name__ == "__main__":
