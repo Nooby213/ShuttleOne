@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { cache, type ReactNode } from "react";
 
+import { Draws } from "@/components/draw-list";
 import { StatusBadge } from "@/components/tournament-list";
-import { getTournament } from "@/lib/api";
+import { getDraws, getTournament } from "@/lib/api";
 import { formatDateTime, formatFullDay, formatRange, kstToday } from "@/lib/dates";
 import {
   type Division,
@@ -149,6 +150,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
   // A duplicate answers with the tournament it was merged into. The merge can be undone, so the
   // redirect is temporary.
   if (tournament.id !== id.toLowerCase()) redirect(`/tournaments/${tournament.id}`);
+  const draws = await getDraws(tournament.id);
   const demo = tournament.data_mode === "DEMO";
 
   return (
@@ -210,7 +212,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
         <h2 id="bracket" className="mb-2 text-xl font-bold">
           대진표와 결과
         </h2>
-        <p className="text-muted">대진표와 경기 결과는 아직 볼 수 없어요. 준비 중이에요.</p>
+        <Draws tournamentId={tournament.id} draws={draws} />
       </section>
 
       <section aria-labelledby="sources" className="mt-10 border-t border-line pt-6">

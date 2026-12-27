@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ClubMatches, DrawDetail, DrawList } from "./draws";
 import type { DistrictStatistics, RegistrationStatistics } from "./statistics";
 import type { TournamentDetail, TournamentPage, TournamentSummary } from "./tournaments";
 
@@ -88,6 +89,26 @@ export async function getTournament(
 ): Promise<TournamentDetail | "not-found" | "unavailable"> {
   if (!UUID.test(id)) return "not-found";
   return getOne<TournamentDetail>(`/tournaments/${id}`);
+}
+
+/** Returns null when the API cannot answer, so the rest of the tournament page still shows. */
+export async function getDraws(tournamentId: string): Promise<DrawList | null> {
+  const draws = await getOne<DrawList>(`/tournaments/${tournamentId}/draws`);
+  return typeof draws === "string" ? null : draws;
+}
+
+export async function getDraw(id: string): Promise<DrawDetail | "not-found" | "unavailable"> {
+  if (!UUID.test(id)) return "not-found";
+  return getOne<DrawDetail>(`/draws/${id}`);
+}
+
+export async function getClubMatches(
+  tournamentId: string,
+  club: string,
+): Promise<ClubMatches | "not-found" | "unavailable"> {
+  if (!UUID.test(tournamentId)) return "not-found";
+  const query = new URLSearchParams({ club });
+  return getOne<ClubMatches>(`/tournaments/${tournamentId}/club-matches?${query}`);
 }
 
 async function getOne<T>(path: string): Promise<T | "not-found" | "unavailable"> {

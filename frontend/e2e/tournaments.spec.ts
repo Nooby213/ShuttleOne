@@ -63,3 +63,26 @@ test("an unknown tournament is a 404", async ({ page }) => {
   const response = await page.goto("/tournaments/00000000-0000-4000-8000-000000000000");
   expect(response?.status()).toBe(404);
 });
+
+test("a tournament leads to its draws, a bracket and the matches of one club", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("region", { name: "진행 중인 대회" })
+    .getByRole("link", { name: /^\[데모\]/ })
+    .first()
+    .click();
+  const draws = page.getByRole("region", { name: "대진표와 결과" });
+  await expect(draws.getByText("출처에서 확인한 내용이에요")).toBeVisible();
+  await draws.getByRole("listitem").filter({ hasText: "1위" }).getByRole("link").first().click();
+  await expect(page.getByRole("heading", { name: "입상" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "본선 대진표" })).toContainText("결승");
+  await page.getByText("경기 3개 보기").first().click();
+  await expect(page.getByText(/^1R · /).first()).toBeVisible();
+
+  await page.getByRole("link", { name: /^\[데모\]/ }).click();
+  await page.getByRole("searchbox", { name: "클럽 이름" }).fill("매화");
+  await page.getByRole("button", { name: "클럽 경기 찾기" }).click();
+  await expect(page).toHaveURL(/\/club\?club=/);
+  await expect(page.getByText(/경기를 시간순으로 보여요/)).toBeVisible();
+  await expect(page.getByText(/가상매화/).first()).toBeVisible();
+});
