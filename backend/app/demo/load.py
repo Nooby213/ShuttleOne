@@ -1,4 +1,6 @@
-"""Replace the demo tournaments and statistics in the database: `uv run python -m app.demo.load`.
+"""Replace the demo tournaments, their draws and the demo statistics in the database.
+
+Run it with `uv run python -m app.demo.load`.
 
 This also clears what the synthetic sources imported (`python -m app.collectors`). Dates are
 relative to today, so run it again when the demo looks old.
@@ -9,7 +11,6 @@ import argparse
 import asyncio
 import sys
 from datetime import date
-from uuid import NAMESPACE_URL, uuid5
 
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -18,6 +19,7 @@ from app.collectors.synthetic import SYNTHETIC_SOURCES, ensure_synthetic_sources
 from app.core.clock import kst_today
 from app.core.config import DataMode, get_settings
 from app.core.database import create_engine
+from app.demo.draws import load_draws, tournament_uuid
 from app.demo.generator import DEFAULT_COUNT, DEFAULT_SEED, generate_dataset
 from app.demo.schemas import DemoDataset, DemoTournament
 from app.demo.statistics import load_statistics
@@ -74,7 +76,7 @@ async def load_dataset(session: AsyncSession, dataset: DemoDataset) -> None:
         )
         session.add(
             Tournament(
-                id=uuid5(NAMESPACE_URL, f"https://demo.invalid/{item.id}"),
+                id=tournament_uuid(item.id),
                 title=item.title,
                 is_synthetic=True,
                 tournament_type=item.tournament_type,
@@ -91,6 +93,10 @@ async def load_dataset(session: AsyncSession, dataset: DemoDataset) -> None:
                 source_links=[TournamentSource(record=record)],
             )
         )
+    await session.flush()
+    if source_id is not None:
+        labels = {str(code): label for code, label in DISCIPLINE_LABELS.items()}
+        await load_draws(session, dataset, source_id, labels)
     await session.commit()
 
 

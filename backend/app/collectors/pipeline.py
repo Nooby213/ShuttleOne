@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.collectors.base import (
+    NormalizedDivision,
     NormalizedTournament,
     RawItem,
     TournamentAdapter,
@@ -254,12 +255,15 @@ def _apply(tournament: Tournament, item: NormalizedTournament, regions: dict[str
         # A value that disappears is more often a parsing problem than a correction: keep it.
         if value is not None:
             setattr(tournament, name, value)
+    replace_divisions(tournament, item.divisions)
 
+
+def replace_divisions(tournament: Tournament, divisions: list[NormalizedDivision]) -> None:
+    """Keeps the stored rows when nothing changed, or when the source lists none."""
     fields = ("discipline", "discipline_label", "age_group", "grade", "grade_label")
     current = [tuple(getattr(row, name) for name in fields) for row in tournament.divisions]
-    wanted = [tuple(getattr(row, name) for name in fields) for row in item.divisions]
+    wanted = [tuple(getattr(row, name) for name in fields) for row in divisions]
     if wanted and wanted != current:
         tournament.divisions = [
-            Division(**row.model_dump(), sort_order=order)
-            for order, row in enumerate(item.divisions)
+            Division(**row.model_dump(), sort_order=order) for order, row in enumerate(divisions)
         ]

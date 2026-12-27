@@ -1,6 +1,6 @@
 """BKPLAY (sfa.bkplay.kr): open tournaments, and members and clubs by district.
 
-Personal use only. Pages that name players are not read.
+Personal use only. Draws and results are read by `bkplay_draws`.
 """
 
 import asyncio
