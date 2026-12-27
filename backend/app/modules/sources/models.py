@@ -6,10 +6,12 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Index,
     String,
     Text,
     UniqueConstraint,
     false,
+    func,
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -37,6 +39,14 @@ class AccessMode(StrEnum):
 
 class EntityType(StrEnum):
     TOURNAMENT = "TOURNAMENT"
+
+
+class RunStatus(StrEnum):
+    RUNNING = "RUNNING"
+    SUCCEEDED = "SUCCEEDED"
+    PARTIAL = "PARTIAL"
+    FAILED = "FAILED"
+    SKIPPED = "SKIPPED"
 
 
 class Source(Base):
@@ -86,5 +96,32 @@ class SourceRecord(Base):
     origin_url: Mapped[str | None] = mapped_column(Text)
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     source_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # SHA-256 of the normalized item, so an unchanged item is recognized without storing it.
+    content_hash: Mapped[str | None] = mapped_column(String(64))
+
+    source: Mapped[Source] = relationship()
+
+
+class CollectionRun(Base):
+    """The log of one import from one source."""
+
+    __tablename__ = "collection_runs"
+    __table_args__ = (
+        CheckConstraint(one_of("status", RunStatus), name="status_valid"),
+        Index("ix_collection_runs_source_id_started_at", "source_id", "started_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    source_id: Mapped[UUID] = mapped_column(ForeignKey("sources.id"))
+    status: Mapped[str] = mapped_column(String(20))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created: Mapped[int] = mapped_column(server_default="0")
+    updated: Mapped[int] = mapped_column(server_default="0")
+    unchanged: Mapped[int] = mapped_column(server_default="0")
+    failed: Mapped[int] = mapped_column(server_default="0")
+    retries: Mapped[int] = mapped_column(server_default="0")
+    # The exception type only. Messages can contain provider data.
+    error_class: Mapped[str | None] = mapped_column(String(100))
 
     source: Mapped[Source] = relationship()

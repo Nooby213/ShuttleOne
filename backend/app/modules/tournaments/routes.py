@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
@@ -10,9 +10,10 @@ from app.core.database import SessionDep
 from app.core.errors import AppError, ErrorResponse
 from app.modules.regions.schemas import RegionRead
 from app.modules.tournaments import queries
-from app.modules.tournaments.models import Discipline, Grade
+from app.modules.tournaments.models import Discipline, Grade, Tournament
 from app.modules.tournaments.schemas import (
     DivisionRead,
+    SourceConflict,
     TournamentDetail,
     TournamentFilter,
     TournamentPage,
@@ -54,6 +55,29 @@ def _summary_fields(row: queries.TournamentRow) -> dict[str, Any]:
     }
 
 
+CONFLICT_FIELDS: tuple[
+    Literal["start_date", "end_date", "registration_open_on", "registration_close_on"], ...
+] = ("start_date", "end_date", "registration_open_on", "registration_close_on")
+
+
+def _conflicts(shown: Tournament) -> list[SourceConflict]:
+    """Dates and announced statuses that merged sources disagree on. Unknown is no disagreement."""
+    conflicts = []
+    for other in shown.merged:
+        source = ", ".join(link.record.source.name for link in other.source_links)
+        for field in CONFLICT_FIELDS:
+            value = getattr(other, field)
+            if value is not None and value != getattr(shown, field):
+                conflicts.append(
+                    SourceConflict(field=field, source=source, value=value.isoformat())
+                )
+        if other.status_override and other.status_override != shown.status_override:
+            conflicts.append(
+                SourceConflict(field="status", source=source, value=other.status_override)
+            )
+    return conflicts
+
+
 @router.get(
     "",
     summary="대회 목록",
@@ -89,7 +113,9 @@ async def get_tournament(
     if row is None:
         raise AppError(HTTPStatus.NOT_FOUND, "NOT_FOUND", "대회를 찾을 수 없습니다.")
     tournament = row.tournament
-    records = [link.record for link in tournament.source_links]
+    records = [
+        link.record for item in (tournament, *tournament.merged) for link in item.source_links
+    ]
     return TournamentDetail(
         **_summary_fields(row),
         organizer=tournament.organizer,
@@ -109,5 +135,6 @@ async def get_tournament(
             )
             for record in records
         ],
+        conflicts=_conflicts(tournament),
         observed_at=max((record.observed_at for record in records), default=None),
     )

@@ -9,6 +9,7 @@ from sqlalchemy import (
     Index,
     String,
     Text,
+    UniqueConstraint,
     func,
     text,
 )
@@ -57,6 +58,12 @@ class Grade(StrEnum):
     BEGINNER = "BEGINNER"  # 초심
 
 
+class CandidateStatus(StrEnum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+
+
 class Tournament(Base):
     """A nationwide tournament. Null always means "not confirmed", never "none"."""
 
@@ -77,6 +84,8 @@ class Tournament(Base):
         CheckConstraint(
             "NOT is_synthetic OR starts_with(title, '[데모] ')", name="synthetic_is_labelled"
         ),
+        CheckConstraint("merged_into_id <> id", name="not_merged_into_itself"),
+        Index("ix_tournaments_merged_into_id", "merged_into_id"),
         Index("ix_tournaments_start_date_id", "start_date", "id"),
         Index("ix_tournaments_region_id_start_date", "region_id", "start_date"),
     )
@@ -100,17 +109,23 @@ class Tournament(Base):
     rules_url: Mapped[str | None] = mapped_column(Text)
     canonical_url: Mapped[str | None] = mapped_column(Text)
     capabilities: Mapped[list[str]] = mapped_column(ARRAY(String(40)), server_default=text("'{}'"))
+    # Set when a reviewer decided this is the same event as another row. Both rows stay, each fed by
+    # its own source, so clearing this column undoes the merge. The target is never merged itself.
+    merged_into_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("tournaments.id", ondelete="SET NULL")
+    )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
     region: Mapped[Region | None] = relationship()
     divisions: Mapped[list["Division"]] = relationship(
-        order_by="Division.sort_order", passive_deletes=True
+        order_by="Division.sort_order", cascade="all, delete-orphan", passive_deletes=True
     )
     source_links: Mapped[list["TournamentSource"]] = relationship(
         order_by="TournamentSource.priority", passive_deletes=True
     )
+    merged: Mapped[list["Tournament"]] = relationship(order_by="Tournament.id", viewonly=True)
 
 
 class Division(Base):
@@ -147,3 +162,30 @@ class TournamentSource(Base):
     priority: Mapped[int] = mapped_column(server_default="0")
 
     record: Mapped[SourceRecord] = relationship()
+
+
+class MergeCandidate(Base):
+    """Two tournaments that may be the same event. Only a person decides, and only once per pair."""
+
+    __tablename__ = "merge_candidates"
+    __table_args__ = (
+        UniqueConstraint("first_id", "second_id"),
+        CheckConstraint("first_id < second_id", name="pair_ordered"),
+        CheckConstraint(one_of("status", CandidateStatus), name="status_valid"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    first_id: Mapped[UUID] = mapped_column(ForeignKey("tournaments.id", ondelete="CASCADE"))
+    second_id: Mapped[UUID] = mapped_column(ForeignKey("tournaments.id", ondelete="CASCADE"))
+    title_similarity: Mapped[int]  # percent
+    same_venue: Mapped[bool]
+    status: Mapped[str] = mapped_column(String(20), server_default=CandidateStatus.PENDING)
+    # The row this decision hid. Null when the pair already belonged together.
+    merged_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("tournaments.id", ondelete="SET NULL")
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    first: Mapped[Tournament] = relationship(foreign_keys=[first_id])
+    second: Mapped[Tournament] = relationship(foreign_keys=[second_id])

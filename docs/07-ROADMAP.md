@@ -23,9 +23,9 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 
 ## M1 — nationwide tournaments
 - [x] T01/T02 schema and list/detail APIs, deterministic pagination, dates/KST filters, OpenAPI.
-- [ ] T03 collector interface, normalization, source identity, validation, upsert, hash, collection logs, merge candidate. Import two synthetic source fixtures and confirm 2→1 merge only after review.
+- [x] T03 collector interface, normalization, source identity, validation, upsert, hash, collection logs, merge candidate. Import two synthetic source fixtures and confirm 2→1 merge only after review.
 - [x] T01 frontend responsive list/calendar, filters and labels; T02 detailed source links and last updated.
-- [ ] ADM01 source + duplicate/refetch UI with RBAC when available, otherwise local dev-only management.
+- [x] ADM01 source + duplicate/refetch UI with RBAC when available, otherwise local dev-only management. Done as local-only; real roles follow auth in M3.
 - [ ] authorized single source integration only after approval; fallback demo. Acceptance: duplicate poll is idempotent, one source failure doesn't break list.
 
 ## M2 — brackets and live demo

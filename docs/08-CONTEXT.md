@@ -37,13 +37,13 @@ CLAUDE.md contains concise stable rules and a document map, not large raw data. 
 
 ## Current progress (update after each milestone)
 - Date: 2026-12-27 KST
-- Milestone: M0 done except source permission (M0-05). M1 in progress: T01/T02 done; T03 and ADM01 remain
-- Implemented: API foundation (config, JSON logs, request ID, error envelope, health), regions and sources tables with seeds, synthetic tournament generator, home page, CI workflow; tournament list, calendar, filters and detail (API and web), demo loader (`python -m app.demo.load`), Playwright E2E
-- Endpoints: GET /api/v1/health, /health/ready, /meta, /regions, /tournaments, /tournaments/{id}
-- Migrations: 0001 (regions, sources), 0002 (tournaments, divisions, source_records, tournament_sources)
+- Milestone: M0 done except source permission (M0-05). M1 done with synthetic sources; a real source waits for permission
+- Implemented: API foundation (config, JSON logs, request ID, error envelope, health), regions and sources tables with seeds, synthetic tournament generator, home page, CI workflow; tournament list, calendar, filters and detail (API and web), demo loader (`python -m app.demo.load`), Playwright E2E; collector pipeline with two synthetic sources, duplicate review with undo, local-only /admin
+- Endpoints: GET /api/v1/health, /health/ready, /meta, /regions, /tournaments, /tournaments/{id}, /admin/* (local only)
+- Migrations: 0001 (regions, sources), 0002 (tournaments, divisions, source_records, tournament_sources), 0003 (collection_runs, merge_candidates, audit_logs, merges)
 - Source approvals: none. All 9 seeded sources are disabled, and a database constraint refuses to enable an unapproved one
-- Next task: M1 T03 collector interface, import of two synthetic sources, merge candidates; then ADM01 local management
-- Known limitations: official province codes are empty until checked against the government code file; grade codes (S/A/B/C/D/초심) are a proposed normalization, not checked against a provider; ESLint 9 is past end of life but eslint-config-next needs a plugin that does not support ESLint 10
+- Next task: M2 T04 schema and synthetic fixtures for stages, entries, matches and slots
+- Known limitations: official province codes are empty until checked against the government code file; grade codes (S/A/B/C/D/초심) are a proposed normalization, not checked against a provider; a merge shows one source's values and does not fill its gaps from the other; replacing divisions on import must be revisited when matches refer to them (M2); ESLint 9 is past end of life but eslint-config-next needs a plugin that does not support ESLint 10
 - Important risks: source access, data accuracy, stale score, club privacy and concurrency, scheduling fairness, personal-data display, solo development scope
 
 ## Task prompt template

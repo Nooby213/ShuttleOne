@@ -23,6 +23,7 @@ uv sync --locked
 uv run alembic upgrade head
 uv run python -m app.seed
 uv run python -m app.demo.load
+uv run python -m app.collectors
 uv run uvicorn --factory app.main:create_app --reload --no-access-log
 ```
 
@@ -35,9 +36,10 @@ pnpm dev
 ```
 
 - 웹: http://localhost:3000
+- 관리 화면: http://localhost:3000/admin (`.env`에서 `SHUTTLEONE_LOCAL_ADMIN=true`일 때만)
 - API 문서: http://localhost:8000/api/v1/docs
 
-가상 대회의 날짜는 불러온 날을 기준으로 만들어집니다. 시간이 지나 대회가 모두 끝난 것으로 보이면 `uv run python -m app.demo.load`를 다시 실행하세요.
+가상 대회의 날짜는 불러온 날을 기준으로 만들어집니다. 시간이 지나 대회가 모두 끝난 것으로 보이면 `uv run python -m app.demo.load`와 `uv run python -m app.collectors`를 다시 실행하세요. 가상 출처에서 가져온 대회와 중복 결정은 이때 처음 상태로 돌아갑니다.
 
 `.env`의 `POSTGRES_PORT`를 바꾸면 `SHUTTLEONE_DATABASE_URL`의 포트도 함께 바꿔야 합니다.
 
@@ -54,7 +56,7 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 | `backend/` | `uv run ruff check .` · `uv run ruff format --check .` · `uv run mypy` · `uv run pytest` |
 | `frontend/` | `pnpm lint` · `pnpm format:check` · `pnpm typecheck` · `pnpm test` · `pnpm build` |
 
-브라우저 테스트는 API를 켜고 가상 대회를 불러온 상태에서 `frontend/`의 `pnpm build && pnpm test:e2e`로 실행합니다. 처음 한 번은 `pnpm exec playwright install chromium`이 필요합니다.
+브라우저 테스트는 `SHUTTLEONE_LOCAL_ADMIN=true`로 API를 켜고 가상 대회를 불러온 상태에서 `frontend/`의 `pnpm build && pnpm test:e2e`로 실행합니다. 처음 한 번은 `pnpm exec playwright install chromium`이 필요합니다.
 
 같은 검사가 GitHub Actions에서도 실행됩니다.
 
@@ -64,9 +66,10 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 |---|---|
 | `backend/app/core/` | 설정, DB, 로그, 오류 형식 |
 | `backend/app/modules/` | 기능별 모듈 |
+| `backend/app/collectors/` | 출처별 수집기와 중복 후보 찾기 |
 | `backend/migrations/` | DB 변경 이력 |
 | `frontend/src/` | 웹 화면 |
 | `fixtures/synthetic/` | 가상 데이터 |
 | `docs/` | 요구사항과 설계 문서, [로드맵](docs/07-ROADMAP.md), [진행 상태](docs/08-CONTEXT.md) |
 
-수집 Worker는 M1의 수집 단계(T03)에서 추가합니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
+`uv run python -m app.collectors`가 수집 Worker입니다. 지금은 가상 출처만 있습니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.

@@ -58,6 +58,12 @@ export type Division = {
   eligibility_text: string | null;
 };
 
+export type SourceConflict = {
+  field: "start_date" | "end_date" | "registration_open_on" | "registration_close_on" | "status";
+  source: string;
+  value: string;
+};
+
 export type TournamentDetail = TournamentSummary & {
   organizer: string | null;
   rules_url: string | null;
@@ -65,6 +71,7 @@ export type TournamentDetail = TournamentSummary & {
   capabilities: string[];
   divisions: Division[];
   sources: { name: string; origin_url: string | null; observed_at: string }[];
+  conflicts: SourceConflict[];
 };
 
 export type TournamentPage = {

@@ -30,11 +30,19 @@ class Settings(BaseSettings):
     database_url: PostgresDsn
     log_level: str = Field(default="INFO", pattern="^(DEBUG|INFO|WARNING|ERROR)$")
     cors_origins: list[str] = []
+    # Management without a login, for one developer's own machine. Real roles arrive with M3.
+    local_admin: bool = False
 
     @model_validator(mode="after")
     def forbid_demo_in_production(self) -> Self:
         if self.environment is Environment.PRODUCTION and self.data_mode is DataMode.DEMO:
             raise ValueError("synthetic demo data must not be served in production")
+        return self
+
+    @model_validator(mode="after")
+    def keep_admin_local(self) -> Self:
+        if self.local_admin and self.environment not in (Environment.LOCAL, Environment.TEST):
+            raise ValueError("local_admin has no login, so it only works in local and test")
         return self
 
 

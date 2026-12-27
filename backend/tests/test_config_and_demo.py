@@ -19,6 +19,12 @@ def test_production_refuses_demo_data() -> None:
     Settings(environment=Environment.PRODUCTION, data_mode=DataMode.LIVE, database_url=url)
 
 
+def test_admin_without_login_stays_local() -> None:
+    url = PostgresDsn("postgresql+psycopg://localhost/db")
+    with pytest.raises(ValidationError, match="local_admin"):
+        Settings(environment=Environment.STAGING, local_admin=True, database_url=url)
+
+
 def test_committed_fixture_matches_generator() -> None:
     dataset = generate_dataset(20261227, date(2026, 12, 27))
     assert FIXTURE.read_text("utf-8") == dataset.model_dump_json(indent=2) + "\n"

@@ -10,6 +10,7 @@ from app.core.database import create_engine
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
+from app.modules.admin.routes import router as admin_router
 from app.modules.regions.routes import router as regions_router
 from app.modules.system.routes import router as system_router
 from app.modules.tournaments.routes import router as tournaments_router
@@ -47,5 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api.include_router(system_router)
     api.include_router(regions_router)
     api.include_router(tournaments_router)
+    if settings.local_admin:
+        api.include_router(admin_router)
     app.include_router(api)
     return app

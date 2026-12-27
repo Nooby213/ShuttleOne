@@ -82,6 +82,7 @@ jobs:
           --health-cmd "pg_isready -U shuttleone" --health-interval 3s --health-retries 20
     env:
       SHUTTLEONE_DATABASE_URL: postgresql+psycopg://shuttleone:disposable-ci-only@localhost:5432/shuttleone
+      SHUTTLEONE_LOCAL_ADMIN: "true"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -102,6 +103,7 @@ jobs:
           uv run alembic upgrade head
           uv run python -m app.seed
           uv run python -m app.demo.load
+          uv run python -m app.collectors
           nohup uv run uvicorn --factory app.main:create_app --no-access-log > /tmp/api.txt 2>&1 &
           curl --silent --fail --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8000/api/v1/health/ready
       - working-directory: frontend

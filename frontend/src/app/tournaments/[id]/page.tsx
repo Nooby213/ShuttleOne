@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache, type ReactNode } from "react";
 
 import { StatusBadge } from "@/components/tournament-list";
@@ -8,6 +8,7 @@ import { getTournament } from "@/lib/api";
 import { formatDateTime, formatFullDay, formatRange, kstToday } from "@/lib/dates";
 import {
   type Division,
+  type SourceConflict,
   REGISTRATION_STATUSES,
   TOURNAMENT_TYPES,
   tournamentBadge,
@@ -100,8 +101,42 @@ function DivisionTable({ divisions }: { divisions: Division[] }) {
   );
 }
 
+const CONFLICT_LABELS: Record<SourceConflict["field"], string> = {
+  start_date: "대회 시작일",
+  end_date: "대회 종료일",
+  registration_open_on: "접수 시작일",
+  registration_close_on: "접수 마감일",
+  status: "대회 상태",
+};
+
+const STATUS_VALUES: Record<string, string> = {
+  UPCOMING: "예정",
+  ONGOING: "진행 중",
+  FINISHED: "종료",
+  CANCELLED: "취소",
+  UNKNOWN: "미확인",
+};
+
+function Conflicts({ conflicts }: { conflicts: SourceConflict[] }) {
+  if (conflicts.length === 0) return null;
+  return (
+    <div role="note" className="mt-6 rounded-xl border-2 border-deadline bg-white p-4">
+      <p className="font-bold">출처마다 다른 정보가 있어요. 주최 측에 확인해 주세요.</p>
+      <ul className="mt-2 space-y-1">
+        {conflicts.map(({ field, source, value }) => (
+          <li key={`${source} ${field}`}>
+            {CONFLICT_LABELS[field]}:{" "}
+            {field === "status" ? STATUS_VALUES[value] : formatFullDay(value)} ({source})
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default async function TournamentPage({ params }: PageProps<"/tournaments/[id]">) {
-  const tournament = await loadTournament((await params).id);
+  const { id } = await params;
+  const tournament = await loadTournament(id);
   if (tournament === "not-found") notFound();
   if (tournament === "unavailable") {
     return (
@@ -111,6 +146,9 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
       </div>
     );
   }
+  // A duplicate answers with the tournament it was merged into. The merge can be undone, so the
+  // redirect is temporary.
+  if (tournament.id !== id.toLowerCase()) redirect(`/tournaments/${tournament.id}`);
   const demo = tournament.data_mode === "DEMO";
 
   return (
@@ -125,6 +163,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
         </h1>
         <p className="mt-3 text-lg">{formatRange(tournament.start_date, tournament.end_date)}</p>
       </header>
+      <Conflicts conflicts={tournament.conflicts} />
 
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-2">
         <section aria-labelledby="overview">

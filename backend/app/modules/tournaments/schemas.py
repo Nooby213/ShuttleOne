@@ -78,6 +78,16 @@ class TournamentSourceRead(BaseModel):
     source_updated_at: datetime | None
 
 
+class SourceConflict(BaseModel):
+    """Another source says something else than the value shown."""
+
+    field: Literal[
+        "start_date", "end_date", "registration_open_on", "registration_close_on", "status"
+    ]
+    source: str
+    value: str
+
+
 class TournamentDetail(TournamentSummary):
     organizer: str | None
     rules_url: str | None
@@ -85,4 +95,5 @@ class TournamentDetail(TournamentSummary):
     capabilities: list[str]
     divisions: list[DivisionRead]
     sources: list[TournamentSourceRead]
+    conflicts: list[SourceConflict]
     observed_at: datetime | None = Field(description="출처에서 마지막으로 확인한 시각")
