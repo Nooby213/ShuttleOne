@@ -74,7 +74,7 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 `uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다.
 
-`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 이 세 출처는 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 데이터 대신 실제 대회와 등록 통계(`/players/statistics`)가 보입니다.
+`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 그다음 `uv run python -m app.collectors bkplay-draws badmintongame-draws`가 저장된 대회의 대진표와 결과를 읽습니다. 요청 간격이 1초라 처음에는 몇 분에서 수십 분이 걸리고, 한 번에 120종목까지 읽으므로 남으면 다시 실행하세요. 선수 이름은 저장하지 않습니다. 이 출처들은 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 데이터 대신 실제 대회와 등록 통계(`/players/statistics`)가 보입니다.
 
 ### 대회 직접 등록
 

@@ -104,6 +104,27 @@ PERSONAL_SOURCES: list[dict[str, Any]] = [
         "poll_interval_seconds": 43_200,
         "policy_url": "https://www.badmintongame.co.kr/bbs/content.php?co_id=provision",
     },
+    # Every two hours: results during an event are useful the same day, and a run without anything
+    # to read again makes no more than one request for each tournament.
+    {
+        **_PERSONAL,
+        **_BKPLAY,
+        "code": "bkplay-draws",
+        "name": "BKPLAY 대진과 결과",
+        "base_url": "https://sfa.bkplay.kr/tournament/area/list.do",
+        "capabilities": ["draws", "results"],
+        "poll_interval_seconds": 7_200,
+    },
+    {
+        **_PERSONAL,
+        "code": "badmintongame-draws",
+        "name": "전국배드민턴대회 대진과 결과",
+        "base_url": "https://www.badmintongame.co.kr/",
+        "capabilities": ["draws", "results"],
+        "allowlisted_hosts": ["www.badmintongame.co.kr"],
+        "poll_interval_seconds": 7_200,
+        "policy_url": "https://www.badmintongame.co.kr/bbs/content.php?co_id=provision",
+    },
     {
         **_PERSONAL,
         "code": "badmintonmarket",

@@ -7,7 +7,6 @@ import { getRegions, getTournaments } from "@/lib/api";
 import { kstToday } from "@/lib/dates";
 
 const UPCOMING = [
-  { title: "대진표와 결과", body: "조별리그부터 결승까지 경기 순서와 점수를 봐요." },
   { title: "동호회 경기", body: "출석한 사람과 코트 수에 맞춰 복식 조를 자동으로 짜요." },
 ];
 
