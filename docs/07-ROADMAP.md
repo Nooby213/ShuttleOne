@@ -59,7 +59,7 @@ Changed on 2026-12-28: imported draws are snapshots of the source ([ADR 015](adr
 ## M4 — shopping
 - [x] S01 catalog and aliases, products/variants, source/store offers, validated money.
 - [ ] S02 matching (done), admin review of unclear matches (open), compare compatible variant only; missing shipping and stock (done), coupons (not collected).
-- [x] S03 price history, search UI, price graph. Target price alert is open.
+- [x] S03 price history, search UI, price graph. Target price alert is shown on the site only (/products/alerts); other channels are open.
 - [ ] S04 confirmed brand specs, image rights. Gate: example matching of different titles without conflating PLAY/PRO or 3U/4U, stable performance.
 
 ## M5 — alerts and statistics

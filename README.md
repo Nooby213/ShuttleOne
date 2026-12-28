@@ -85,4 +85,6 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 `uv run python -m app.collectors badmintonmarket badmintonmania`는 두 쇼핑몰의 라켓, 스트링, 셔틀콕 가격을 모아 http://localhost:3000/products 에서 비교합니다. 조건은 위와 같습니다. 쇼핑몰에 부담을 주지 않도록 3초에 한 쪽씩, 한 번에 쇼핑몰마다 최대 300개 상품을 읽으므로 20분쯤 걸립니다. 처음에는 세 번 실행해야 모든 상품이 채워집니다.
 
+상품 화면에서 옵션마다 목표 가격을 정하면, 가격을 새로 모을 때마다 확인해 배송비를 더한 가격이 목표 이하일 때 http://localhost:3000/products/alerts 와 메뉴의 알림 숫자로 알려 줍니다. 아직 로그인이 없으므로 `.env`에서 `SHUTTLEONE_LOCAL_ADMIN=true`로 바꾸고 API를 다시 켠 내 컴퓨터에서만 보입니다. 이메일이나 휴대폰으로는 보내지 않습니다.
+
 출처별 상태는 [조사 문서](docs/DATA_SOURCE_POC.md)에 있습니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
