@@ -7,7 +7,7 @@ export function Logo() {
         <path d="M8 10 L19 9" stroke="#fff" strokeWidth="1.8" />
         <circle cx="19" cy="25" r="5" fill="var(--color-mint)" />
       </svg>
-      <span className="text-lg font-extrabold tracking-tight">
+      <span className="text-lg whitespace-nowrap max-[359px]:sr-only font-extrabold tracking-tight">
         Shuttle<span className="text-mint">One</span>
       </span>
     </span>

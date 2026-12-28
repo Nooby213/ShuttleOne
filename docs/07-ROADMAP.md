@@ -48,6 +48,11 @@ Changed on 2026-12-28: imported draws are snapshots of the source ([ADR 015](adr
 
 
 ## M3 — own club play (core, independent of external feed)
+Order changed on 2026-12-28: the part one operator needs without a login came first ([ADR 016](adr/016-single-operator-clubs.md)).
+- [x] M3-A member list, attendance and guests, seeded doubles rotation with level balance, preview and swap, publish, replan of unplayed rounds, final scores with correction history, standings, member records. Local only.
+- [ ] M3-B fixed partners and fixed-team groups (CL05), singles, records by partner.
+
+The items below stay open for what needs accounts, before anyone else uses the site.
 - [ ] Core U01 auth/session/RBAC and cross-club access tests before mutations.
 - [ ] CL01/02 club membership roles, expiring invitations, RSVP/check-in, guest alias, roster and session configuration.
 - [ ] CL03/04 seeded random/balanced/rotation draw, fixed-partner & soft constraint metrics, court availability, waitlist, preview/swap, atomic publish and version validation.
