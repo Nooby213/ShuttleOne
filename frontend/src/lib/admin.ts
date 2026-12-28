@@ -147,7 +147,7 @@ export async function sendEntry(
     return null;
   } catch (error) {
     console.error("failed to save a tournament", error);
-    return (error instanceof ApiError && error.detail) || FAILED;
+    return (error instanceof ApiError && error.detail?.message) || FAILED;
   }
 }
 
@@ -162,6 +162,6 @@ export async function sendFile(file: Blob, save: boolean): Promise<ImportResult 
     return (await response.json()) as ImportResult;
   } catch (error) {
     console.error("failed to import a file", error);
-    return (error instanceof ApiError && error.detail) || FAILED;
+    return (error instanceof ApiError && error.detail?.message) || FAILED;
   }
 }

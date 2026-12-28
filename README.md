@@ -91,4 +91,8 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 상품 화면에서 옵션마다 목표 가격을 정하면, 가격을 새로 모을 때마다 확인해 배송비를 더한 가격이 목표 이하일 때 http://localhost:3000/products/alerts 와 메뉴의 알림 숫자로 알려 줍니다. 아직 로그인이 없으므로 `.env`에서 `SHUTTLEONE_LOCAL_ADMIN=true`로 바꾸고 API를 다시 켠 내 컴퓨터에서만 보입니다. 이메일이나 휴대폰으로는 보내지 않습니다.
 
+### 동호회 경기
+
+같은 설정(`SHUTTLEONE_LOCAL_ADMIN=true`)에서 http://localhost:3000/clubs 를 엽니다. 회원 명단을 한 번에 붙여 넣고, 모임에 나온 사람과 코트 수를 고르면 복식 대진을 짭니다. 점수를 적으면 순위와 회원별 기록이 나옵니다. 중간에 사람이 바뀌면 남은 라운드만 다시 짤 수 있습니다. 회원 이름은 내 컴퓨터의 데이터베이스에만 저장되며 저장소에 올리면 안 됩니다. 원본이 따로 없는 기록이므로 지우거나 DB를 초기화하기 전에 백업하세요.
+
 출처별 상태는 [조사 문서](docs/DATA_SOURCE_POC.md)에 있습니다. 개발 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.

@@ -12,6 +12,7 @@ from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.modules.admin.manual_routes import router as manual_router
 from app.modules.admin.routes import router as admin_router
+from app.modules.clubs.routes import router as clubs_router
 from app.modules.draws.routes import router as draws_router
 from app.modules.players.routes import router as players_router
 from app.modules.products.alert_routes import router as price_alerts_router
@@ -60,5 +61,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         api.include_router(admin_router)
         api.include_router(manual_router)
         api.include_router(price_alerts_router)
+        api.include_router(clubs_router)
     app.include_router(api)
     return app

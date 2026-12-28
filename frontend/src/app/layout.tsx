@@ -43,6 +43,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 용품
               </Link>
               {unseen !== null && (
+                <Link href="/clubs" className="block py-3 font-bold hover:text-mint">
+                  동호회
+                </Link>
+              )}
+              {unseen !== null && (
                 <Link
                   href="/products/alerts"
                   aria-label={unseen > 0 ? `알림, 새로 도착 ${unseen}개` : undefined}

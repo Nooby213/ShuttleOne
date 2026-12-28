@@ -16,8 +16,8 @@ export class ApiError extends Error {
   constructor(
     path: string,
     readonly status: number,
-    /** What went wrong, in words for the person using the site. */
-    readonly detail: string | null = null,
+    /** The API's own error code and Korean message, when it sent them. */
+    readonly detail?: { code: string; message: string },
   ) {
     super(`API ${path} responded ${status}`);
   }
@@ -30,17 +30,11 @@ export async function callApi(path: string, init: RequestInit = {}): Promise<Res
     cache: "no-store",
     signal: init.signal ?? AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!response.ok) throw new ApiError(path, response.status, await errorMessage(response));
-  return response;
-}
-
-async function errorMessage(response: Response): Promise<string | null> {
-  try {
-    const body = (await response.json()) as { error?: { message?: unknown } };
-    return typeof body.error?.message === "string" ? body.error.message : null;
-  } catch {
-    return null; // not our API's error format
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as { error?: ApiError["detail"] } | null;
+    throw new ApiError(path, response.status, body?.error);
   }
+  return response;
 }
 
 async function getJson(path: string): Promise<unknown> {

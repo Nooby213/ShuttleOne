@@ -95,6 +95,11 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 | POST /price-alerts/hits/{id}/seen, DELETE /price-alerts/{id} | mark a notification and earlier ones of its target as seen; delete a target |
 | GET /players/statistics?year=&category= | yearly totals and the provinces of one year (latest by default) from the open file, split by sex. `comparable_from` marks a change in what was counted. 404 when nothing was collected |
 | GET /players/statistics/districts?province= | players, clubs and ages for the country or one province from BKPLAY, with its districts and up to 30 daily snapshots. Personal source: 404 outside local and test |
+| GET/POST /clubs, GET/DELETE /clubs/{id} | own clubs; one club with members, meetings and records (local only, [ADR 016](adr/016-single-operator-clubs.md)) |
+| POST /clubs/{id}/members, PATCH/DELETE /clubs/{id}/members/{id} | add a list at once, edit, let go or take back; delete erases the name but keeps the results of others |
+| POST /clubs/{id}/sessions, GET/DELETE .../sessions/{id}, PUT .../attendance, POST .../guests | a meeting, who is there |
+| POST .../draws, POST .../draws/{id}/swap, POST .../draws/{id}/publish, DELETE .../draws/{id} | preview from a round on, trade two places, make it the matches, discard. Out-of-date `expected_version` is a 409 |
+| POST .../matches/{id}/result | record, correct, cancel or clear a result; every change is kept in club_score_events |
 | GET /courts?lat=&lon=&radius_km= | bounded nearby lookup (P2) |
 | GET /me/favorites | own interest list |
 | POST /me/favorites, DELETE /me/favorites/{id} | add/remove interest |
@@ -107,7 +112,7 @@ Indexes: tournament(region_id,start_date), tournament(start_date,id), match(stag
 | GET /admin/tournament-template | protected; empty .xlsx with the columns above and a guide sheet |
 | POST /admin/sources/{code}/retry | bounded, audited job trigger |
 
-Until accounts exist, /admin and /price-alerts are served only with `SHUTTLEONE_LOCAL_ADMIN=true` in local or test, to a localhost host name and with the `X-ShuttleOne-Admin: 1` header. No anonymous mutation of external score. External organizer direct scoring is out of scope until separate authority exists. Authenticated club scoring is a separate first-party P1 domain with role-scoped API, versioned updates, submissions, dispute/confirmation and audit; details in 09-CLUB-PLAY.md. Admin correction is internal and audited; official external result not silently overwritten. Error shape { "error": { "code": "VALIDATION_ERROR", "message": "...", "request_id":"..." } }. Cursor deterministic ordering, max page size e.g.100. Return 400/422 validation, 401/403 auth, 404 unknown, 409 conflict, 429 throttle. GET read idempotent. UTC ISO-8601, date YYYY-MM-DD, version int; source dates precise only when supplied.
+Until accounts exist, /admin, /price-alerts and /clubs are served only with `SHUTTLEONE_LOCAL_ADMIN=true` in local or test, to a localhost host name and with the `X-ShuttleOne-Admin: 1` header. No anonymous mutation of external score. External organizer direct scoring is out of scope until separate authority exists. Authenticated club scoring is a separate first-party P1 domain with role-scoped API, versioned updates, submissions, dispute/confirmation and audit; details in 09-CLUB-PLAY.md. Admin correction is internal and audited; official external result not silently overwritten. Error shape { "error": { "code": "VALIDATION_ERROR", "message": "...", "request_id":"..." } }. Cursor deterministic ordering, max page size e.g.100. Return 400/422 validation, 401/403 auth, 404 unknown, 409 conflict, 429 throttle. GET read idempotent. UTC ISO-8601, date YYYY-MM-DD, version int; source dates precise only when supplied.
 
 ## Example synthetic result
 ```json
@@ -128,4 +133,6 @@ Until accounts exist, /admin and /price-alerts are served only with `SHUTTLEONE_
 Demo IDs are illustrative, production IDs UUID. Do not display demo as actual event. For synchronization include source_mode, freshness state, observed_at, source_updated_at nullable. Product current total only when shipping known; separate coupons/member discounts and bundle quantities, never compare incompatible options. All TBD contracts confirmed with tests during implementation.
 
 ## Club entity/API extension
+Built so far (migration 0009, single operator): clubs, club_members, club_sessions, club_participants, club_draws, club_matches, club_match_players, club_score_events. The database refuses a person twice in one round and two matches on one court of a round.
+
 See 09-CLUB-PLAY.md for normalized tables, constraints, and /clubs endpoints. Keep clubs, club_memberships, invites, sessions, participants, draw versions, groups, teams, match slots, club_matches, game/score events, confirmation, stats separate from imported tournament IDs. Reuse rules/outbox and score/standings pure functions where appropriate. Filter all API queries and SSE by authorized club/session; match ID alone grants no access. Confirmed only for rankings; provisional live displayed separately. Add migration and tests for cross-club access and unique active participant/court occupancy.
