@@ -1,6 +1,6 @@
 """전국배드민턴대회 (badmintongame.co.kr): listed tournaments with their divisions.
 
-Personal use only. The pages with draws and results name players, so they are not read.
+Personal use only. Draws and results are read by `badmintongame_draws`.
 """
 
 import asyncio
