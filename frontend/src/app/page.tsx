@@ -4,21 +4,19 @@ import { connection } from "next/server";
 import { RegionList } from "@/components/region-list";
 import { TournamentList } from "@/components/tournament-list";
 import { getRegions, getTournaments } from "@/lib/api";
+import { getClubs } from "@/lib/clubs-api";
 import { kstToday } from "@/lib/dates";
-
-const UPCOMING = [
-  { title: "동호회 경기", body: "출석한 사람과 코트 수에 맞춰 복식 조를 자동으로 짜요." },
-];
 
 export default async function HomePage() {
   await connection();
   const today = kstToday();
-  const [regions, closing, ongoing] = await Promise.all([
+  const [regions, closing, ongoing, clubs] = await Promise.all([
     getRegions(),
     getTournaments(
       new URLSearchParams({ registration_status: "OPEN", sort: "registration_close", limit: "4" }),
     ),
     getTournaments(new URLSearchParams({ status: "ONGOING", limit: "4" })),
+    getClubs(),
   ]);
 
   return (
@@ -103,19 +101,19 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="upcoming">
-          <h2 id="upcoming" className="text-2xl font-bold">
-            준비 중인 기능
-          </h2>
-          <ol className="mt-5 divide-y divide-line border-y border-line">
-            {UPCOMING.map((item) => (
-              <li key={item.title} className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
-                <h3 className="font-bold text-court">{item.title}</h3>
-                <p className="text-muted">{item.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        {clubs !== "off" && (
+          <section aria-labelledby="clubs">
+            <h2 id="clubs" className="text-2xl font-bold">
+              동호회 경기
+            </h2>
+            <p className="mt-2 text-muted">
+              나온 사람과 코트 수에 맞춰 복식 대진을 짜고, 점수를 적으면 순위가 나와요.
+            </p>
+            <Link href="/clubs" className="mt-3 inline-block font-bold text-court underline">
+              동호회 열기
+            </Link>
+          </section>
+        )}
       </div>
     </>
   );

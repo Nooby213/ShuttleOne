@@ -16,6 +16,8 @@ export class ApiError extends Error {
   constructor(
     path: string,
     readonly status: number,
+    /** The API's own error code and Korean message, when it sent them. */
+    readonly detail?: { code: string; message: string },
   ) {
     super(`API ${path} responded ${status}`);
   }
@@ -28,7 +30,10 @@ export async function callApi(path: string, init: RequestInit = {}): Promise<Res
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!response.ok) throw new ApiError(path, response.status);
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as { error?: ApiError["detail"] } | null;
+    throw new ApiError(path, response.status, body?.error);
+  }
   return response;
 }
 
