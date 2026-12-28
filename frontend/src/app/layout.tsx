@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { DemoBanner } from "@/components/demo-banner";
 import { Logo } from "@/components/logo";
+import { countUnseenAlerts } from "@/lib/alerts";
 import { getDataMode } from "@/lib/api";
 
 import "./globals.css";
@@ -20,18 +21,18 @@ export const viewport: Viewport = { themeColor: "#101b2d" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   await connection(); // the data mode is read per request, never at build time
-  const dataMode = await getDataMode();
+  const [dataMode, unseen] = await Promise.all([getDataMode(), countUnseenAlerts()]);
 
   return (
     <html lang="ko">
       <body className="flex min-h-dvh flex-col bg-canvas text-navy antialiased">
         {dataMode === "demo" && <DemoBanner />}
         <header className="bg-navy text-white">
-          <div className="mx-auto flex h-16 max-w-5xl items-center gap-8 px-5">
+          <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:gap-8 sm:px-5">
             <Link href="/" aria-label="셔틀원 홈">
               <Logo />
             </Link>
-            <nav aria-label="주 메뉴" className="flex gap-6">
+            <nav aria-label="주 메뉴" className="flex gap-3 whitespace-nowrap sm:gap-6">
               <Link href="/tournaments" className="block py-3 font-bold hover:text-mint">
                 대회
               </Link>
@@ -41,6 +42,20 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/products" className="block py-3 font-bold hover:text-mint">
                 용품
               </Link>
+              {unseen !== null && (
+                <Link
+                  href="/products/alerts"
+                  aria-label={unseen > 0 ? `알림, 새로 도착 ${unseen}개` : undefined}
+                  className="block py-3 font-bold hover:text-mint"
+                >
+                  알림
+                  {unseen > 0 && (
+                    <span className="ml-0.5 rounded-full bg-mint px-1.5 py-0.5 sm:ml-1 sm:px-2 text-sm text-navy">
+                      {unseen}
+                    </span>
+                  )}
+                </Link>
+              )}
             </nav>
           </div>
         </header>

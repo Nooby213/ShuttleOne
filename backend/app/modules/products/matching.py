@@ -16,7 +16,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.modules.products.models import Listing, Offer, Product, ProductCategory
+from app.modules.products.models import Listing, Offer, PriceAlert, Product, ProductCategory
 from app.modules.products.words import (
     BRANDS,
     COLORS,
@@ -306,4 +306,10 @@ async def assign_products(
     for offer, key in matched:
         offer.product_id = products[key]
     await session.flush()
-    await session.execute(delete(Product).where(~exists().where(Offer.product_id == Product.id)))
+    # A product someone waits for stays, so the alert can say that nobody sells it now.
+    await session.execute(
+        delete(Product).where(
+            ~exists().where(Offer.product_id == Product.id),
+            ~exists().where(PriceAlert.product_id == Product.id),
+        )
+    )

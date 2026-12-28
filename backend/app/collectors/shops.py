@@ -18,6 +18,7 @@ from sqlalchemy.orm import selectinload
 from app.collectors.base import TransientFetchError
 from app.collectors.http import ResponseRejected, SourceClient, UnexpectedFormat
 from app.collectors.pipeline import Counts, Sleep, run_logged
+from app.modules.products.alerts import check_alerts
 from app.modules.products.matching import assign_products
 from app.modules.products.models import Listing, Offer, PricePoint, ProductCategory
 from app.modules.sources.models import CollectionRun, Source
@@ -149,6 +150,8 @@ async def collect_shop(
             raise UnexpectedFormat("no product could be read")
         await session.flush()
         await assign_products(session, source.id)
+        if hits := await check_alerts(session, now):
+            logger.info("target prices reached", extra={"fields": {"hits": hits}})
         return counts, http.retries
 
     return await run_logged(session, shop.source_code, work)
