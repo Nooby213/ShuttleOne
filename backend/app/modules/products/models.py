@@ -11,6 +11,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     false,
+    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -127,3 +128,53 @@ class PricePoint(Base):
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
     price: Mapped[int]
     in_stock: Mapped[bool]
+
+
+class PriceAlert(Base):
+    """A price the owner waits for, on one variant of a product.
+
+    There are no accounts yet, so there is one owner: whoever runs this copy. The options are those
+    of the variant when it was chosen. Null means "not stated" here too, never "any".
+    """
+
+    __tablename__ = "price_alerts"
+    __table_args__ = (
+        UniqueConstraint(
+            "product_id",
+            "weight_class",
+            "grip_size",
+            "pack",
+            "strung",
+            name="uq_price_alerts_variant",
+            postgresql_nulls_not_distinct=True,
+        ),
+        CheckConstraint("target_price > 0", name="target_price_positive"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    product_id: Mapped[UUID] = mapped_column(ForeignKey("products.id"))
+    weight_class: Mapped[str | None] = mapped_column(String(10))
+    grip_size: Mapped[str | None] = mapped_column(String(10))
+    pack: Mapped[str | None] = mapped_column(String(40))
+    strung: Mapped[bool | None]
+    # Compared with the price including shipping.
+    target_price: Mapped[int]
+    # The lowest price already reported since the target was reached. Null while it is not reached.
+    notified_total: Mapped[int | None]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    product: Mapped[Product] = relationship()
+
+
+class PriceAlertHit(Base):
+    """One notification: an offer that could be bought at the target price or less."""
+
+    __tablename__ = "price_alert_hits"
+    __table_args__ = (Index("ix_price_alert_hits_alert_id", "alert_id"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    alert_id: Mapped[UUID] = mapped_column(ForeignKey("price_alerts.id", ondelete="CASCADE"))
+    offer_id: Mapped[UUID] = mapped_column(ForeignKey("offers.id", ondelete="CASCADE"))
+    total: Mapped[int]
+    reached_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

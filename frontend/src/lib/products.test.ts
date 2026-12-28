@@ -6,9 +6,11 @@ import {
   groupOffers,
   type Offer,
   parseProductFilters,
+  parseWon,
   priceAt,
   type PriceSeries,
   productsHref,
+  sameOptions,
   shopLines,
   type Variant,
   variantLabel,
@@ -116,4 +118,18 @@ describe("price ticks", () => {
     expect(ticks.length).toBeGreaterThan(1);
     expect(ticks.length).toBeLessThan(8);
   });
+});
+
+it("target prices are read the way people write them", () => {
+  expect(["150,000", "150000원", " 150 000 "].map(parseWon)).toEqual([150_000, 150_000, 150_000]);
+  expect(["", "0", "-5", "15만", "1.5", "10000001", "원"].map(parseWon)).toEqual(
+    Array(7).fill(null),
+  );
+});
+
+it("an option that is not stated differs from one that is", () => {
+  const options = { weight_class: "4U", grip_size: null, pack: null, strung: false };
+  expect(sameOptions(options, { ...options })).toBe(true);
+  expect(sameOptions(options, { ...options, strung: null })).toBe(false);
+  expect(sameOptions(options, { ...options, weight_class: null })).toBe(false);
 });

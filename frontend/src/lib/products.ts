@@ -45,13 +45,15 @@ export type Offer = {
   observed_at: string;
 };
 
-export type Variant = {
+/** What sets one variant of a product apart. Null means that the shop does not state it. */
+export type VariantOptions = {
   weight_class: string | null;
   grip_size: string | null;
   pack: string | null;
   strung: boolean | null;
-  offers: Offer[];
 };
+
+export type Variant = VariantOptions & { offers: Offer[] };
 
 export type ProductDetail = {
   id: string;
@@ -129,8 +131,24 @@ export function formatWon(value: number): string {
   return `${wonFormat.format(value)}원`;
 }
 
+/** Reads "150,000", "150000원" or "150000". Null for anything else, and for more than the API takes. */
+export function parseWon(text: string): number | null {
+  const digits = text.replace(/[\s,]|원$/g, "");
+  const value = /^\d{1,8}$/.test(digits) ? Number(digits) : 0;
+  return value >= 1 && value <= 10_000_000 ? value : null;
+}
+
+export function sameOptions(a: VariantOptions, b: VariantOptions): boolean {
+  return (
+    a.weight_class === b.weight_class &&
+    a.grip_size === b.grip_size &&
+    a.pack === b.pack &&
+    a.strung === b.strung
+  );
+}
+
 /** "4U, G5, 스트링 없음". What the shop does not state is said to be unknown, never guessed. */
-export function variantLabel(variant: Variant, category: Category): string {
+export function variantLabel(variant: VariantOptions, category: Category): string {
   const parts = [];
   if (category === "RACKET") {
     parts.push(variant.weight_class ?? "무게 미확인");
