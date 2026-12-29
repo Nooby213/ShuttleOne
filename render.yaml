@@ -1,0 +1,10 @@
+# Render Blueprint of the public demo. A push to master is deployed after GitHub Actions passes.
+services:
+  - type: web
+    name: shuttleone
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: master
+    autoDeployTrigger: checksPass
+    healthCheckPath: /healthz

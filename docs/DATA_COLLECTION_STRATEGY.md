@@ -20,6 +20,8 @@
 
 민간 출처는 `sources.usage_scope`가 `PERSONAL`이다. `SHUTTLEONE_ENVIRONMENT`가 `local`이나 `test`가 아니면 수집기가 요청을 보내기 전에 거부한다.
 
+2026-12-29에 누구나 여는 데모 사이트를 배포하기로 했다. 그 사이트는 가상 데이터만 보여 주므로 위 범위는 그대로다([ADR 017](adr/017-demo-hosting.md)).
+
 ## 수집 방식 우선순위
 1. 공식 Open API
 2. 공식 상품 데이터 피드

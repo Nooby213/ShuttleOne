@@ -8,7 +8,8 @@ import type { TournamentDetail, TournamentPage, TournamentSummary } from "./tour
 export type Region = { code: string; name: string; short_name: string };
 export type DataMode = "demo" | "live";
 
-const TIMEOUT_MS = 3000;
+// A small server needs longer for the first pages after it starts.
+const TIMEOUT_MS = Number(process.env.API_TIMEOUT_MS) || 3000;
 const MAX_CALENDAR_PAGES = 5;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 

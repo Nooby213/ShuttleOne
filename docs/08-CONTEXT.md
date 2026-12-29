@@ -25,10 +25,11 @@ CLAUDE.md contains concise stable rules and a document map, not large raw data. 
 | 014 | Accepted 2026-12-27 | Collect real data continuously; official APIs are preferred, not required. Open licences are approved in a reviewed seed list, other providers after their consent | Real service instead of a mock portfolio; still no bypassing and no unverified source enabled. [DATA_COLLECTION_STRATEGY.md](DATA_COLLECTION_STRATEGY.md) |
 | 015 | Accepted 2026-12-28 | Imported draws are snapshots of the source, clubs only | [adr/015-draw-snapshots.md](adr/015-draw-snapshots.md) |
 | 016 | Proposed 2026-12-28 | Club play for one operator without a login, local only | [adr/016-single-operator-clubs.md](adr/016-single-operator-clubs.md) |
+| 017 | Proposed 2026-12-29 | Public demo with synthetic data in one container on Render free | [adr/017-demo-hosting.md](adr/017-demo-hosting.md) |
 
 ## Open decisions / blockers
 - [x] Service name: ShuttleOne(셔틀원).
-- [ ] Hosting budget, domain/trademark check, first target users.
+- [ ] Hosting of real data (the public demo is ADR 017), domain/trademark check, first target users.
 - [ ] Actual source provider APIs/feeds/terms, bracket and score granularity, redisplay and retention permissions, contact person.
 - [x] Version selection and package managers: ADR 013. Run commands: README.md (checked on Linux, not yet on Windows).
 - [ ] Ruleset mapping, authoritative conflict/correction precedence for licensed data.

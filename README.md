@@ -60,6 +60,18 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 같은 검사가 GitHub Actions에서도 실행됩니다.
 
+## 배포
+
+공개 데모는 [Render](https://render.com) 무료 서버에서 가상 데이터로만 실행합니다. 처음 한 번 Render에서 New > Blueprint를 눌러 이 저장소를 연결하면 `render.yaml`대로 만들어집니다. 그다음부터는 master에 합친 커밋이 GitHub Actions 검사를 모두 통과하면 자동으로 배포됩니다. 입력할 비밀값은 없습니다.
+
+```bash
+docker build -t shuttleone .
+docker run --rm -p 3000:3000 shuttleone
+deploy/check.sh http://localhost:3000
+```
+
+실제 데이터와 동호회 기능을 넣지 않는 이유는 [ADR 017](docs/adr/017-demo-hosting.md)에 있습니다.
+
 ## 구조
 
 | 경로 | 내용 |
@@ -70,6 +82,7 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 | `backend/migrations/` | DB 변경 이력 |
 | `frontend/src/` | 웹 화면 |
 | `fixtures/synthetic/` | 가상 데이터 |
+| `Dockerfile`, `render.yaml`, `deploy/` | 공개 데모 배포 |
 | `docs/` | 요구사항과 설계 문서, [로드맵](docs/07-ROADMAP.md), [진행 상태](docs/08-CONTEXT.md) |
 
 `uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다.
