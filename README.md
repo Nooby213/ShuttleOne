@@ -27,6 +27,12 @@ uv run python -m app.collectors
 uv run uvicorn --factory app.main:create_app --reload --no-access-log
 ```
 
+uv 없이 pip를 쓰려면 Python 3.13 가상환경에서 `uv sync --locked` 대신 `pip install -r requirements.txt`를 실행하고, 나머지 명령은 `uv run`을 빼고 실행하세요. 이 파일에는 실행에 필요한 패키지만 있고 테스트 도구는 없습니다. `uv.lock`에서 만든 파일이므로 직접 고치지 말고, 의존성을 바꾼 뒤 `backend/`에서 다시 만드세요.
+
+```bash
+uv export --locked --no-dev --no-hashes --format requirements-txt -o requirements.txt
+```
+
 다른 터미널에서 웹을 실행합니다.
 
 ```bash
