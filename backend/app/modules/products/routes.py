@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
 
-from app.core.config import Environment, Settings, get_settings
+from app.core.config import Settings, get_settings
 from app.core.database import SessionDep
 from app.core.errors import AppError, ErrorResponse
 from app.modules.products import queries
@@ -33,7 +33,7 @@ def get_view(
     return queries.View(
         now=datetime.now(UTC),
         synthetic=synthetic,
-        personal=settings.environment in (Environment.LOCAL, Environment.TEST),
+        personal=settings.owner_only,
     )
 
 

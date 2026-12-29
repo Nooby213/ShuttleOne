@@ -32,7 +32,10 @@ def one_of(column: str, values: type[StrEnum]) -> str:
 
 def create_engine(database_url: str) -> AsyncEngine:
     return create_async_engine(
-        database_url, pool_pre_ping=True, connect_args={"connect_timeout": 5}
+        database_url,
+        pool_pre_ping=True,
+        # Keepalives hold the connection while a collector waits minutes for a provider.
+        connect_args={"connect_timeout": 5, "keepalives_idle": 60},
     )
 
 

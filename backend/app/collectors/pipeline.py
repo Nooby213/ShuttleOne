@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, text, update
 from sqlalchemy.exc import DataError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -20,7 +20,7 @@ from app.collectors.base import (
     TransientFetchError,
 )
 from app.collectors.duplicates import propose_duplicates
-from app.core.config import Environment, get_settings
+from app.core.config import get_settings
 from app.modules.regions.models import Region
 from app.modules.sources.models import (
     CollectionRun,
@@ -42,8 +42,8 @@ class SourceNotAllowed(Exception):
 
 
 def personal_use_allowed() -> bool:
-    """Sources for the owner's own use are only collected on the owner's machine."""
-    return get_settings().environment in (Environment.LOCAL, Environment.TEST)
+    """Sources for the owner's own use are only collected where nobody else can see them."""
+    return get_settings().owner_only
 
 
 @dataclass
@@ -104,6 +104,8 @@ async def run_logged(
     error: str | None = None
     try:
         # Held until the transaction ends, so two runs of one source never overlap.
+        # A slow provider can leave the transaction idle longer than a hosted database allows.
+        await session.execute(text("SET LOCAL idle_in_transaction_session_timeout = 0"))
         lock_key = func.hashtextextended(f"collect:{source_code}", 0)
         if not await session.scalar(select(func.pg_try_advisory_xact_lock(lock_key))):
             status = RunStatus.SKIPPED

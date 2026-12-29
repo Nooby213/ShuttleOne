@@ -169,7 +169,7 @@ export default async function AdminPage() {
     <div className="mx-auto max-w-5xl space-y-12 px-5 py-8">
       <header>
         <h1 className="text-3xl font-extrabold">관리</h1>
-        <p className="mt-2 text-muted">로그인이 없는 개발용 화면이라 내 컴퓨터에서만 켜세요.</p>
+        <p className="mt-2 text-muted">나만 볼 수 있는 곳에서만 켜는 화면이에요.</p>
         <Link href="/admin/tournaments" className={`${primary} mt-5 inline-block`}>
           대회 직접 등록
         </Link>
