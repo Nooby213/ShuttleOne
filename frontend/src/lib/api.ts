@@ -1,5 +1,6 @@
 import "server-only";
 
+import { requireSession } from "./session";
 import type { ClubMatches, DrawDetail, DrawList } from "./draws";
 import type { PriceSeries, ProductDetail, ProductPage } from "./products";
 import type { DistrictStatistics, RegistrationStatistics } from "./statistics";
@@ -25,6 +26,7 @@ export class ApiError extends Error {
 }
 
 export async function callApi(path: string, init: RequestInit = {}): Promise<Response> {
+  await requireSession();
   const baseUrl = process.env.API_BASE_URL ?? "http://localhost:8000";
   const response = await fetch(`${baseUrl}/api/v1${path}`, {
     ...init,

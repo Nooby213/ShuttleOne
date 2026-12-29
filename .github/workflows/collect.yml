@@ -1,0 +1,42 @@
+# Fills the owner's private site. Each source keeps its own interval and its slow request rate, so
+# most runs have little or nothing to do. Nothing collected is stored in or printed by GitHub.
+name: Collect
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      SHUTTLEONE_ENVIRONMENT: private
+      SHUTTLEONE_DATA_MODE: live
+      SHUTTLEONE_DATABASE_URL: ${{ secrets.SHUTTLEONE_DATABASE_URL }}
+    steps:
+      - id: setup
+        run: |
+          if [ -n "$SHUTTLEONE_DATABASE_URL" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The secret SHUTTLEONE_DATABASE_URL is not set, so nothing is collected."
+          fi
+      - if: steps.setup.outputs.ready
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: steps.setup.outputs.ready
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - if: steps.setup.outputs.ready
+        run: uv sync --locked --no-dev
+        working-directory: backend
+      - if: steps.setup.outputs.ready
+        run: deploy/collect.sh

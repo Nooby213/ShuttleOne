@@ -62,15 +62,13 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 ## 배포
 
-공개 데모는 [Render](https://render.com) 무료 서버에서 가상 데이터로만 실행합니다. 처음 한 번 Render에서 New > Blueprint를 눌러 이 저장소를 연결하면 `render.yaml`대로 만들어집니다. 그다음부터는 master에 합친 커밋이 GitHub Actions 검사를 모두 통과하면 자동으로 배포됩니다. 입력할 비밀값은 없습니다.
+나만 로그인하는 사이트를 [Render](https://render.com)와 [Neon](https://neon.com) 무료 서버에서 실행합니다. 이유와 한계는 [ADR 017](docs/adr/017-private-hosting.md)에 있습니다.
 
-```bash
-docker build -t shuttleone .
-docker run --rm -p 3000:3000 shuttleone
-deploy/check.sh http://localhost:3000
-```
+1. Neon에서 싱가포르 지역에 프로젝트를 만들고 연결 주소(`postgresql://...`)를 복사합니다.
+2. Render에서 New > Blueprint로 이 저장소를 연결합니다. `SHUTTLEONE_DATABASE_URL`에 연결 주소를, `SHUTTLEONE_PASSWORD`에 새로 정한 12자 이상의 비밀번호를 넣습니다.
+3. GitHub 저장소의 Settings > Secrets and variables > Actions에 같은 연결 주소를 `SHUTTLEONE_DATABASE_URL`로 넣습니다. 정기 수집(`collect.yml`)이 사용합니다.
 
-실제 데이터와 동호회 기능을 넣지 않는 이유는 [ADR 017](docs/adr/017-demo-hosting.md)에 있습니다.
+그다음부터는 master에 합친 커밋이 GitHub Actions 검사를 모두 통과하면 자동으로 배포됩니다. 연결 주소와 비밀번호를 저장소, 이슈, 채팅에 적지 마세요. 배포된 사이트는 `SITE_PASSWORD=... deploy/check.sh <주소>`로 확인합니다.
 
 ## 구조
 
@@ -82,12 +80,12 @@ deploy/check.sh http://localhost:3000
 | `backend/migrations/` | DB 변경 이력 |
 | `frontend/src/` | 웹 화면 |
 | `fixtures/synthetic/` | 가상 데이터 |
-| `Dockerfile`, `render.yaml`, `deploy/` | 공개 데모 배포 |
+| `Dockerfile`, `render.yaml`, `deploy/` | 나만 보는 사이트의 배포와 정기 수집 |
 | `docs/` | 요구사항과 설계 문서, [로드맵](docs/07-ROADMAP.md), [진행 상태](docs/08-CONTEXT.md) |
 
 `uv run python -m app.collectors`가 수집 Worker이며, 이름을 지정하지 않으면 가상 출처만 실행합니다. `uv run python -m app.collectors ksoc-registrations`는 공공데이터포털에서 시도별 등록 현황을 가져옵니다.
 
-`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 그다음 `uv run python -m app.collectors bkplay-draws badmintongame-draws`가 저장된 대회의 대진표와 결과를 읽습니다. 요청 간격이 1초라 처음에는 몇 분에서 수십 분이 걸리고, 한 번에 120종목까지 읽으므로 남으면 다시 실행하세요. 선수 이름은 저장하지 않습니다. 이 출처들은 혼자 쓰는 용도로만 허용되어 로컬 환경에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 데이터 대신 실제 대회와 등록 통계(`/players/statistics`)가 보입니다.
+`uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 그다음 `uv run python -m app.collectors bkplay-draws badmintongame-draws`가 저장된 대회의 대진표와 결과를 읽습니다. 요청 간격이 1초라 처음에는 몇 분에서 수십 분이 걸리고, 한 번에 120종목까지 읽으므로 남으면 다시 실행하세요. 선수 이름은 저장하지 않습니다. 이 출처들은 혼자 쓰는 용도로만 허용되어 로컬 환경과 나만 로그인하는 사이트에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 데이터 대신 실제 대회와 등록 통계(`/players/statistics`)가 보입니다.
 
 ### 자동 수집
 

@@ -119,13 +119,23 @@ jobs:
   image:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      SITE_PASSWORD: disposable-ci-only
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: docker build --tag shuttleone .
-      - name: Start it as small as the free server's memory
-        run: docker run --detach --name site --memory 512m --memory-swap 512m --env PORT=10000 --publish 10000:10000 shuttleone
+      - name: Refuse to start without a password
+        run: "! docker run --rm shuttleone"
+      - name: Start it with the free server's memory and an empty database
+        run: |
+          docker network create site
+          docker run --detach --name db --network site --env POSTGRES_PASSWORD=disposable-ci-only postgres:18.7-alpine
+          timeout 60 sh -c 'until docker exec db pg_isready -h localhost -U postgres; do sleep 1; done'
+          docker run --detach --name site --network site --memory 512m --memory-swap 512m \
+            --env SHUTTLEONE_DATABASE_URL=postgresql://postgres:disposable-ci-only@db/postgres \
+            --env SHUTTLEONE_PASSWORD="$SITE_PASSWORD" --env PORT=10000 --publish 10000:10000 shuttleone
       - run: deploy/check.sh http://localhost:10000
       - if: failure()
         run: docker logs site

@@ -19,7 +19,7 @@ export default async function ClubsPage() {
     <div className="mx-auto max-w-5xl px-5 py-8">
       <h1 className="text-3xl font-extrabold">동호회</h1>
       <p className="mt-2 text-muted">
-        회원 명단은 이 컴퓨터의 데이터베이스에만 저장돼요. 다른 사이트로 보내지 않아요.
+        회원 명단은 이 사이트의 데이터베이스에만 저장돼요. 다른 사이트로 보내지 않아요.
       </p>
       {clubs === "unavailable" ? (
         <p role="alert" className={`mt-6 ${panel}`}>

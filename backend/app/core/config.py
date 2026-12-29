@@ -1,14 +1,17 @@
 from enum import StrEnum
 from functools import lru_cache
-from typing import Self
+from typing import Any, Self
 
-from pydantic import Field, PostgresDsn, model_validator
+from pydantic import Field, PostgresDsn, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Environment(StrEnum):
     LOCAL = "local"
     TEST = "test"
+    # A server that only the owner can sign in to. The web server checks the password, and the API
+    # listens inside the container only. See docs/adr/017-private-hosting.md.
+    PRIVATE = "private"
     STAGING = "staging"
     PRODUCTION = "production"
 
@@ -30,8 +33,21 @@ class Settings(BaseSettings):
     database_url: PostgresDsn
     log_level: str = Field(default="INFO", pattern="^(DEBUG|INFO|WARNING|ERROR)$")
     cors_origins: list[str] = []
-    # Management without a login, for one developer's own machine. Real roles arrive with M3.
+    # Management without roles, for one owner. Real roles arrive with M3-B.
     local_admin: bool = False
+
+    @property
+    def owner_only(self) -> bool:
+        """Nobody but the owner can see this server, so sources for personal use are allowed."""
+        return self.environment in (Environment.LOCAL, Environment.TEST, Environment.PRIVATE)
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def name_the_driver(cls, value: Any) -> Any:
+        """Hosted databases hand out `postgresql://` addresses, which do not name a driver."""
+        if isinstance(value, str) and value.startswith(("postgres://", "postgresql://")):
+            return "postgresql+psycopg://" + value.split("://", 1)[1]
+        return value
 
     @model_validator(mode="after")
     def forbid_demo_in_production(self) -> Self:
@@ -40,9 +56,9 @@ class Settings(BaseSettings):
         return self
 
     @model_validator(mode="after")
-    def keep_admin_local(self) -> Self:
-        if self.local_admin and self.environment not in (Environment.LOCAL, Environment.TEST):
-            raise ValueError("local_admin has no login, so it only works in local and test")
+    def keep_admin_private(self) -> Self:
+        if self.local_admin and not self.owner_only:
+            raise ValueError("local_admin has no roles, so it only works where nobody else can go")
         return self
 
 

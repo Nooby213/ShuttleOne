@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 
-from app.core.config import DataMode, Environment, Settings, get_settings
+from app.core.config import DataMode, Settings, get_settings
 from app.core.database import SessionDep
 from app.core.errors import AppError, ErrorResponse
 from app.modules.players import queries
@@ -48,7 +48,7 @@ async def _release(
         codes[settings.data_mode],
         synthetic=settings.data_mode is DataMode.DEMO,
         # The same limit as for collecting: the owner's own machine only.
-        personal_allowed=settings.environment in (Environment.LOCAL, Environment.TEST),
+        personal_allowed=settings.owner_only,
     )
     if found is None:
         raise _not_found("아직 수집한 등록 통계가 없습니다.")

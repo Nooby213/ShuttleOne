@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          // Search engines stay out until a release with real data (M6).
+          // Nothing here is meant for search engines yet. Revisit at release (M6).
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },

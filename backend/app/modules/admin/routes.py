@@ -1,7 +1,7 @@
 """Local management: sources, imports and possible duplicates.
 
-There is no login yet, so these routes exist only when SHUTTLEONE_LOCAL_ADMIN is on, which the
-settings refuse outside local and test environments.
+There are no roles yet, so these routes exist only when SHUTTLEONE_LOCAL_ADMIN is on, which the
+settings refuse wherever anyone but the owner could reach them.
 """
 
 from datetime import date, datetime
