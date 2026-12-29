@@ -87,6 +87,10 @@ docker compose exec db createdb -U shuttleone shuttleone_test
 
 `uv run python -m app.collectors bkplay badmintongame bkplay-statistics`는 실제 대회 일정과 시군구별 등록 현황을 가져옵니다. 그다음 `uv run python -m app.collectors bkplay-draws badmintongame-draws`가 저장된 대회의 대진표와 결과를 읽습니다. 요청 간격이 1초라 처음에는 몇 분에서 수십 분이 걸리고, 한 번에 120종목까지 읽으므로 남으면 다시 실행하세요. 선수 이름은 저장하지 않습니다. 이 출처들은 혼자 쓰는 용도로만 허용되어 로컬 환경과 나만 로그인하는 사이트에서만 실행되며, 수집한 데이터를 공개하거나 저장소에 올리면 안 됩니다. `.env`에서 `SHUTTLEONE_DATA_MODE=live`로 바꾸고 API를 다시 켜면 가상 데이터 대신 실제 대회와 등록 통계(`/players/statistics`)가 보입니다.
 
+### 대회 직접 등록
+
+자동으로 가져오지 못하는 대회는 http://localhost:3000/admin/tournaments 에서 하나씩 적거나 엑셀(.xlsx), CSV 파일로 올립니다. 양식 파일도 이 화면에서 받습니다. 등록한 대회는 실제 데이터로 저장되어 `SHUTTLEONE_DATA_MODE=live`일 때만 대회 목록에 보이고, 이 사이트의 DB에만 남습니다.
+
 ### 자동 수집
 
 실제 출처를 주기에 맞춰 자동으로 가져오려면 `backend/`에서 둘 중 하나를 씁니다. 등록 통계는 하루 1회, 대회와 용품 가격은 하루 2회이고, 실패하면 1시간 뒤부터 간격을 늘려 다시 시도합니다.

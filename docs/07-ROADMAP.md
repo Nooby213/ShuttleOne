@@ -34,7 +34,7 @@ Planning assumption: one engineer working part-time, 16–22 weeks as a rough ta
 - [ ] D1-03 facility API and national competition API once a service key is available.
 - [x] D1-04 statistics page and scheduled refresh. Years before 2023 are shown apart, because the publisher has not explained the 2022/2023 break.
 - [ ] D1-05 facility list page.
-- [ ] D1-06 admin tournament entry and file upload, so real tournaments appear without a provider's permission.
+- [x] D1-06 admin tournament entry and file upload (.xlsx, CSV), so real tournaments appear without a provider's permission.
 - [x] D1-07 BKPLAY and badmintongame collectors, for the owner's personal local use only; refuse to run elsewhere.
 - [x] D1-08 badmintonmarket and badmintonmania prices under the same condition (feeds M4). Rackets, strings and shuttlecocks.
 

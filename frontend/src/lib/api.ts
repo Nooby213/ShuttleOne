@@ -31,7 +31,7 @@ export async function callApi(path: string, init: RequestInit = {}): Promise<Res
   const response = await fetch(`${baseUrl}/api/v1${path}`, {
     ...init,
     cache: "no-store",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: init.signal ?? AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as { error?: ApiError["detail"] } | null;
