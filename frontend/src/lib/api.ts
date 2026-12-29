@@ -1,5 +1,6 @@
 import "server-only";
 
+import { requireSession } from "./session";
 import type { ClubMatches, DrawDetail, DrawList } from "./draws";
 import type { PriceSeries, ProductDetail, ProductPage } from "./products";
 import type { DistrictStatistics, RegistrationStatistics } from "./statistics";
@@ -8,7 +9,8 @@ import type { TournamentDetail, TournamentPage, TournamentSummary } from "./tour
 export type Region = { code: string; name: string; short_name: string };
 export type DataMode = "demo" | "live";
 
-const TIMEOUT_MS = 3000;
+// A small server needs longer for the first pages after it starts.
+const TIMEOUT_MS = Number(process.env.API_TIMEOUT_MS) || 3000;
 const MAX_CALENDAR_PAGES = 5;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
@@ -24,6 +26,7 @@ export class ApiError extends Error {
 }
 
 export async function callApi(path: string, init: RequestInit = {}): Promise<Response> {
+  await requireSession();
   const baseUrl = process.env.API_BASE_URL ?? "http://localhost:8000";
   const response = await fetch(`${baseUrl}/api/v1${path}`, {
     ...init,

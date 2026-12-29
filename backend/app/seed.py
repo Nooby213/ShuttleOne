@@ -62,8 +62,8 @@ OPEN_DATA_SOURCES: list[dict[str, Any]] = [
     },
 ]
 
-# Collected for the owner's own use on their own machine, which the pipeline enforces. The terms
-# bar commercial use and passing the data on. See docs/DATA_COLLECTION_STRATEGY.md.
+# Collected for the owner's own use where nobody else can see it, which the pipeline enforces. The
+# terms bar commercial use and passing the data on. See docs/DATA_COLLECTION_STRATEGY.md.
 _PERSONAL = {
     "access_mode": AccessMode.HTML,
     "policy_status": PolicyStatus.APPROVED,

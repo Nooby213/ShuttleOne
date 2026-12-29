@@ -1,0 +1,16 @@
+# Render Blueprint of the owner's private site. A push to master is deployed after GitHub Actions
+# passes. Render asks for the two values when the Blueprint is created. They never go in Git.
+services:
+  - type: web
+    name: shuttleone
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: master
+    autoDeployTrigger: checksPass
+    healthCheckPath: /healthz
+    envVars:
+      - key: SHUTTLEONE_DATABASE_URL
+        sync: false
+      - key: SHUTTLEONE_PASSWORD
+        sync: false
